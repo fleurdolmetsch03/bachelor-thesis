@@ -64,6 +64,9 @@
 \usepackage{pgfplots}
 \input{Abbildungen/abb_stile}  % gemeinsame Farben und Stile fuer alle Abbildungen
 
+% Compact table of contents and lists: single spacing, no paragraph gap
+\newcommand{\compactlists}{\setstretch{1.0}\setlength{\parskip}{0pt}}
+
 % Quellenzeile unter Abbildungen und Tabellen, z. B. \figsource{Own illustration.}
 % Note below a table, e.g. \tablenote{Mean over 100 streams.}
 \newcommand{\tablenote}[1]{\par\vspace{3pt}{\raggedright\footnotesize\textit{Note.} #1\par}}
@@ -111,15 +114,15 @@
 
 \clearpage
 \renewcommand{\contentsname}{Table of Contents}
-\tableofcontents
+{\compactlists\tableofcontents}
 
 \clearpage
 \addcontentsline{toc}{section}{List of Figures}
-\listoffigures
+{\compactlists\listoffigures}
 
 \clearpage
 \addcontentsline{toc}{section}{List of Tables}
-\listoftables
+{\compactlists\listoftables}
 
 \clearpage
 \input{Chapters/00_Abbreviations}
