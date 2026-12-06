@@ -59,6 +59,18 @@
 \usepackage{float}        % [H]-Platzierung
 \usepackage[font=small, labelfont=bf]{caption}
 \usepackage[section]{placeins}   % Abbildungen bleiben in ihrem Kapitel
+% Fewer float-only pages, and float-only pages start at the top instead of being centred
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 \usepackage[table]{xcolor}  % table: cell colours in Tables 3 and 9
 \usepackage{tikz}
 \usepackage{pgfplots}
@@ -95,7 +107,9 @@
 
 
 % ---------- Links im PDF (immer als letztes Paket laden) ----------
+\usepackage{xurl}          % long URLs may break at any character
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}           % URLs in the text font, not typewriter
 
 % =====================================================================
 \begin{document}
@@ -114,15 +128,16 @@
 \renewcommand{\contentsname}{Table of Contents}
 {\compactlists\tableofcontents}
 
+% List of figures, list of tables and abbreviations share one page
 \clearpage
 \addcontentsline{toc}{section}{List of Figures}
 {\compactlists\listoffigures}
 
-\clearpage
+\vspace{1.5em}
 \addcontentsline{toc}{section}{List of Tables}
 {\compactlists\listoftables}
 
-\clearpage
+\vspace{1.5em}
 \input{Chapters/00_Abbreviations}
 
 % ---------- Main text (arabic page numbers from 1) ----------
