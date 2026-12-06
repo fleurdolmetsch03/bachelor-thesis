@@ -11,7 +11,7 @@
 
 \textbf{Kolmogorov-Smirnov}
 
-The Kolmogorov-Smirnov (KS) test compares the cumulative distribution functions of the reference window and the test window, one feature at a time (Rabanser et al., 2019, p. 4). For each feature \textit{j, }the test statistic \textit{D\textsubscript{j}} represents the greatest absolute vertical distance at the point where the two cumulative distribution curves are furthest apart. The following holds for the empirical distribution functions \textit{$\hat{F}$}\textit{\textsubscript{R}}\textsubscript{,}\textit{\textsubscript{j}} and \textit{$\hat{F}$}\textit{\textsubscript{T}}\textsubscript{,}\textit{\textsubscript{j}} and their maximum distance:
+The Kolmogorov-Smirnov (KS) test compares the cumulative distribution functions of the reference window and the test window, one feature at a time \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. For each feature \textit{j, }the test statistic \textit{D\textsubscript{j}} represents the greatest absolute vertical distance at the point where the two cumulative distribution curves are furthest apart. The following holds for the empirical distribution functions \textit{$\hat{F}$}\textit{\textsubscript{R}}\textsubscript{,}\textit{\textsubscript{j}} and \textit{$\hat{F}$}\textit{\textsubscript{T}}\textsubscript{,}\textit{\textsubscript{j}} and their maximum distance:
 
 % Word version of the formula below: Dj = supx |F̂R,j(x) − F̂T,j(x)|
 \[ D_j=\sup_x|\hat F_{R,j}(x)-\hat F_{T,j}(x)| \]
@@ -27,21 +27,21 @@ The detector summarises the d feature-wise tests by the smallest p-value, namely
 
 \$\$p\_\{\textbackslash{}min\}=\textbackslash{}min\_j p\_j \textbackslash{}tag\{3\}\$\$
 
-Since the probability that a particular feature appears significant purely by chance increases with the number of features, the Bonferroni correction is typically applied (Rabanser et al., 2019, p. 4). It adjusts the significance level to keep the error rate low when conducting multiple statistical tests simultaneously and hence prevents random hits from being mistakenly interpreted as real, significant effects.
+Since the probability that a particular feature appears significant purely by chance increases with the number of features, the Bonferroni correction is typically applied \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. It adjusts the significance level to keep the error rate low when conducting multiple statistical tests simultaneously and hence prevents random hits from being mistakenly interpreted as real, significant effects.
 
 \textit{d $\cdot$ p\textsubscript{min}}\textit{ <= $\alpha$  } \textit{ p\textsubscript{min }}\textit{<= $\alpha$/d}
 
-Because the correction assumes the worst case, it is conservative when the features are correlated (cf. Rabanser et al., 2019, p. 6), so the actual false alarm rate lies below $\alpha$.
+Because the correction assumes the worst case, it is conservative when the features are correlated \parencite[cf.][p.~6]{rabanserFailingLoudlyEmpirical2019}, so the actual false alarm rate lies below $\alpha$.
 
 Like all feature-wise detectors, KS only considers marginal distributions, thus it does not recognise a pure change in the relationship between two features, while their individual distributions remain the same.
 
 \textbf{Wasserstein}
 
-The Wasserstein Distance, also known as \textit{`Earth Mover's }Distance' (Hinder et al., 2024, p. 6), measures how much probability mass would need to be shifted to transform one distribution into the other for each single feature. It indicates how dissimilar two distributions are by taking into account both the amount of mass shifted and the distance travelled. The greater the required shift, the greater the measured distance. For each feature \textit{j} the Wasserstein-1 distance is defined as:
+The Wasserstein Distance, also known as \textit{`Earth Mover's }Distance' \parencite[p.~6]{hinderOneTwoThings2024}, measures how much probability mass would need to be shifted to transform one distribution into the other for each single feature. It indicates how dissimilar two distributions are by taking into account both the amount of mass shifted and the distance travelled. The greater the required shift, the greater the measured distance. For each feature \textit{j} the Wasserstein-1 distance is defined as:
 
 % Word version of the formula below: Wj = ∫−∞, ∞ | F̂R,j(z) − F̂T,j(z) | dz
 \[ W_j=\int_{-\infty}^{\infty}|\hat F_{R,j}(z)-\hat F_{T,j}(z)|\,dz \]
-(Ramdas et al., 2017, p. ?), computed with scipy.stats.wasserstein\_distance (Virtanen et al., 2020; SciPy version x.y)
+\parencite[p.~\todo{page}]{ramdasWassersteinTwoSampleTesting2017}, computed with scipy.stats.wasserstein\_distance (\cite{virtanenSciPy10Fundamental2020}; SciPy version x.y)
 
 If the windows are of equal size, this corresponds to the mean of the sorted values:
 
@@ -59,7 +59,7 @@ Since features typically vary in magnitude, the Wasserstein Distance is applied 
 
 \textbf{Maximum Mean Discrepancy}
 
-The Maximum Mean Discrepancy (MMD) measures the distance between two probability distributions by comparing their means in a high-dimensional feature space (Gretton et al., 2012; Rabanser et al., 2019, p. 4). Like the KS test and Wasserstein distance, it evaluates whether two datasets come from the same distribution. However, the key difference is that it considers the entire multivariate feature vector, hence it can detect common changes across features, even in the context of dependencies.
+The Maximum Mean Discrepancy (MMD) measures the distance between two probability distributions by comparing their means in a high-dimensional feature space \parencites{Gretton2012}[p.~4]{rabanserFailingLoudlyEmpirical2019}. Like the KS test and Wasserstein distance, it evaluates whether two datasets come from the same distribution. However, the key difference is that it considers the entire multivariate feature vector, hence it can detect common changes across features, even in the context of dependencies.
 
 For two probability distributions \textit{P} and \textit{Q}, the squared MMD is defined as:
 
@@ -79,7 +79,7 @@ where \textit{m=500} denotes the number of observations in the reference window.
 
 \textbf{C2ST}
 
-The Classifier Two-Sample Test (C2ST) assesses whether two samples originate from the same distribution by training a classifier to distinguish between them (Lopez-Paz \& Oquab, 2017). For this, the observations from the reference and test windows are combined and assigned artificial binary labels according to their origin:
+The Classifier Two-Sample Test (C2ST) assesses whether two samples originate from the same distribution by training a classifier to distinguish between them \parencite{lopez-pazRevisitingClassifierTwoSample2017}. For this, the observations from the reference and test windows are combined and assigned artificial binary labels according to their origin:
 
 \[ d_i= \begin{cases} 0, & x_i\in R,\\ 1, & x_i\in T. \end{cases} \]
 The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perfrom better than random guessing, reflected in an accuracy of 50\%. In case they differ, the classifier should be able to correctly classify the observations more frequently. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change.
@@ -91,7 +91,7 @@ Since C2ST considers the joint distribution of the input features, it can also c
 
 \textbf{D3}
 
-Like C2ST, the Discriminative Drift Detector (D3) assesses whether two samples originate from the same distribution by training a classifier to distinguish between observations from the reference and test windows. In line with the implementation of Lukats et al. (2025, Tab. 4, p. 8), a logistic regression classifier is used to estimate the probability of an observation belonging to the test window:
+Like C2ST, the Discriminative Drift Detector (D3) assesses whether two samples originate from the same distribution by training a classifier to distinguish between observations from the reference and test windows. In line with the implementation of \textcite[Tab. 4, p.~8]{lukatsBenchmarkSurveyFully2025}, a logistic regression classifier is used to estimate the probability of an observation belonging to the test window:
 
 \[ \hat p(x)=\frac{1}{1+\exp(-(\beta_0+\boldsymbol{\beta}^{\top}x))} \]
 where \textit{$\beta$} denotes the regression coefficients and \textit{$\beta$\textsubscript{0}} the intercept.
@@ -120,7 +120,7 @@ For each observation in the test window, the distance to the closest cluster cen
 \[ S=\frac{1}{n}\sum_{i=1}^{n} \min_{k=1,\ldots,K} \left[ (t_i-\mu_k)^\top \Sigma^{-1} (t_i-\mu_k) \right], \]
 where \textit{n} denotes the number of observations in the test window and \textit{K} the number of clusters. The greater the score, the more the test observations deviate from the statistical structure estimated from the reference window.
 
-In line with the implementation of Lukats et al. (2025, Tab. 4, p. 8), three clusters \textit{K=3} are used in this thesis. Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
+In line with the implementation of \textcite[Tab. 4, p.~8]{lukatsBenchmarkSurveyFully2025}, three clusters \textit{K=3} are used in this thesis. Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
 
 \textbf{IBDD}
 
@@ -144,7 +144,7 @@ In this thesis, IBDD is applied to the standardised numerical input features, us
 \subsection{Projection}
 \textbf{PCA + KS}
 
-Principal Component Analysis (PCA) reduces the data's dimensionality by transforming the original input features into a set of orthogonal principal components. The components are determined by the directions of greatest variance in the data. By retaining only the first few components, the dimensionality of the data can be reduced while preserving a large proportion of its original variance (Rabanser et al., 2019).
+Principal Component Analysis (PCA) reduces the data's dimensionality by transforming the original input features into a set of orthogonal principal components. The components are determined by the directions of greatest variance in the data. By retaining only the first few components, the dimensionality of the data can be reduced while preserving a large proportion of its original variance \parencite{rabanserFailingLoudlyEmpirical2019}.
 
 The principal components are obtained through the eigendecomposition of the covariance matrix \textit{$\sum$}:
 
@@ -160,7 +160,7 @@ In this thesis, PCA is applied to the standardised numerical input features, ret
 
 \textbf{SRP + KS}
 
-Sparse Random Projection (SRP) uses a randomly generated projection matrix in order to linearly reduce the dimensionality of the original input data. The underlying idea is to approximately preserve the pairwise distances between observations while reducing the dimensionality of the data (Rabanser et al., 2019).
+Sparse Random Projection (SRP) uses a randomly generated projection matrix in order to linearly reduce the dimensionality of the original input data. The underlying idea is to approximately preserve the pairwise distances between observations while reducing the dimensionality of the data \parencite{rabanserFailingLoudlyEmpirical2019}.
 
 For an observation \textit{x $\in$}\textit{ R\textsuperscript{d}}, the projection into a lower-dimensional space is defined as:
 
@@ -172,7 +172,7 @@ In this thesis, SRP is applied to the standardised numerical input features, usi
 \subsection{Model Based}
 \textbf{BBSDs}
 
-Black Box Shift Detection using soft predictions (BBSDs) uses the predicted class probabilities of a trained classifier as a lower-dimensional representation of the original input data (Rabanser et al., 2019). For a classification problem with \textit{C} classes, the model output for an observation \textit{x} is given by:
+Black Box Shift Detection using soft predictions (BBSDs) uses the predicted class probabilities of a trained classifier as a lower-dimensional representation of the original input data \parencite{rabanserFailingLoudlyEmpirical2019}. For a classification problem with \textit{C} classes, the model output for an observation \textit{x} is given by:
 
 \[ f(x)=(\hat p_1(x),\ldots,\hat p_C(x))^\top, \]
 where \textit{$\hat{p}$}\textit{\textsubscript{c}}\textit{(x)} denotes the predicted probability of belonging to class \textit{c}.
@@ -186,7 +186,7 @@ Since BBSDs monitors the distribution of predicted class probabilities rather th
 
 \textbf{BBSDh}
 
-Unlike BBSDs, Black Box Shift Detection using hard predictions (BBSDh) monitors the predicted class assignments rather than the predicted class probabilities (Rabanser et al., 2019). For each observation \textit{x}, the predicted class is determined as:
+Unlike BBSDs, Black Box Shift Detection using hard predictions (BBSDh) monitors the predicted class assignments rather than the predicted class probabilities \parencite{rabanserFailingLoudlyEmpirical2019}. For each observation \textit{x}, the predicted class is determined as:
 
 \[ \hat y(x)=\arg\max_{c=1,\ldots,C}\hat p_c(x), \]
 where \textit{$\hat{p}$}\textit{\textsubscript{c}}\textit{(x)} denotes the predicted probability of belonging to class \textit{c}.
@@ -203,7 +203,7 @@ BBSDh can therefore only detect distributional changes that are reflected in the
 
 \textbf{Margin}
 
-Margin Density, based on the Margin Density Drift Detection (MD3) approach proposed by Sethi and Kantardzic (2017), monitors the proportion of observations located within a defined uncertainty region of a trained classifier. This region, referred to as the margin, is located around the classification boundary.
+Margin Density, based on the Margin Density Drift Detection (MD3) approach proposed by \textcite{sethiReliableDetectionConcept2017}, monitors the proportion of observations located within a defined uncertainty region of a trained classifier. This region, referred to as the margin, is located around the classification boundary.
 
 For each observation \textit{x}, an indicator function determines whether the predicted probability falls within the margin. In this thesis, the margin is defined as the interval between 0.25 and 0.75:
 
