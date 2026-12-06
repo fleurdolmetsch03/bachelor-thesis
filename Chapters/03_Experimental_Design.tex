@@ -75,13 +75,15 @@ Since the detection of individual drift windows and the monitoring of an entire 
 For the main benchmark, a nominal false alarm rate of 5\% per test window is specified. For this, 200 independent drift-free data streams are generated, each comprising 20 test windows with 500 observations. Each test window is compared with a fixed reference window from the same stream, resulting in 4,000 drift-free scores per detector.
 
 Let \textit{S\textsubscript{i,t}} denote the detector score in window \textit{t} of stream \textit{i}. The window-level threshold is determined as the empirical 95th percentile of the pooled calibration scores:
-
 % Word version of the formula below: τwindow = Q̂0.95({Si,t}i=1,…,200; t=0,…,19).
-\[\tau_{\text{window}}=\hat{Q}_{0.95}\left(\{S_{i,t}\}_{i=1,\ldots,200;\,t=0,\ldots,19}\right).\]
+\begin{equation}
+  \tau_{\text{window}}=\hat{Q}_{0.95}\left(\{S_{i,t}\}_{i=1,\ldots,200;\,t=0,\ldots,19}\right).
+\end{equation}
 Specifically, the threshold is selected as the 201st largest score. Since an alarm is triggered only when the threshold is strictly exceeded, the empirical false alarm rate on the calibration data satisfies
-
 % Word version of the formula below: FPR̂window = (1 / 4000) ∑{i=1}^{200} ∑{t=0}^{19} 𝟏{Si,t > τwindow} ≤ 0.05,
-\[\widehat{\mathrm{FPR}}_{\text{window}}=\frac{1}{4000}\sum_{i=1}^{200}\sum_{t=0}^{19}\mathbf{1}\left\{S_{i,t}>\tau_{\text{window}}\right\}\leq 0.05,\]
+\begin{equation}
+  \widehat{\mathrm{FPR}}_{\text{window}}=\frac{1}{4000}\sum_{i=1}^{200}\sum_{t=0}^{19}\mathbf{1}\left\{S_{i,t}>\tau_{\text{window}}\right\}\leq 0.05,
+\end{equation}
 where \textit{$\mathbf{1}$}\textit{\{$\bullet$\}} denotes the indicator function.
 
 The uncertainty of the estimated thresholds is quantified using a cluster bootstrap [source needed?], in which entire calibration streams are resampled with replacement rather than individual windows. This preserves the dependence between windows within each stream arising from their shared reference window.
@@ -90,19 +92,22 @@ The uncertainty of the estimated thresholds is quantified using a cluster bootst
 For temporal analysis, a separate, stricter threshold is estimated to account for the accumulation of false alarm risk across consecutive test windows. The objective is to limit the probability of at least one false alarm within a monitoring period of ten windows, corresponding to 5,000 observations, to a nominal level of 5\%.
 
 For this, 1,000 new drift-free data streams are generated. For each detector and stream \textit{i}, the maximum score across the ten relevant test windows is calculated as
-
 % Word version of the formula below: Mi = maxt=10,…,19 Si,t ,
-\[ M_i=\max_{t=10,\ldots,19}S_{i,t}, \]
+\begin{equation}
+  M_i=\max_{t=10,\ldots,19}S_{i,t},
+\end{equation}
 where \textit{S\textsubscript{i,t}} denotes the detector score in window \textsubscript{t} of stream \textit{i}.
 
 Since at least one alarm occurs if and only if this maximum exceeds the decision threshold \textit{$\tau$}, the following relationship holds:
-
 % Word version of the formula below: P(at least one alarm) = P(Mi > τ).
-\[ P(\text{at least one alarm})=P(M_i>\tau). \]
+\begin{equation}
+  P(\text{at least one alarm})=P(M_i>\tau).
+\end{equation}
 Accordingly, the stream-level threshold is determined as the empirical 95th percentile of the 1,000 maximum scores:
-
 % Word version of the formula below: τstream = Q̂0.95(M1, …, M1000).
-\[\tau_{\text{stream}}=\hat{Q}_{0.95}(M_1,\ldots,M_{1000}).\]
+\begin{equation}
+  \tau_{\text{stream}}=\hat{Q}_{0.95}(M_1,\ldots,M_{1000}).
+\end{equation}
 This approach does not require the test windows to be independent. The estimated thresholds are subsequently validated on an additional set of 1,000 independent drift-free streams. The achieved stream-level false alarm rates are reported with Wilson 95\% confidence intervals [source needed?].
 
 The two calibrations use the same score definition but differ in terms of the controlled false alarm probability. Both thresholds are set prior to evaluation and are not adjusted thereafter.
@@ -121,37 +126,42 @@ Differences between detectors and drift scenarios are quantified using paired di
 For the analysis of temporal detection behaviour, the separately calibrated stream-level thresholds are used. Each test window is evaluated separately against the fixed reference window, without accumulating evidence from previous detector scores. Detection delay therefore measures the number of observations required until the first threshold exceedance under repeated window-based testing, rather than the performance of a sequential detection procedure. This design allows the temporal consequences of detector sensitivity to be examined under a common decision rule.
 
 Let A\textsubscript{i,t} denote the binary alarm decision in window \textit{t} of stream \textit{i}:
-
 % Word version of the formula below: Ai,t = 𝟏{Si,t > τstream}.
-\[ A_{i,t}=\mathbf{1}\{S_{i,t}>\tau_{\text{stream}}\}. \]
+\begin{equation}
+  A_{i,t}=\mathbf{1}\{S_{i,t}>\tau_{\text{stream}}\}.
+\end{equation}
 The evaluation is based on three metrics \parencite[adapted from][p.~\todo{page}]{cerqueiraFrameworkEvaluatingBenchmarking2026}.
 
 \begin{enumerate}
 \item \textbf{Episode Recall} refers to the proportion of data streams in which at least one alarm is triggered within the ten post-drift windows:
 \end{enumerate}
-
 % Word version of the formula below: ER = 1 / N ∑{i=1}^{N} maxt=10,…,19 Ai,t ,
-\[ \mathrm{ER}= \frac{1}{N}\sum_{i=1}^{N} \max_{t=10,\ldots,19}A_{i,t}, \]
+\begin{equation}
+  \mathrm{ER}= \frac{1}{N}\sum_{i=1}^{N} \max_{t=10,\ldots,19}A_{i,t},
+\end{equation}
 where \textit{N=100} denotes the number of evaluation streams.
 
 \begin{enumerate}[resume]
 \item \textbf{Detection Delay} measures the number of observations between the start of drift and the first alarm. For streams with at least one alarm, the first alarm window is defined as
 \end{enumerate}
-
 % Word version of the formula below: ti* = min{t ∈ {10,…,19} : Ai,t = 1}
-\[ t_i^*=\min\{t\in\{10,\ldots,19\}:A_{i,t}=1\}.\]
+\begin{equation}
+  t_i^*=\min\{t\in\{10,\ldots,19\}:A_{i,t}=1\}.
+\end{equation}
 The corresponding detection delay is calculated as
-
 % Word version of the formula below: Di = (ti* -10 +1) ⋅ 500
-\[ D_i=(t_i^*-10+1)\cdot500. \]
+\begin{equation}
+  D_i=(t_i^*-10+1)\cdot500.
+\end{equation}
 An alarm in the first post-drift window therefore corresponds to a delay of 500 observations. Detection delay is reported as the median across streams in which at least one alarm occurs.
 
 \begin{enumerate}[resume]
 \item \textbf{Stream-Level False Positive Rate} refers to the proportion of drift-free data streams in which at least one false alarm occurs during the monitoring period:
 \end{enumerate}
-
 % Word version of the formula below: FPR̂stream = (1 / N0) ∑{i=1}^{N0} 𝟏{Mi > τstream} ,
-\[ \widehat{\mathrm{FPR}}_{\text{stream}} =\frac{1}{N_0}\sum_{i=1}^{N_0} \mathbf{1}\{M_i>\tau_{\text{stream}}\}, \]
+\begin{equation}
+  \widehat{\mathrm{FPR}}_{\text{stream}} =\frac{1}{N_0}\sum_{i=1}^{N_0} \mathbf{1}\{M_i>\tau_{\text{stream}}\},
+\end{equation}
 where \textit{N} denotes the number of drift-free validation streams. This metric is used to assess whether the nominal false alarm budget of 5\% is achieved.
 
 These three metrics are interpreted jointly, as detection delay is defined only for streams in which an alarm occurs. A short detection delay alone is therefore not sufficient evidence of reliable detection, particularly when episode recall is low or close to the observed stream-level false positive rate.
@@ -160,21 +170,24 @@ These three metrics are interpreted jointly, as detection delay is defined only 
 Changes in predictive model performance are examined independently of detector responses to assess the practical relevance of the introduced distributional changes. The primary measure is the change in excess log loss relative to the no-drift scenario.
 
 Let \textit{p(X) = P(y = 1 | X)} denote the true conditional event probability and \textit{$\hat{p}$(X)} the probability predicted by the frozen model. The expected log loss of the model is given by
-
 % Word version of the formula below: Lmodel (X) = -p(X) log p̂(X) – (1 – p(X)) log(1 - p̂(X)).
-\[ L_{\mathrm{model}}(X)= -p(X)\log\hat p(X) -(1-p(X))\log(1-\hat p(X)). \]
+\begin{equation}
+  L_{\mathrm{model}}(X)= -p(X)\log\hat p(X) -(1-p(X))\log(1-\hat p(X)).
+\end{equation}
 Since the log loss is a strictly proper scoring rule, its expectation is minimised by the true probability \textit{p(X)} \parencite[pp.~360, 362--363]{gneitingStrictlyProperScoring2007}. Excess log loss is defined as the difference between the expected log loss of the model and that of this optimal probabilistic predictor \parencite[p.~361, Eq. 7]{gneitingStrictlyProperScoring2007}:
 
 \textit{ELL(X) = p(X) log (}\textit{p(X) / $\hat{p}$(X)}\textit{)}
-
 % Word version of the formula below: + (1 – p(X)) log ((1 – p(X)) / (1 - p̂(X))).
-\[ \begin{aligned} \mathrm{ELL}(X) ={}&p(X)\log\frac{p(X)}{\hat p(X)}\\ &+(1-p(X))\log \frac{1-p(X)}{1-\hat p(X)}. \end{aligned} \]
+\begin{equation}
+  \begin{aligned} \mathrm{ELL}(X) ={}&p(X)\log\frac{p(X)}{\hat p(X)}\\ &+(1-p(X))\log \frac{1-p(X)}{1-\hat p(X)}. \end{aligned}
+\end{equation}
 This expression equals the Kullback--Leibler divergence between the true and the predicted Bernoulli distribution of the outcome \parencites[p.~363]{gneitingStrictlyProperScoring2007}[cf.][p.~80, Eq. 2.4]{kullbackInformationSufficiency1951}. It is non-negative and equals zero if and only if \textit{$\hat{p}$(X) = p(X)} \parencite[Lemma 3.1, p.~82]{kullbackInformationSufficiency1951}. It therefore quantifies the additional expected prediction loss arising from deviations from the true conditional event probability.
 
 For each scenario, excess log loss is averaged across the 5,000 post-drift observations within each stream. The change relative to the corresponding no-drift scenario is calculated as
-
 % Word version of the formula below: ΔELLi,s = ELLi,s – ELLi,C00.
-\[ \Delta\mathrm{ELL}_{i,s} =\mathrm{ELL}_{i,s}-\mathrm{ELL}_{i,C00}. \]
+\begin{equation}
+  \Delta\mathrm{ELL}_{i,s} =\mathrm{ELL}_{i,s}-\mathrm{ELL}_{i,C00}.
+\end{equation}
 The resulting differences are averaged across the 100 evaluation streams. Positive values indicate an increase in excess prediction loss, whereas negative values indicate a reduction.
 
 Since excess log loss is evaluated under the feature distribution of each scenario, changes in this metric may result from changes in the conditional risk function, changes in the patient population, or both.
@@ -187,9 +200,10 @@ Both performance measures are calculated independently of the drift detectors, w
 To examine the extent to which detection sensitivity corresponds to deterioration in predictive model performance, Spearman's rank correlation \parencite[pp.~79--80]{spearmanProofMeasurementAssociation1904} between window-level alarm rates and changes in excess log loss is calculated for each detector \parencite[cf.][PDF p.~12]{grecoUnsupervisedConceptDrift2025}.
 
 Let AR\textsubscript{d,s} denote the mean window-level alarm rate of detector \textit{d} in scenario \textit{s}, and $\Delta$ELL\textsubscript{s} the corresponding mean change in excess log loss, both aggregated across the 100 evaluation streams. The Spearman correlation coefficient is defined as
-
 % Word version of the formula below: ρd = Corr (ranks (ARd,s), ranks(ΔELLs)).
-\[ \rho_d= \operatorname{Corr}\left( \operatorname{rank}_s(\overline{AR}_{d,s}), \operatorname{rank}_s(\overline{\Delta ELL}_s) \right). \]
+\begin{equation}
+  \rho_d= \operatorname{Corr}\left( \operatorname{rank}_s(\overline{AR}_{d,s}), \operatorname{rank}_s(\overline{\Delta ELL}_s) \right).
+\end{equation}
 Spearman's rank correlation is selected because it captures monotonic associations without assuming a linear relationship between detection sensitivity and model deterioration. Positive coefficients indicate that scenarios associated with greater model deterioration tend to exhibit higher alarm rates.
 
 The analysis is performed across all 30 drift scenarios and separately across the 24 covariate shift scenarios in Block 2 to examine the influence of scenario composition on the observed associations.
