@@ -93,8 +93,6 @@
 \usepackage[backend=biber, style=apa, sorting=nyt]{biblatex}
 \addbibresource{references.bib}
 
-% ---------- Anhang ----------
-\usepackage[titletoc, title]{appendix}  % "Appendix A ..." in Text und Inhaltsverzeichnis
 
 % ---------- Links im PDF (immer als letztes Paket laden) ----------
 \usepackage[hidelinks]{hyperref}
@@ -139,18 +137,18 @@
 \include{Chapters/06_Limitations}
 \include{Chapters/07_Conclusion}
 
-% ---------- References ----------
+% ---------- Appendix (chapter 8, references as its last section) ----------
 \clearpage
-\printbibliography[title={References}, heading=bibintoc]
+\section{Appendix}
+\label{app:appendix}
+\input{Chapters/08_Appendix_Detectors}
+\input{Chapters/09_Appendix_Tables_Figures}
+\input{Chapters/10_Appendix_Contribution}
+\input{Chapters/11_Appendix_AI}
 
-% ---------- Appendix ----------
 \clearpage
-\begin{appendices}
-  \input{Chapters/08_Appendix_Detectors}
-  \input{Chapters/09_Appendix_Tables_Figures}
-  \input{Chapters/10_Appendix_Contribution}
-  \input{Chapters/11_Appendix_AI}
-\end{appendices}
+\subsection{References}
+\printbibliography[heading=none]
 
 % ---------- Declaration of Authorship ----------
 \clearpage
