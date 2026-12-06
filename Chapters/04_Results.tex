@@ -1,0 +1,103 @@
+% =====================================================================
+% Results
+% Converted from Sixth_Draft_Thesis_FD.docx; text unchanged.
+% =====================================================================
+\section{Results}
+
+\subsection{Calibration Check and Control Scenarios}
+Under the no-drift scenario, the observed window-level false alarm rates range from 2.7\% to 4.7\% across the twelve detectors (Table 2), remaining slightly below the nominal target of 5\%. This indicates that the empirically calibrated thresholds provide broadly comparable, although not identical, false alarm conditions for the subsequent evaluation.
+
+Across all twelve detectors, the independently validated stream-level false alarm rates range from 3.4\% to 5.7\%. The corresponding Wilson 95\% confidence intervals are reported in Appendix 8.2 (Table 6). The highest rates are observed for C2ST (5.7\%, 95\% CI: [4.4\%, 7.3\%]) and IBDD (5.6\%, 95\% CI: [4.3\%, 7.2\%]); in both cases, however, the confidence interval includes the nominal target of 5\%. Only SPLL, with a comparatively conservative false alarm rate of 3.4\% (95\% CI: [2.4\%, 4.7\%]), has a confidence interval that excludes the nominal target.
+
+In contrast, applying the window-level thresholds over ten consecutive windows results in at least one false alarm in 22-41\% of the no-drift validation streams and in 19-35\% of the no-drift evaluation streams (C00) (Appendix 8.2, Table 7). This is why a separate stream-level calibration is used when detection is evaluated over a fixed monitoring period.
+
+The control scenarios check whether detector responses are consistent with the theoretical expectations and the construction of the simulation.
+
+Under pure concept drift, all twelve detectors produce exactly the same scores and window-level alarm rates as under the no-drift scenario (Table 2). This holds for both investigated concept drift strengths ($\theta$ = 0.3 and $\theta$ = 0.6), consistent with the fact that pure concept drift modifies \textit{P(y}\textit{ | X)} while leaving \textit{P(X)} unchanged.
+
+Furthermore, the paired virtual and mixed drift scenarios produce identical scores and alarm decisions across all detectors. The implications of this observation for concept drift detection and predictive model performance are examined in Section 4.3.
+
+Finally, the pre-drift alarm rates (windows 0-9) are identical across all 31 scenarios for each detector, consistent with the shared patient realisations before drift onset. The corresponding pre-drift alarm rates are reported in Appendix 8.2 (Table 8).
+
+These checks support the internal consistency of the simulation.
+
+\input{Tabellen/tab_control_scenarios}
+
+\subsection{Q1: Covariate shift mechanisms and feature relevance}
+The first analysis examines how detection sensitivity varies across different covariate shift mechanisms and whether the predictive relevance of the affected feature influences detection performance. It is based on the 24 covariate shift scenarios of Block 2 (Section 3.4). Table 3 summarises the resulting window-level alarm rates across the detectors.
+
+\subsubsection{Sensitivity to different drift mechanisms}
+Detection performance varies substantially across drift mechanisms and detectors (Table 3). The following discussion focuses on contrasting detector profiles. KS, Wasserstein, MMD, and D3 are particularly sensitive to location and mixture shifts, whereas SPLL shows greater sensitivity to scale and certain dependency changes.
+
+These differences are consistent with the statistical properties of the respective methods. Feature-wise KS and Wasserstein tests compare marginal distributions and therefore cannot directly capture dependency changes that leave the marginal distributions unchanged (cf. Hinder et al., 2024, p. 15). Nevertheless, Wasserstein exhibits substantially greater sensitivity to scale shifts than KS, which shows that even methods monitoring the same representation may differ in their sensitivity due to the choice of test statistic.
+
+D3, based on a linear logistic classifier (Lukats et al., 2025, p. 6), is highly sensitive to location shifts but shows little sensitivity to scale and dependency changes. SPLL exhibits a largely complementary detection profile, responding more strongly to changes in dispersion and certain dependency structures while showing limited sensitivity to location shifts.
+
+These differences persist across drift strengths. Although alarm rates generally increase with stronger shifts when the corresponding mechanism is detectable, some detectors remain close to their no-drift alarm rates even at the highest strength. For example, KS and Wasserstein show little response to dependency shifts across all three strengths, whereas SPLL becomes increasingly sensitive.
+
+Increasing drift strength does not necessarily improve detection when the monitored statistic is insensitive to the underlying mechanism.
+
+\subsubsection{Influence of feature relevance}
+The second aspect of Q1 examines whether drift detectors can distinguish between distributional changes in prediction-relevant and prediction-irrelevant features. To provide a common measure of drift strength across the different mechanisms, it is defined by the KL divergence of the full eight-dimensional latent feature distribution.
+
+Comparing shifts in heart rate and height reveals further differences between feature-distribution-based and model-output-based detectors. Under the original KL-matched scenarios, several feature-distribution-based detectors show higher alarm rates for changes in height than for corresponding changes in heart rate (Table 3).
+
+To assess the robustness of this observation, a sensitivity analysis matches location, scale, and mixture shifts at s2 by the magnitude of the standardised marginal change instead of the multivariate KL divergence (Section 3.4; results in Appendix 8.2, Table 9). The results indicate that the observed differences in detection sensitivity are partly attributable to the simulation design. Since heart rate is correlated with other features, while height is independent of them in the reference distribution, matching the multivariate KL divergence results in larger marginal changes for height in the investigated location, scale, and mixture scenarios.
+
+For KS, Wasserstein, MMD, SRP+KS, C2ST, and IBDD, the previously observed higher alarm rates for changes in height largely disappear under marginal matching. A small difference in favour of heart rate is observed only for MMD in the location scenario. For C2ST, no significant difference remains under marginal matching, although under KL matching it detected changes in height significantly more often than changes in heart rate in the mixture scenario ($-$6.6 percentage points). These findings suggest that the higher alarm rates for height under KL matching are largely driven by the greater magnitude of the marginal change rather than by feature irrelevance itself.
+
+Some patterns, however, remain robust across both matching criteria. PCA+KS continues to detect changes in height more frequently than changes in heart rate across all three investigated mechanisms. This finding is consistent with the properties of PCA, which preserves directions of high variance (Rabanser et al., 2019, p. 3) rather than features according to their predictive relevance. Consequently, dimensionality reduction may attenuate changes in relevant features while retaining changes in irrelevant ones.
+
+SPLL shows a contrasting pattern for scale and mixture shifts, detecting changes in heart rate more frequently than changes in height under both matching criteria. One possible explanation is that SPLL responds to additional changes in the multivariate feature structure associated with shifts in a correlated feature rather than to predictive relevance itself. Although these differences remain robust across both matching criteria, identifying their underlying causes is beyond the scope of this study. D3 also exhibits higher alarm rates for changes in heart rate under marginal matching for location and mixture shifts, further illustrating the influence of the statistical properties of the affected features.
+
+The results thus show a difference between feature-distribution-based and model-output-based detectors in their sensitivity to prediction-relevant and prediction-irrelevant changes. While the detection behaviour of feature-distribution-based methods is primarily driven by the statistical properties of the introduced shifts, model-output-based detectors exhibit greater selectivity towards changes in prediction-relevant features. This selectivity remains evident across all three mechanisms under both matching criteria.
+
+\subsubsection{Sensitivity of model-output-based detectors to relevant changes}
+While model-output-based detectors largely suppress changes in prediction-irrelevant features, this selectivity is accompanied by reduced sensitivity to several changes in prediction-relevant features. In particular, BBSDs, BBSDh, and Margin Density exhibit considerably lower alarm rates for relevant location and mixture shifts than several feature-distribution-based detectors.
+
+This behaviour is consistent with the compression of multivariate feature information into predicted probabilities (cf. Rabanser et al., 2019, p. 3). Since model predictions combine information from multiple features, changes in individual features may be attenuated in the resulting output distribution. Furthermore, changes in the input distribution do not necessarily translate into observable changes in the distribution of model predictions.
+
+This points to a trade-off between sensitivity to distributional changes and selectivity towards prediction-relevant features. Although model-dependent representations can suppress changes with little influence on model predictions, they may also attenuate changes in relevant features. Whether this reduced sensitivity represents a disadvantage for model monitoring depends on the consequences of the undetected changes for predictive performance, which are examined in Section 4.4.
+
+\input{Tabellen/tab_mechanism_rates}
+
+\subsection{Q2: Concept drift versus virtual drift under identical P(X)}
+The second analysis investigates whether drift detectors can distinguish changes in the relationship between features and outcomes from changes in the feature distribution alone. Two controls are considered: pure concept drift, where \textit{P(y}\textit{ | X)} changes while \textit{P(X)} remains unchanged, and paired virtual and mixed drift scenarios that share identical feature distributions.
+
+As reported in Section 4.1, all twelve detectors produce exactly the same window-level alarm rates under pure concept drift as in the no-drift scenario, for both concept drift strengths (Table 2). This can be observed for both investigated concept drift strengths. The result is consistent with the detectors' reliance on feature distributions or model outputs derived from features, neither of which changes when only \textit{P(y}\textit{ | X)} is modified.
+
+To examine this limitation under observable distributional changes, two pairs of virtual and mixed drift scenarios are constructed. Within each pair, the virtual \textit{(V) }and mixed \textit{(M)} scenarios contain identical features and model predictions, while the mixed scenario additionally changes \textit{P(y}\textit{ | X)}. The coupled and separated pairs represent two different types of changes in the feature distribution.
+
+Despite identical \textit{P(X)}, the scenarios differ in their effects on model performance (Table 4). In both pairs, the mixed scenario exhibits a higher excess log loss than its virtual counterpart. The paired difference amounts to 1.70 $\times$ 10⁻³ for the coupled pair and 1.04 $\times$ 10⁻³ for the separated pair. The coupled virtual scenario alone reduces excess log loss relative to the no-drift baseline, whereas the additional concept drift in the mixed scenario reverses this improvement.
+
+In contrast, all twelve detectors produce identical scores and alarm decisions for the virtual and mixed scenarios in every corresponding window. This holds despite substantial differences in overall detection sensitivity, with window-level alarm rates ranging from near the false alarm level to almost 100\%. Thus, even high alarm rates do not provide evidence that the underlying relationship \textit{P(y}\textit{ | X)} has changed.
+
+The same pattern can be observed under the stream-level evaluation protocol (Appendix 8.2, Table 10). Episode recall and detection delay are identical within each virtual--mixed pair, regardless of the detector's overall sensitivity to the observable shift. No detector can distinguish whether the observed change in \textit{P(X)} is accompanied by concept drift.
+
+This shows a fundamental limitation of the evaluated detectors: when monitoring is based exclusively on features or predictions derived from those features, changes in \textit{P(y}\textit{ | X)} cannot be identified independently of changes in \textit{P(X)}. The twin experiments demonstrate how this limitation can persist even when additional concept drift leads to a measurable deterioration in predictive performance. Consequently, high detection sensitivity or rapid detection of an observable shift should not be interpreted as evidence of successful concept drift detection.
+
+\input{Tabellen/tab_twin_pairs_harm}
+
+\subsection{Q3: Detection Sensitivity versus Model Harm}
+The third analysis examines whether higher drift detection sensitivity generally correlates with greater deterioration in predictive model performance. Model deterioration is primarily quantified by the change in excess log loss relative to the no-drift scenario, while changes in AUC, which also depend on the patient population (Section 3.7), are considered as a secondary measure. The corresponding AUC results are provided in Appendix 8.2, Table 11. The relationship between detection sensitivity and model harm is assessed using Spearman's rank correlation between window-level alarm rates and changes in excess log loss across the simulated drift scenarios (Table 5).
+
+\input{Tabellen/tab_spearman_excess_log_loss}
+
+\subsubsection{Mismatch between drift detection and model harm}
+The results show a mismatch between the detection of observable distributional changes and their impact on predictive performance. As shown in Q1, several feature-distribution-based detectors frequently trigger alarms for changes in height, although these changes have little effect on model performance. Conversely, pure concept drift causes changes in the underlying relationship between features and outcomes without producing additional detector alarms beyond the no-drift level.
+
+The virtual--mixed twin experiments (Section 4.3) show the same discrepancy, as identical alarm rates coincide with different changes in excess log loss\textit{. }Thus, even high detection sensitivity does not necessarily indicate deterioration in model performance. Similarly, the absence of an alarm cannot be interpreted as evidence that predictive performance has remained stable.
+
+\subsubsection{Correlation between alarm rates and model harm}
+The Spearman correlations confirm that the relationship between detection sensitivity and model harm differs substantially across detectors and scenario groups (Table 5). Across all 30 drift scenarios, most feature-distribution-based detectors show weak or negative correlations between alarm rates and changes in excess log loss. In contrast, the model-output-based detectors show moderately positive correlations, although none exceeds 0.40. This suggests that, across the complete scenario set, frequent detection of distributional changes is not consistently associated with greater model deterioration.
+
+Restricting the analysis to the 24 covariate shift scenarios results in a different pattern. Correlations for most feature-distribution-based detectors remain close to zero, whereas model-output-based detectors show substantially stronger positive correlations ($\rho$ = 0.73-0.86), with SPLL as a notable exception among the feature-distribution-based detectors ($\rho$ = 0.61). These results suggest that monitoring model outputs may track the relative magnitude of model deterioration more closely within the investigated covariate shift scenarios.
+
+However, a stronger correlation does not necessarily imply better detection performance. As demonstrated in Q1, model-output-based detectors frequently show low alarm rates even for changes in prediction-relevant features. Spearman's correlation captures the consistency of the ranking between alarm rates and model harm, but not whether harmful changes are detected reliably or sufficiently early.
+
+The differences between the two scenario groups also show that the observed correlations depend on the composition of the evaluation scenarios. They should therefore be interpreted as descriptive associations within the simulated setting rather than as general measures of detector quality.
+
+\subsubsection{Overall Interpretation}
+The results indicate that sensitivity to observable distributional changes and sensitivity to model deterioration are distinct properties. Feature-distribution-based detectors can identify substantial changes in \textit{P(X)} without considering their predictive consequences, whereas model-output-based detectors may suppress changes with little influence on predictions but also miss relevant shifts. Moreover, changes in \textit{P(y |}\textit{ X)} can remain undetected when they do not affect the monitored distributions.
+
+Consequently, no universal ranking of the investigated detectors can be derived from these results. Their suitability depends on the monitoring objective, the expected drift mechanisms, and the relative importance of detecting distributional changes versus identifying potential deterioration in predictive performance.

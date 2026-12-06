@@ -1,0 +1,10 @@
+% Caption and note: wording from Sixth_Draft_Thesis_FD.docx. Numbers come from Tabellen/generated/ (scripts/update_results.py).
+\begin{table}[htbp]
+\centering
+\caption{Window alarm rates (\%) of the control scenarios (windows 10--19, 100 evaluation streams, window-level threshold, $\alpha = 0.05$ per window).}
+\label{tab:control_scenarios}
+\begin{adjustbox}{max width=\textwidth}
+\input{Tabellen/generated/control_scenarios}
+\end{adjustbox}
+\tablenote{WS = Wasserstein; PCA, SRP = PCA + KS, SRP + KS; MD = margin density. V = virtual twin; M = mixed drift with the same $P(X)$ and an additional change of $P(Y \mid X)$ ($\theta = 0.3$). Scores are identical window by window in all control pairs (maximum absolute difference 0 over 100 streams $\times$ 20 windows); $\theta = 0.3$ yields the same rates as no drift. Full table including stream-level false alarm rates in Appendix \todo{??}. \todo{The table now also shows the row $\theta = 0.3$; adjust the note if needed.}}
+\end{table}

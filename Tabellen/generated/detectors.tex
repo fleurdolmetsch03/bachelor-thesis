@@ -1,0 +1,26 @@
+% Written by scripts/update_results.py from results/tables/detectors.csv of the code repository; do not edit by hand.
+\begin{tabular}{lll}
+\toprule
+Detector & Monitored representation & Detection score \\
+\midrule
+\multicolumn{3}{l}{\textit{Raw inputs, univariate}} \\
+KS & individual features & $-\log_{10}\min_j p_j^{\mathrm{KS}}$ \\
+Wasserstein & individual features & $\max_j W_1^{(j)}$ \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Raw inputs, multivariate}} \\
+MMD & joint feature vector & $m\cdot\widehat{\mathrm{MMD}}^2$ (RBF kernel) \\
+C2ST & joint feature vector & $-\log_{10} p$ of $k$-NN accuracy \\
+D3 & joint feature vector & AUC of logistic regression \\
+SPLL & joint feature vector & mean Mahalanobis$^2$ to nearest cluster \\
+IBDD & joint feature vector & standardized mean squared deviation \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Projection}} \\
+PCA + KS & principal components & $-\log_{10}\min_k p_k$ (KS test) \\
+SRP + KS & sparse random projection & $-\log_{10}\min_k p_k$ (KS test) \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Model-based}} \\
+BBSDs & predicted probability $\hat p$ & $-\log_{10} p$ (KS test) \\
+BBSDh & predicted class & $-\log_{10} p$ ($\chi^2$ test) \\
+Margin Density & share with $0.25 \le \hat p \le 0.75$ & $-\log_{10} p$ ($\chi^2$ test) \\
+\bottomrule
+\end{tabular}

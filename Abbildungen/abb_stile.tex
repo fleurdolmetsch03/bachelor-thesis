@@ -1,0 +1,20 @@
+% =====================================================================
+% Shared colours and styles for all figures and tables.
+% Loaded once in Bachelor_Thesis.tex after tikz/pgfplots.
+% =====================================================================
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit}
+
+\definecolor{thesisBlue}{HTML}{1F5FA9}
+\definecolor{thesisOrange}{HTML}{C1571A}
+\definecolor{thesisInk}{HTML}{1A1A1A}
+\definecolor{thesisGrey}{HTML}{6B6B6B}
+\definecolor{thesisGreyLight}{HTML}{C8C8C8}
+\definecolor{thesisBoxBg}{HTML}{F4F6F8}
+
+\pgfplotsset{compat=1.18}
+
+\tikzset{
+  box/.style={draw=thesisGrey, line width=0.5pt, fill=thesisBoxBg,
+    rounded corners=2pt, inner sep=5pt, align=center, font=\footnotesize},
+  arrow/.style={-{Stealth[length=4pt]}, thesisGrey, line width=0.6pt}
+}

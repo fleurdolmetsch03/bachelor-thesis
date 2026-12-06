@@ -1,0 +1,8 @@
+% Caption and note: wording from Sixth_Draft_Thesis_FD.docx. Numbers come from Tabellen/generated/ (scripts/update_results.py).
+\begin{table}[htbp]
+\centering
+\caption{Spearman rank correlation between window alarm rate and the change in excess log loss across scenarios}
+\label{tab:spearman_excess_log_loss}
+\input{Tabellen/generated/alarm_harm_spearman_excess_log_loss}
+\tablenote{Alarm rate: mean window alarm rate in windows 10--19 (window-level threshold, $\alpha = 0.05$), 100 paired evaluation streams. Harm: change in excess log loss relative to the no-drift stream, evaluated under each scenario's own $P(X)$. The 30 drift scenarios are the 24 mechanism scenarios plus 2 pure concept-drift scenarios and 4 twin scenarios. The corresponding correlations with $-\Delta$ AUC are reported in Table~\ref{tab:spearman_auc}.}
+\end{table}

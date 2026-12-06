@@ -1,0 +1,156 @@
+% =====================================================================
+% Bachelor Thesis - Fleur Dolmetsch
+% B.Sc. Computational Business Analytics, Frankfurt School of Finance & Management
+%
+% Main file. In Overleaf: Menu -> Main document = this file, Compiler = pdfLaTeX.
+% Bibliography: biblatex with biber (Overleaf runs both automatically).
+%
+% Structure:
+%   Chapters/            one file per chapter
+%   Abbildungen/         one file per figure (caption, label)
+%   Tabellen/            one file per table (caption, label, note)
+%   Tabellen/generated/  table bodies, written by scripts/update_results.py
+%   Figures/             image files; Figures/results/ written by scripts/update_results.py
+%   references.bib       Zotero export (Better BibLaTeX), not edited by hand
+%
+% FS formatting rules: Times New Roman 12 pt, footnotes 10 pt, line spacing 1.5,
+% at least 9 pt after paragraphs, left/right margin about 3 cm.
+% =====================================================================
+
+\documentclass[12pt, a4paper]{article}
+
+% ---------- Schrift und Sprache ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{amsmath}               % Formeln; muss VOR newtxmath geladen werden
+\usepackage{newtxtext, newtxmath}  % Times-Schrift, entspricht Times New Roman 12 pt (bringt die amssymb-Symbole mit)
+\usepackage{csquotes}              % korrekte Anfuehrungszeichen, wird von biblatex genutzt
+
+% ---------- Seitenlayout ----------
+\usepackage[left=3cm, right=3cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing                              % Zeilenabstand 1,5
+\setlength{\parindent}{0pt}                  % keine Einrueckung ...
+\setlength{\parskip}{9pt plus 2pt minus 1pt} % ... dafuer 9 pt Abstand nach jedem Absatz (FS)
+
+% ---------- Ueberschriften ----------
+\usepackage{titlesec}
+\setcounter{secnumdepth}{3}   % nummeriert bis 1.1.1
+\setcounter{tocdepth}{3}      % Inhaltsverzeichnis bis 1.1.1
+% \raggedright: Ueberschriften flattern rechts statt gestreckt und getrennt zu werden
+\titleformat{\section}{\normalfont\Large\bfseries\raggedright}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsubsection}{1em}{}
+
+% ---------- Tabellen, Abbildungen, Formeln ----------
+\usepackage{graphicx}
+\usepackage{booktabs}     % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}     % Tabellen ueber die volle Textbreite
+\usepackage{longtable}    % mehrseitige Tabellen
+\usepackage{makecell}
+\usepackage{enumitem}    % [resume] continues a numbered list
+\usepackage{adjustbox}   % max width=\textwidth for wide tables
+\usepackage{etoolbox}
+% Einheitlicher Tabellenstil: kleinere Schrift, einfacher Zeilenabstand, etwas Luft zwischen Zeilen
+\AtBeginEnvironment{table}{\small\setstretch{1.0}\renewcommand{\arraystretch}{1.35}}
+% Spaltentyp L = flexible Breite (wie X), aber linksbuendig ohne Blocksatz
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{float}        % [H]-Platzierung
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage[section]{placeins}   % Abbildungen bleiben in ihrem Kapitel
+\usepackage[table]{xcolor}  % table: cell colours in Tables 3 and 9
+\usepackage{tikz}
+\usepackage{pgfplots}
+\input{Abbildungen/abb_stile}  % gemeinsame Farben und Stile fuer alle Abbildungen
+
+% Quellenzeile unter Abbildungen und Tabellen, z. B. \figsource{Own illustration.}
+% Note below a table, e.g. \tablenote{Mean over 100 streams.}
+\newcommand{\tablenote}[1]{\par\vspace{3pt}{\raggedright\footnotesize\textit{Note.} #1\par}}
+\newcommand{\figsource}[1]{\par\vspace{3pt}{\raggedright\footnotesize\textit{Source:} #1\par}}
+
+% ---------- Code im Anhang ----------
+\usepackage{listings}
+\lstdefinestyle{thesiscode}{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{thesisBlue}\bfseries,
+  commentstyle=\color{thesisGrey}\itshape,
+  stringstyle=\color{thesisOrange},
+  numbers=left, numberstyle=\ttfamily\tiny\color{thesisGrey}, numbersep=8pt,
+  frame=tb, rulecolor=\color{thesisGreyLight},
+  breaklines=true, showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true, captionpos=b
+}
+
+% ---------- Arbeitshilfen (vor der Abgabe muessen alle weg sein) ----------
+% \todo{...} markiert offene Stellen rot im PDF, z. B. \todo{SOURCE NEEDED: Behauptung}
+\newcommand{\todo}[1]{{\color{red}\textbf{[#1]}}}
+
+% ---------- Literaturverzeichnis ----------
+\usepackage[backend=biber, style=apa, sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+
+% ---------- Anhang ----------
+\usepackage[titletoc, title]{appendix}  % "Appendix A ..." in Text und Inhaltsverzeichnis
+
+% ---------- Links im PDF (immer als letztes Paket laden) ----------
+\usepackage[hidelinks]{hyperref}
+
+% =====================================================================
+\begin{document}
+
+% ---------- Deckblatt ----------
+\pagenumbering{alph}  % unsichtbare Nummer fuers Deckblatt, verhindert doppelte Link-Ziele
+\input{Chapters/00_Titlepage}
+
+% ---------- Verzeichnisse (roemische Seitenzahlen) ----------
+\pagenumbering{Roman}
+\setcounter{page}{2}
+
+\input{Chapters/00_Abstract}
+
+\clearpage
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents
+
+\clearpage
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+
+\clearpage
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+
+\clearpage
+\input{Chapters/00_Abbreviations}
+
+% ---------- Main text (arabic page numbers from 1) ----------
+\clearpage
+\pagenumbering{arabic}
+
+\include{Chapters/01_Introduction}
+\include{Chapters/02_Conceptual_Foundations}
+\include{Chapters/03_Experimental_Design}
+\include{Chapters/04_Results}
+\include{Chapters/05_Discussion}
+\include{Chapters/06_Limitations}
+\include{Chapters/07_Conclusion}
+
+% ---------- References ----------
+\clearpage
+\printbibliography[title={References}, heading=bibintoc]
+
+% ---------- Appendix ----------
+\clearpage
+\begin{appendices}
+  \input{Chapters/08_Appendix_Detectors}
+  \input{Chapters/09_Appendix_Tables_Figures}
+  \input{Chapters/10_Appendix_Contribution}
+  \input{Chapters/11_Appendix_AI}
+\end{appendices}
+
+% ---------- Declaration of Authorship ----------
+\clearpage
+\input{Chapters/12_Declaration}
+
+\end{document}

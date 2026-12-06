@@ -1,0 +1,26 @@
+% =====================================================================
+% Limitations & Further Research
+% Converted from Sixth_Draft_Thesis_FD.docx; text unchanged.
+% =====================================================================
+\section{Limitations \& Further Research}
+
+\subsection{Limitations}
+\begin{itemize}
+\item One synthetic data-generating process, one model class, tabular data
+\item Fixed window size of 500 and one fixed reference window
+\item Abrupt drift only, strenth levels, mixture share and twin $\theta$ set
+\item Relevance axis on one feature each
+\item Harm evaluated under the scenario's own P(X)
+\item No real world data
+\item No high-dimensional data such as images
+\item The temporal analysis is restricted to repeated window-based testing with fixed decision thresholds
+\item Deine Stream-Level-Kalibrierung kontrolliert die Fehlalarmwahrscheinlichkeit über genau zehn Fenster beziehungsweise 5.000 Patienten. Sie garantiert nicht, dass die Fehlalarmwahrscheinlichkeit bei einer unbegrenzt langen Überwachung ebenfalls 5 \% beträgt.
+\end{itemize}
+
+\subsection{Further Research}
+\begin{itemize}
+\item Incremental / gradual drift for the temporal analysis
+\item Looking at Sequential decision rules that incorporate previous detector scores
+\item Harm under a fixed reference distribution Q(X) to separate concept and reweighting effects
+\item Real-data case study; other model classes; label-efficient confirmation strategies
+\end{itemize}

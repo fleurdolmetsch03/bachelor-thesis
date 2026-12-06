@@ -1,0 +1,20 @@
+# LaTeX build files (Overleaf builds the PDF itself)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdf
+!Figures/**/*.pdf
+
+# Python / macOS
+__pycache__/
+.DS_Store

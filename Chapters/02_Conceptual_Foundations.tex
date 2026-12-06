@@ -1,0 +1,207 @@
+% =====================================================================
+% Conceptual Foundations
+% Converted from Sixth_Draft_Thesis_FD.docx; text unchanged.
+% =====================================================================
+\section{Conceptual Foundations}
+In the following, the theoretical foundations are presented and consolidated into a clearly defined taxonomy which serves as basis and common understanding for the discussion that follows.
+
+\subsection{Drift: terms and formal definitions}
+Model shift (or drift) is commonly defined as a change in the distribution of a machine learning system, whereby the joint distribution of inputs and outputs differs between training and production (Moreno-Torres et al., 2012, Def. 1, p. 522). Formally, it is defined as:
+
+\[ P_{t}(X, y) \neq P_{t+1}(X, y) \]
+It can be caused by either sample selection bias in a stationary environment or an evolution of real-world conditions in a non-stationary environment (Moreno-Torres et al., 2012, Sec. 6). The terms \textit{`drift'} and \textit{`shift'} are oftentimes used interchangeably in much of the literature (e.g., Moreno-Torres et al., 2012, p. 522; Lu et al., 2019, PDF p. 2; Greco et al., 2025, PDF p. 2), however, there is a distinction to be made between the two concepts. Even though both terms refer to the same phenomenon of their joint distribution changing, they differ in whether two data sets or two points in time are being compared or whether there is a development over time, also known as stream, which is being considered. Consequently, in the context of non-stationary environments, the term \textit{`drift'} is employed. These drifts can have different effects on the model's performance, which, in turn, can have an impact on its predictions. Drift can be categorised into 3 key types (Moreno-Torres et al., 2012, pp. 523-524):
+
+\begin{enumerate}
+\item Virtual Drift (also known as covariate drift)
+\item Prior Probability Drift (also known as label or target drift)
+\item Concept Drift
+\end{enumerate}
+
+\subsubsection{Virtual Drift}
+Virtual drift is defined as a change in the input data without the actual relationship between the input and output being affected (Gama et al., 2014, p. 1:4; Moreno-Torres et al., 2012, Def. 2, p. 523). Mathematically it can be expressed as:
+
+\[ P_{t}(X) \neq P_{t+1}(X) \]
+\textit{while}
+
+\[ P_{t}(y \mid X) = P_{t+1}(y \mid X) \]
+\textit{resulting in}
+
+\[ P_{t}(X, y) \neq P_{t+1}(X, y) \]
+Since the factor \textit{P(X)} changes, the joint distribution of the input and output also shifts automatically. This is expressed by the product rule of probability theory resulting in an overall shift of the dataset.
+
+\subsubsection{Prior Probability Drift}
+Prior probability drift occurs when the distribution of the target or output variable changes which causes the input distribution \textit{P(X) }to change automatically, while the causal relationship \textit{P(y}\textit{ | X}\textit{)} remains constant (Moreno-Torres et al., 2012, Def. 3, p. 523).
+
+This phenomenon occurs whenever the target variable \textit{y }is the cause of the observed features \textit{X} (Moreno-Torres et al., 2012, p.522)\textit{. }An example of this could be a disease \textit{(y)} which triggers specific symptoms \textit{(X)}. The following conditions apply:
+
+\[ P_{t}(y) \neq P_{t+1}(y) \]
+\textit{while}
+
+\[ P_{t}(y \mid X) = P_{t+1}(y \mid X) \]
+\textit{which implies}
+
+\[ P_{t}(X) \neq P_{t+1}(X) \]
+\textit{and}
+
+\[ P_{t}(X, y) \neq P_{t+1}(X, y) \]
+
+\subsubsection{Concept Drift}
+The most interesting case is presented by the phenomenon of concept drift, expressing every situation, in which the conditional probability of the target variable \textit{y} changes given the input data \textit{X}. It is important to note that no restrictive statement is made regarding the input distribution \textit{P(X) }when it comes to concept drift, hence the input may remain the same or it may also change (Gama et al., 2014, p. 1:4). Formally, concept drift is defined as:
+
+\[ P_{t}(y \mid X) \neq P_{t+1}(y \mid X) \]
+\textit{which implies}
+
+\[ P_{t}(X, y) \neq P_{t+1}(X, y) \]
+\textbf{\textit{Pure Real Drift}}
+
+Pure real drift presents a type of concept drift and occurs when only the relationship between input and output changes, while the distribution of the input itself remains completely unchanged (Lu et al., 2019, p. 3; Hinder et al., 2023, Def. 2, p.168):
+
+\[ P_{t}(y \mid X) \neq P_{t+1}(y \mid X) \]
+\textit{while}
+
+\[ P_{t}(X) = P_{t+1}(X) \]
+\textit{which implies}
+
+\[ P_{t}(X, y) \neq P_{t+1}(X, y) \]
+Thus, the decision boundary shifts even when the input patterns are identical.
+
+\textbf{\textit{Mixed }}\textbf{\textit{Drift}}
+
+If both the input \textit{P(X) }and the conditional probability \textit{P(y | X) }are affected by a distributional change (Lu et al., 2019, PDF p. 3), a distinction is made based on whether the two phenomena are related (own terminology, building on Source III in Lu et al., 2019, PDF p. 3). In the case of a `\textit{coupled drift'}, the occurrence of virtual drift and real concept drift does not only happen simultaneously but also stands in a causal, temporal or spatial relation to each other. The change in the input \textit{P(X) }is directly linked to the change in the conditional probability \textit{P(y | X)} and hence in the optimal decision boundary derived from it. `\textit{Separated d}\textit{rift}' on the other hand is defined as an independent, temporally isolated or spatially distinct occurrence of virtual drift and real drift. In this thesis, the distinction is operationalised spatially: in a coupled drift, \textit{P(X)} changes in the same region of the feature space in which \textit{P(y | X)} changes, whereas in a separated drift, \textit{P(X)} changes in a different region (see Section 3.4). In both cases however we can denote the effects as:
+
+\[ P_{t}(y \mid X) \neq P_{t+1}(y \mid X) \]
+\textit{while}
+
+\[ P_{t}(X) \neq P_{t+1}(X) \]
+
+\subsubsection{No Drift}
+The last possible scenario that is essential to consider is the case of no drift where there is neither a change in the input distribution nor a change in the conditional probability between input and output. In this case the model's performance is not being affected. No drift often serves as control scenario to evaluate and detect changes in the distributions through a comparison to the no drift scenario. We express it as such:
+
+\[ P_{t}(X) = P_{t+1}(X) \]
+\textit{while}
+
+\[ P_{t}(y \mid X) = P_{t+1}(y \mid X) \]
+\textit{which implies}
+
+\[ P_{t}(y) = P_{t+1}(y) \]
+
+\subsection{Monitoring without labels}
+In order to combat model divergence, it is imperative to ascertain the nature of the drift in question and its potential impact on the model's performance. According to Moreno-Torres et al. (2012, pp. 523-524) a drift can sit in \textit{P(X)}, \textit{P(y)} or \textit{P(y | X)} which, depending on the combination of these drifts, is characterised as one of the drift types described above. Important to keep in mind however is, that some of these scenarios can break a model which leads to a degradation in its performance whereas some do not (Hinder et al., 2023, Thm. 3, pp. 169-170).
+
+In this thesis, monitoring approaches are structured into three layers (building on Kore et al., 2024, PDF p. 2; cf. Gemaque et al., 2020, p. ?), which are distinguished based on the information available at the time of measurement:
+
+\textbf{\textit{Data Layer}}
+
+The data layer monitors only the distribution of the input data \textit{X}. Since neither model predictions \textit{$\hat{y}$} nor true labels \textit{y} are required, this layer operates entirely unsupervised and enables the monitoring of distributional changes as new input data become available.
+
+\textbf{\textit{Model Layer}}
+
+Instead of solely relying on the input data itself, the model layer examines the behaviour of the model and its predictions \textit{$\hat{y}$} based on the inputs \textit{X}, but likewise requires no true labels \textit{y}. Since the internal decision logic \textit{P($\hat{y}$}\textit{ | X) }of a frozen model is static, this layer primarily measures the resulting prediction distribution \textit{P($\hat{y}$}\textit{)} as well as the model's confidence values. In practice, the model layer uses various signals from the model structure and the predictions without needing actual labels \textit{y, }such as its output distribution\textit{ P($\hat{y}$}\textit{),} its model uncertainty (also known as confidence or entropy) or its latent space and embeddings, especially when it comes to neural networks.
+
+\textbf{\textit{Performance Layer}}
+
+The performance layer uses a loss function \textit{L(y, $\hat{y}$}\textit{)} to directly compare the model's predictions \textit{$\hat{y}$} with the ground truth \textit{y}. Unlike the preceding layers, it requires labelled data (Gemaque et al., 2020, p. ?) and therefore has access to the information necessary to investigate changes in the conditional distribution \textit{P(y | X) }(Hinder et al., 2023, Thm. 1, p. 168) and to assess predictive performance directly. However, access to labelled data does not guarantee the successful detection of concept drift, as changes in the conditional distribution do not necessarily result in observable changes in the monitored performance metric (Hinder et al., 2023, Thm. 3, pp. 169--170; cf. Kore et al., 2024, PDF pp. 2--3).
+
+In order to decide whether or not an intervention is necessary depends on which drift type is detected. There are two common approaches on detecting different types of drifts resorting to the different layer types:
+
+\subsubsection{Performance Based Approaches}
+The intuitive way on detecting different types of drift is to continuously monitor some error-related metric, such as accuracy, F-measure, precision, and recall (Gemaque et al., 2020, p. PAGE MISSING). This approach makes use of the performance layer and hence requires true labels in order to estimate errors. In most real-world settings however, true labels either occur in scarcity, arrive with extensive verification latency or never become available at all (Grzenda et al., 2019, p. PAGE MISSING; Gemaque et al. 2020, p. PAGE MISSING). Additionally, acquiring labels is oftentimes very time-intensive and expensive (Sethi \& Kantardzic, 2017, p. PAGE MISSING). Thus a performance based approach is oftentimes not applicable to such settings. The only option is to make predictions based on the data that is available.
+
+\subsubsection{Data Distribution Approaches}
+The alternative approach is to rely on distribution-monitoring measures such as location, density and range (Gemaque et al., 2020, p. PAGE MISSING) which can be drawn from the input distribution \textit{P(X) }or the model layer components such as the model predictions when true labels are not at hand. Unsupervised methods rely on the assumption that drift in the features or in the distribution of predictions indicates a possible loss of performance (Cerqueira et al., 2026, p.2; Kivimäki et al., 2025, p. 210).
+
+\subsection{Unsupervised drift detectors}
+Unsupervised drift detectors differ in the composition of the individual steps within the drift detection pipeline, which can be described as a generic five-step process (adapted from Lu et al., 2019, PDF pp. 3--4; Gemaque et al., 2020, p. ?; Hinder et al., 2024, p. 5) for making an alarm decision (\textit{`drift detected' }versus \textit{`no drift'}) based on production data. While the monitoring layers determine what is monitored, this pipeline defines exactly how the measurement is carried out from a technical and statistical perspective.
+
+\subsubsection{Information Source}
+The first step specifies which data to extract from the monitoring layers. Depending on the availability of labels, these include input data \textit{X} (data layer), the model outputs \textit{$\hat{y}$} or hidden layer activations (model layer), or the calculated prediction errors (performance layer).
+
+\subsubsection{Representation}
+The representation determines how the data is presented to the drift detector. Depending on the dimensionality and structure of the data, statistical comparisons can be performed either directly on the raw inputs or on transformed representations. For high-dimensional data such as images, text or tabular data with numerous features, transformations can reduce computational complexity and enable statistical comparisons. Common approaches include dimensionality reduction through principal component analysis (PCA) or random projections, learned embeddings, discretisation into histogram bins, and the use of model outputs, such as predicted probabilities or class labels (Rabanser et al., 2019, p. 13). The choice of representation influences the distributional changes observable to the detector, as transformations may preserve, attenuate or discard information contained in the original data.
+
+\subsubsection{Detection Statistic}
+Based on the chosen representation, the aim is to compute a numerical statistic that quantifies the discrepancy between the current and reference distributions. Depending on the approach, this discrepancy can be measured at the level of individual features, across the joint distribution, or within a model-specific representation.
+
+The choice of detection statistic influences the sensitivity to different types of drift, as well as the computational complexity and interpretability of the detection method.
+
+\subsubsection{Calibration}
+Calibration determines how the observed test statistic should be interpreted in relation to its expected behaviour in the absence of drift. Formally, each detector performs a two-sample test on its monitored representation \textit{g(X)}, where \textit{g} is the identity for raw features, a fixed projection, or the output of the frozen model (Rabanser et al., 2019, p. 2). For a reference window \textit{R} and a test window \textit{T}, the hypotheses are \textit{H}\textsubscript{0}: \textit{P\textsubscript{R}}\textit{(g(X)) = P\textsubscript{T}}\textit{(g(X))} and \textit{H}\textsubscript{1}: \textit{P\textsubscript{R}}\textit{(g(X)) $\neq$ P\textsubscript{T}}\textit{(g(X))}. Depending on the detection method used, calibration may involve estimating the null distribution through permutation tests, bootstrapping or theoretical probability distributions (e.g., Rabanser et al., 2019, p. 4). The resulting statistic can be expressed as a p-value or a standardised score, or it can be evaluated against an empirically determined threshold. However, not all detectors require a separate calibration step, as some methods apply predefined or heuristic thresholds directly to their test statistics.
+
+\subsubsection{Decision Rule}
+The decision rule establishes the conditions under which a drift alarm is triggered, based on the observed test statistic or calibrated score. This may involve applying a fixed threshold independently to each test window, or using a sequential approach that incorporates information from multiple observations over time.
+
+The choice of decision rule affects detection sensitivity, the frequency of false alarms, and detection delay. It results in the trade-off between rapid detection and robustness to random fluctuations.
+
+Throughout this thesis, an alarm is considered a false alarm if the null hypothesis \textit{H\textsubscript{0}} holds, meaning that the distribution of the monitored representation has not changed. The probability of such an alarm corresponds to the type I error rate, which is controlled through calibration. However, a detector may also correctly identify a distributional change that has no negative impact on predictive performance, for example a shift in a prediction-irrelevant feature. Such alarms are referred to as non-actionable alarms. While calibration aims to control the false alarm rate, the extent to which a detector filters out non-actionable changes depends on its selectivity.
+
+\subsection{What label-free monitoring can see in theory}
+Although there are numerous different kinds of unsupervised drift detection methods proposed, the assumed link between \textit{`drift'} and \textit{`loss of performance'} does not hold in general (Hinder et al., 2023, Thm. 3, pp. 169--170; Kivimäki et al., 2025, p. 210).
+
+It is mathematically proven that without labels, a change in the underlying relationship \textit{P(y | X) }cannot be identified at all (Hinder et al., 2023, Thm. 1, p. 168; Hinder et al., 2024, p. 4). Under pure real drift, \textit{P(X)} is unchanged, and since the distribution of any fixed function \textit{g(X)} is fully determined by \textit{P(X)}, every statistic of \textit{X}, projection or model output has the same distribution as without drift (cf. Lukats et al., 2025, p. 2). Observing \textit{P(X)} only gives an indirect warning signal, and can therefore easily result in false positives if no concept change happens to come with an input shift.
+
+Similarly, not all changes in \textit{P(y | X) }are visible from \textit{P(X)} (Gama et al., 2014, p. 1:5), potentially resulting in false negatives when pure real drift is being overlooked. Consequently, estimating accuracy without labels always rests on pure assumptions about the kind of shift (Garg et al., 2022, Prop. 1, p. 4; Cor. 1, p. 5) and cannot be considered as proof of a change in \textit{P(y | X)}.
+
+\subsection{How detectors are compared in the literature}
+Although label-free drift detectors are subject to fundamental limitations in identifying changes in \textit{P(y}\textit{ | X)}, existing studies report substantial differences in detection performance across methods. These differences are not necessarily in conflict with the theoretical limitations discussed above, as empirical evaluations may assess the ability to detect observable distributional changes rather than changes in the conditional relationship itself.
+
+However, reported performance differences must be interpreted in the context of the respective experimental setting. Factors such as the type and magnitude of distributional changes, data dimensionality, sample size, monitored representation, and decision thresholds may influence the relative performance of individual detectors (Rabanser et al., 2019, p. 6; Kore et al., 2024, p. 3; Lukats et al., 2025, p. 17).
+
+The following subsections present selected claims from the drift detection literature that form the basis of the subsequent empirical investigation. The selection is restricted to claims that can be examined within the experimental framework of this study. Findings concerning factors that are not systematically varied, such as sample size or data dimensionality, are therefore not included in the subsequent empirical re-evaluation.
+
+\subsubsection{Rabanser et al. (2019)}
+In their study `\textit{Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift'}, Rabanser et al. (2019) investigate the effectiveness of different approaches to detecting dataset shift, focusing specifically on observable changes in the input distribution P(X) (Rabanser et al., 2019, p. 3). Their experimental framework compares combinations of data representations and statistical testing procedures across different types and magnitudes of distributional changes, primarily using image classification datasets.
+
+\begin{enumerate}
+\item \textbf{RAB-C1}\textbf{: Effectiveness of model-output-based representations}
+\end{enumerate}
+
+Rabanser et al. identify Black Box Shift Detection using soft predictions (BBSDs) as a particularly effective approach to detecting dataset shift (Rabanser et al., 2019, p. 6). By monitoring predicted class probabilities rather than the original input features, BBSDs provides a lower-dimensional, model-dependent representation of the data. In their empirical evaluation, this representation performs favourably compared with alternative dimensionality reduction techniques (Rabanser et al., 2019, Tab. 1a, p. 7).
+
+\begin{enumerate}[resume]
+\item \textbf{RAB-C2}\textbf{: Comparability of univariate and multivariate tests}
+\end{enumerate}
+
+The authors report that univariate statistical tests combined with Bonferroni correction achieve detection performance comparable to that of multivariate testing approaches across the investigated distributional shifts (Rabanser et al., 2019, pp. 6, 9). Their findings suggest that computationally simpler univariate methods can provide competitive detection performance within their experimental setting.
+
+\subsubsection{Lukats et al. (2025)}
+Lukats et al. (2025) evaluate label-free drift detection methods across different data streams and performance metrics (Lukats et al., 2025, p. 1). Their study addresses both the limitations of detecting concept drift from unlabelled data and the relative suitability of individual detection methods under different evaluation criteria.
+
+\begin{enumerate}
+\item \textbf{LUK-C1: Detectability of concept drift through accompanying covariate shift}
+\end{enumerate}
+
+Lukats et al. state that detectors monitoring the feature distribution can only respond to concept drift when it is accompanied by an observable change in \textit{P(X)} (Lukats et al., 2025, p. 2). This is because changes in the conditional relationship \textit{P(y | X)} are not directly observable from unlabelled feature data.
+
+\begin{enumerate}[resume]
+\item \textbf{LUK-C2}\textbf{: Detector recommendations depending on the evaluation objective}
+\end{enumerate}
+
+Based on their empirical evaluation, the authors recommend D3, IBDD, and SPLL, depending on the performance metric considered (Lukats et al., 2025, p. 1; Tab. 15, p. 18). The recommended methods rely on different statistical principles. D3 assesses the distinguishability of reference and current observations through a domain classifier, IBDD measures discrepancies between observations, and SPLL evaluates distances relative to the reference data structure (Lukats et al., 2025, pp. 6--8). The authors also point out the influence of implementation choices on detection performance, particularly the contribution of the reset mechanism to the reported performance of IBDD (Lukats et al., 2025, p. 14).
+
+\subsubsection{Sethi \& Kantardzic (2017)}
+Sethi and Kantardzic (2017) propose Margin Density Drift Detection (MD3) as an approach to detecting drift in the absence of immediate access to labels (Sethi \& Kantardzic, 2017, p. 1). Instead of monitoring the entire feature distribution, the method focuses on the proportion of observations located within the uncertainty region of a trained classifier (Sethi \& Kantardzic, 2017, p. 10). They assume that changes affecting this region are more informative for model monitoring than arbitrary changes in the input distribution.
+
+\begin{enumerate}
+\item \textbf{SK-C1: Indirect detection of concept drift through margin density}
+\end{enumerate}
+
+Sethi and Kantardzic suggest that monitoring changes in margin density allows changes in \textit{P(y}\textit{ | X)} to be tracked indirectly without requiring labels during the monitoring process (Sethi \& Kantardzic, 2017, pp. 2, 9). Changes in the proportion of observations within the classifier's uncertainty region are used as indicators of potential concept drift.
+
+\begin{enumerate}[resume]
+\item \textbf{SK-C2}\textbf{: Selectivity towards prediction-relevant distributional changes}
+\end{enumerate}
+
+The authors argue that monitoring margin density allows the detector to focus on distributional changes affecting the classifier's uncertainty region while remaining less sensitive to irrelevant changes (Sethi \& Kantardzic, 2017, pp. 1-2; Tab. 2, p. 12). By restricting the monitored representation to information derived from the prediction model, Margin Density aims to provide greater selectivity towards changes that may affect predictive performance.
+
+\subsection{Research Gap}
+The reviewed studies point to several factors that may influence the performance of label-free drift detectors, including the monitored representation, the statistical testing procedure, data dimensionality, sample size, and the evaluation objective. However, the reported findings are obtained under different experimental conditions, making it difficult to determine the extent to which they generalise across drift mechanisms and application settings (cf. Gemaque et al., 2020, p. 15).
+
+Three aspects are particularly relevant to this study.
+
+\begin{enumerate}
+\item First, the relative effectiveness of different representations and statistical testing procedures may depend on the specific mechanism of distributional change. Univariate tests, multivariate distances, and classifier-based approaches capture different properties of the underlying distribution (cf. Hinder et al., 2024, p. 15). Consequently, their relative performance may vary depending on whether changes occur in location, dispersion, dependency structure, or population composition.
+\item Second, claims regarding the indirect detection of concept drift must be considered in light of the theoretical limitations of label-free monitoring. For a fixed prediction model, both feature-based and model-output-based representations are derived from \textit{X}. It therefore remains necessary to distinguish the detection of observable distributional changes from the identification of changes in \textit{P(y}\textit{ | X)}.
+\item Third, the ability to detect distributional changes does not necessarily imply the ability to identify deterioration in predictive performance. Model-output-based representations may suppress changes in features with little predictive relevance, but this selectivity may also reduce sensitivity to certain relevant changes. Furthermore, differences in the definition of false alarms (relative to distributional change or to performance loss) and in their calibration complicate comparisons across existing studies (Cerqueira et al., 2026, p. 4; Lukats et al., 2025, p. 14).
+\end{enumerate}
+
+These considerations motivate a controlled empirical investigation in which drift mechanisms, strengths, and feature relevance are systematically varied while detectors are evaluated under a common calibration protocol. The objective is to examine the conditions under which the reported literature claims hold, identify their limitations, and assess the relationship between drift detection sensitivity and actual model deterioration.
