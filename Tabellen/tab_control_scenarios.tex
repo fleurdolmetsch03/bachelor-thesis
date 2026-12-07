@@ -6,5 +6,5 @@
 \begin{adjustbox}{max width=\textwidth}
 \input{Tabellen/generated/control_scenarios}
 \end{adjustbox}
-\tablenote{WS = Wasserstein; PCA, SRP = PCA + KS, SRP + KS; MD = margin density. V = virtual twin; M = mixed drift with the same $P(X)$ and an additional change of $P(Y \mid X)$ ($\theta = 0.3$). Scores are identical window by window in all control pairs (maximum absolute difference 0 over 100 streams $\times$ 20 windows); $\theta = 0.3$ yields the same rates as no drift. Full table including stream-level false alarm rates in Appendix \todo{??}. \todo{The table now also shows the row $\theta = 0.3$; adjust the note if needed.}}
+\tablenote{WS = Wasserstein; PCA, SRP = PCA + KS, SRP + KS; MD = margin density. V = virtual twin; M = mixed drift with the same $P(X)$ and an additional change of $P(Y \mid X)$ ($\theta = 0.3$). Scores are identical window by window in all control pairs (maximum absolute difference 0 over 100 streams $\times$ 20 windows). The pure concept drift rows ($\theta = 0.3$ and $\theta = 0.6$) are identical to the no-drift row, as $P(X)$ is unchanged in these scenarios. Stream-level results for the control pairs, including stream-level false alarm rates, are reported in Table~\ref{tab:twin_stream_level} (Appendix~\ref{app:appendix}).}
 \end{table}
