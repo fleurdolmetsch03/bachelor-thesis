@@ -81,7 +81,7 @@ The last possible scenario that is essential to consider is the case of no drift
 \subsection{Monitoring without labels}
 In order to combat model divergence, it is imperative to ascertain the nature of the drift in question and its potential impact on the model's performance. According to \textcite[pp.~523--524]{moreno-torresUnifyingViewDataset2012} a drift can sit in \textit{P(X)}, \textit{P(y)} or \textit{P(y | X)} which, depending on the combination of these drifts, is characterised as one of the drift types described above. Important to keep in mind however is, that some of these scenarios can break a model which leads to a degradation in its performance whereas some do not \parencite[Thm. 3, pp.~169--170]{hinderHardnessNecessitySupervised2023}.
 
-In this thesis, monitoring approaches are structured into three layers \parencites[building on][PDF p.~2]{koreEmpiricalDataDrift2024}[cf.][p.~\todo{page}]{gemaqueOverviewUnsupervisedDrift2020}, which are distinguished based on the information available at the time of measurement:
+In this thesis, monitoring approaches are structured into three layers \parencites[building on][PDF p.~2]{koreEmpiricalDataDrift2024}[cf.][p.~4]{gemaqueOverviewUnsupervisedDrift2020}, which are distinguished based on the information available at the time of measurement:
 
 \textbf{\textit{Data Layer}}
 
@@ -93,7 +93,7 @@ Instead of solely relying on the input data itself, the model layer examines the
 
 \textbf{\textit{Performance Layer}}
 
-The performance layer uses a loss function \textit{L(y, $\hat{y}$}\textit{)} to directly compare the model's predictions \textit{$\hat{y}$} with the ground truth \textit{y}. Unlike the preceding layers, it requires labelled data \parencite[p.~\todo{page}]{gemaqueOverviewUnsupervisedDrift2020} and therefore has access to the information necessary to investigate changes in the conditional distribution \textit{P(y | X) }\parencite[Thm. 1, p.~168]{hinderHardnessNecessitySupervised2023} and to assess predictive performance directly. However, access to labelled data does not guarantee the successful detection of concept drift, as changes in the conditional distribution do not necessarily result in observable changes in the monitored performance metric \parencites[Thm. 3, pp.~169--170]{hinderHardnessNecessitySupervised2023}[cf.][PDF pp.~2--3]{koreEmpiricalDataDrift2024}.
+The performance layer uses a loss function \textit{L(y, $\hat{y}$}\textit{)} to directly compare the model's predictions \textit{$\hat{y}$} with the ground truth \textit{y}. Unlike the preceding layers, it requires labelled data and therefore has access to the information necessary to investigate changes in the conditional distribution \textit{P(y | X) }\parencite[Thm. 1, p.~168]{hinderHardnessNecessitySupervised2023} and to assess predictive performance directly. However, access to labelled data does not guarantee the successful detection of concept drift, as changes in the conditional distribution do not necessarily result in observable changes in the monitored performance metric \parencites[Thm. 3, pp.~169--170]{hinderHardnessNecessitySupervised2023}[cf.][PDF pp.~2--3]{koreEmpiricalDataDrift2024}.
 
 In order to decide whether or not an intervention is necessary depends on which drift type is detected. There are two common approaches on detecting different types of drifts resorting to the different layer types:
 
