@@ -4,4 +4,8 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 
-\todo{Abstract - write last.}
+Unsupervised drift detectors are used to monitor machine learning models when true labels are unavailable. However, their ability to identify concept drift is subject to fundamental theoretical limitations. Despite these limitations, the literature reports considerable differences in detection performance across methods. This raises the question of what these differences actually reflect and whether they provide information about the deterioration of a predictive model.
+
+Using a controlled simulation in a clinical sepsis prediction setting, this thesis examines the behaviour of twelve unsupervised drift detectors under different forms of distributional change and comparable false alarm conditions. The results show that while some detectors are more sensitive to changes in the input data, others are more selective towards changes in prediction-relevant features. Yet even detectors with alarm rates close to 100\% cannot distinguish between scenarios with identical input data but different underlying relationships between inputs and outcomes. Furthermore, monitoring model outputs shows a stronger association with model deterioration when only the input distribution changes, but this association weakens considerably when concept drift scenarios are included.
+
+These findings illustrate why high alarm rates should not be equated with an ability to identify concept drift or model deterioration. The suitability of a drift detector depends on the expected distributional changes and the monitoring objective. While data drift may indicate potential model deterioration, neither the presence nor the absence of an alarm establishes whether a model continues to perform as intended.
