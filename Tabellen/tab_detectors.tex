@@ -3,6 +3,28 @@
 \centering
 \caption[Detectors, monitored representations and detection scores]{Detectors, monitored representations and detection scores}
 \label{tab:detectors}
-\input{Tabellen/generated/detectors}
+% Layout by hand (2026-12-08): grouped by paradigm, shorter scores. Content as in Tabellen/generated/detectors.tex, which is no longer included.
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l l L@{}}
+\toprule
+Paradigm & Detector & Monitored representation & Detection score \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Raw input,\\univariate}} & KS & \multirow{2}{*}{individual features} & $-\log_{10}\min_j p_j$ \\
+ & Wasserstein & & $\max_j W_1^{(j)}$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Raw input,\\multivariate}} & MMD & \multirow{5}{*}{joint feature vector} & $m\cdot\widehat{\mathrm{MMD}}^2$ (RBF) \\
+ & C2ST & & $-\log_{10} p$ ($k$-NN) \\
+ & D3 & & AUC (log.\ regression) \\
+ & SPLL & & mean Mahalanobis$^2$ \\
+ & IBDD & & mean squared deviation \\
+\midrule
+\multirow{2}{*}{Projection} & PCA + KS & principal components & \multirow{2}{*}{$-\log_{10}\min_k p_k$ (KS)} \\
+ & SRP + KS & sparse random projection & \\
+\midrule
+\multirow{3}{*}{Model-based} & BBSDs & predicted probability $\hat p$ & $-\log_{10} p$ (KS) \\
+ & BBSDh & predicted class & $-\log_{10} p$ ($\chi^2$) \\
+ & Margin Density & share with $0.25 \le \hat p \le 0.75$ & $-\log_{10} p$ ($\chi^2$) \\
+\bottomrule
+\end{tabularx}}
 \tablenote{Reference and test window of 500 observations each. Raw-input and projection detectors use the six numerical features, standardized except for KS; model-based detectors use the predictions of the frozen model, which receives all eight features. No labels are used for detection. Larger scores indicate more drift. In the main benchmark, an alarm is raised when the score exceeds a threshold calibrated on no-drift streams ($\alpha = 0.05$ per window). D3, SPLL and IBDD are based on the implementations of \textcite{lukatsBenchmarkSurveyFully2025}; SPLL uses $K = 3$ $k$-means clusters with a common covariance matrix, and IBDD is used without adaptive threshold updates.}
 \end{table}
