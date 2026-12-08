@@ -1,5 +1,5 @@
 % Written by scripts/update_results.py from results/tables/twin_pairs_harm.csv of the code repository; do not edit by hand.
-\begin{tabular}{llccc}
+{\setlength{\tabcolsep}{2pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
 \toprule
 & $P(Y \mid X)$ & $\Delta$ excess log loss & $\Delta$ AUC & Window alarm rate \\
 Scenario & changed & ($\times 10^{-3}$) & ($\times 10^{-2}$) & (\%, 12 detectors) \\
@@ -10,4 +10,5 @@ Coupled M & yes & 0.46 [0.39; 0.52] & $-$1.91 [$-$2.00; $-$1.81] & 5.4--99.9 \\
 Separated V & no & $-$0.10 [$-$0.15; $-$0.06] & 1.79 [1.71; 1.87] & 14.7--99.5 \\
 Separated M & yes & 0.94 [0.88; 1.01] & 0.52 [0.43; 0.62] & 14.7--99.5 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
+}

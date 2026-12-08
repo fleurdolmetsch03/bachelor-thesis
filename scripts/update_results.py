@@ -62,6 +62,15 @@ def tabular(spec, head, rows):
     return "\n".join(lines) + "\n"
 
 
+def tabular_full(spec, head, rows, sep=None):
+    """Like tabular(), but stretched to the full text width (2026-12-08). sep: smaller column
+    padding (e.g. "3pt") for tables that are naturally a little wider than the text."""
+    lines = [f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep{{\\fill}}}}{spec}@{{}}}}", "\\toprule", *head,
+             "\\midrule", *rows, "\\bottomrule", "\\end{tabular*}"]
+    body = "\n".join(lines) + "\n"
+    return f"{{\\setlength{{\\tabcolsep}}{{{sep}}}" + body + "}\n" if sep else body
+
+
 def tabularx(spec, head, rows):
     """Like tabular(), but spread over the full text width (needs tabularx)."""
     lines = [f"\\begin{{tabularx}}{{\\textwidth}}{{{spec}}}", "\\toprule", *head, "\\midrule", *rows,
@@ -159,7 +168,7 @@ def twin_pairs_harm():
         if i == 2:
             rows.append("\\addlinespace")
         rows.append(" & ".join([r[0], r[1], ci(r[2]), ci(r[3]), r[4].replace("-", "--")]) + " \\\\")
-    write("twin_pairs_harm", tabular("llccc", head, rows))
+    write("twin_pairs_harm", tabular_full("llccc", head, rows, sep="2pt"))
 
 
 def side_by_side(cells, head1, head2):
@@ -167,13 +176,14 @@ def side_by_side(cells, head1, head2):
     cells: rows of [name, value, value]; head1/head2: the two header lines of one block."""
     half = (len(cells) + 1) // 2
     left, right = cells[:half], cells[half:] + [["", "", ""]] * (2 * half - len(cells))
-    lines = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcclcc@{}}",
+    # tabcolsep 2pt, fixed 1em gap between the blocks: the fill spacing supplies the gaps; avoids overflow with long headers
+    lines = [r"{\setlength{\tabcolsep}{2pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{\hspace{1em}}lcc@{}}",
              "\\toprule",
              f"{head1} & {head1} \\\\",
              f"{head2} & {head2} \\\\",
              r"\cmidrule(r){1-3}\cmidrule(l){4-6}",
              *[" & ".join(a + b) + r" \\" for a, b in zip(left, right)],
-             "\\bottomrule", "\\end{tabular*}"]
+             "\\bottomrule", "\\end{tabular*}}"]
     return "\n".join(lines) + "\n"
 
 
@@ -188,7 +198,7 @@ def stream_level_fpr():
     head = [r"Detector & Threshold [95\,\% CI] & False alarms & Stream FPR (\%) [Wilson 95\,\% CI] \\"]
     rows = [" & ".join([r[0], num(r[1]), r[2].replace(",", "{,}").replace(" / ", "\\,/\\,"), num(r[3])]) + " \\\\"
             for r in df.itertuples(index=False)]
-    write("stream_level_fpr", tabular("lccc", head, rows))
+    write("stream_level_fpr", tabular_full("lccc", head, rows, sep="3pt"))
 
 
 def window_thresholds_on_streams():
@@ -197,13 +207,13 @@ def window_thresholds_on_streams():
             r"\cmidrule(lr){3-4}",
             r"Detector & (validation) & Validation [Wilson 95\,\% CI] & Evaluation (C00) \\"]
     rows = [" & ".join(r) + " \\\\" for r in df.itertuples(index=False)]
-    write("window_thresholds_on_streams", tabular("lccc", head, rows))
+    write("window_thresholds_on_streams", tabular_full("lccc", head, rows, sep="3pt"))
 
 
 def pre_drift_rates():
     df = read("pre_drift_rates")
     cells = [list(r) for r in df.itertuples(index=False)]
-    write("pre_drift_rates", side_by_side(cells, r"Detector & Window & Streams with", r" & alarm rate (\%) & $\geq 1$ alarm (\%) "))
+    write("pre_drift_rates", side_by_side(cells, r"Detector & Window & Streams", r" & rate (\%) & $\geq 1$ alarm (\%) "))
 
 
 def relevance_difference_matching():
@@ -231,7 +241,7 @@ def twin_stream_level():
             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
             r"Detector & Stream FPR (\%) & Recall & Delay & Recall & Delay \\"]
     rows = [" & ".join(x.replace(",", "{,}") for x in r) + " \\\\" for r in df.itertuples(index=False)]
-    write("twin_stream_level", tabular("lccrcr", head, rows))
+    write("twin_stream_level", tabular_full("lccrcr", head, rows))
 
 
 def drift_parameters_matching():
@@ -244,7 +254,7 @@ def drift_parameters_matching():
         params = [p.replace("x ", r"$\times$\,") for p in (r[2], r[3])]
         rows.append(" & ".join([r[0] if r[0] != last else "", r[1], *params, r[4], r[5]]) + " \\\\")
         last = r[0]
-    write("drift_parameters_matching", tabular("llrrrr", head, rows))
+    write("drift_parameters_matching", tabular_full("llrrrr", head, rows))
 
 
 def copy_figures():
