@@ -62,6 +62,13 @@ def tabular(spec, head, rows):
     return "\n".join(lines) + "\n"
 
 
+def tabularx(spec, head, rows):
+    """Like tabular(), but spread over the full text width (needs tabularx)."""
+    lines = [f"\\begin{{tabularx}}{{\\textwidth}}{{{spec}}}", "\\toprule", *head, "\\midrule", *rows,
+             "\\bottomrule", "\\end{tabularx}"]
+    return "\n".join(lines) + "\n"
+
+
 def grouped_head(first):
     """Two header rows: detector group with cmidrule, then the detector labels."""
     top, rules, col = [first and ""], [], 2
@@ -137,7 +144,9 @@ def mechanism_rates(target):
             rows.append("\\addlinespace")
         cells = [heat(float(v), "heatBlue", 1.0, v.lstrip("0") if v.startswith("0.") else v) for v in values]
         rows.append(f"{name} & " + " & ".join(cells) + " \\\\")
-    body = "{\\setlength{\\tabcolsep}{3.5pt}" + COLOURS + tabular("l" + "c" * 12, head, rows) + "}\n"
+    # full text width: 12 equal centred X columns (2026-12-08)
+    body = ("{\\setlength{\\tabcolsep}{3.5pt}" + COLOURS
+            + tabularx("@{}l" + "*{12}{>{\\centering\\arraybackslash}X}@{}", head, rows) + "}\n")
     write(f"mechanism_rates_{target}", body)
 
 
