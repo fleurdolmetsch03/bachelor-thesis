@@ -35,12 +35,22 @@ While these limitations restrict the generalisability of the empirical findings,
 
 \subsection{Further Research}
 
+\paragraph{1.~Labels and Assumptions}
+
 Since changes in \textit{P(y | X)} cannot be reliably identified from unlabelled input data alone without additional assumptions, further research could investigate how unsupervised drift monitoring can be combined with limited access to labelled data. In particular, different label acquisition strategies could be compared in terms of their ability to identify model deterioration and the resources required to obtain labels. Alternatively, further research could examine under which additional assumptions unlabelled data can provide information about changes in \textit{P(y | X)}.
+
+\paragraph{2.~Extension of Drift Scenarios}
 
 The experimental framework could be extended to include different forms and strengths of concept drift, as well as additional virtual--mixed twin scenarios with varying $\theta$. Other forms and sources of drift, such as label shift and changes in the data distribution caused by decisions based on model predictions, could also be considered.
 
+\paragraph{3.~Assessment of Model Deterioration}
+
 To better distinguish the effects of changes in \textit{P(X)} and \textit{P(y | X)} on model performance, model deterioration could additionally be evaluated under a fixed reference distribution \textit{Q(X)}, such as the input distribution before drift onset. This would allow the effects of concept drift to be examined while keeping the patient population constant.
 
-Further research could also consider incremental, gradual and recurring drift to examine how the temporal progression of drift influences detection performance. In addition, sequential decision rules that incorporate previous detector scores could be investigated to assess whether the accumulation of statistical evidence improves detection sensitivity and reduces detection delay under comparable false alarm conditions.
+\paragraph{4.~Temporal Monitoring}
 
-Finally, the generalisability of the empirical findings could be investigated using real-world clinical data, alternative prediction models and a wider range of features with varying predictive relevance. Different detector configurations, window sizes, false alarm budgets and measures of model deterioration could further be considered to assess the robustness of the observed findings.
+Further research could consider incremental, gradual and recurring drift to examine how the temporal progression of drift influences detection performance. In addition, sequential decision rules that incorporate previous detector scores could be investigated to assess whether the accumulation of statistical evidence improves detection sensitivity and reduces detection delay under comparable false alarm conditions.
+
+\paragraph{5.~Generalisability of Findings}
+
+The generalisability of the empirical findings could be investigated using real-world clinical data, alternative prediction models and a wider range of features with varying predictive relevance. Different detector configurations, window sizes, false alarm budgets and measures of model deterioration could further be considered to assess the robustness of the observed findings.
