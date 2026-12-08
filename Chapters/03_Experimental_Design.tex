@@ -32,7 +32,7 @@ The simulation is based on a synthetic, clinically inspired sepsis prediction se
 
 A gradient-boosting model [source needed?] is trained once on an initial dataset and subsequently kept fixed throughout the experiment. This ensures that changes in predictive performance result from changes in the underlying data distribution rather than from model retraining or adaptation.
 
-Each simulated data stream consists of three phases. Phase A contains 6,000 observations and is used for model fitting and preprocessing. Phase B provides a fixed reference window of 500 observations against which subsequent windows are compared. Phase C consists of 10,000 observations, divided into 20 consecutive windows of 500 observations each. The first ten windows represent the pre-drift period, while drift is introduced at the beginning of window 10 and remains active throughout windows 10-19.
+Each simulated data stream consists of three phases. Phase A contains 6,000 observations and is used for model fitting and preprocessing. Phase B provides a fixed reference window of 500 observations against which subsequent windows are compared. Phase C consists of 10,000 observations, divided into 20 consecutive windows of 500 observations each. The first ten windows represent the pre-drift period, while drift is introduced at the beginning of window 10 and remains active throughout windows 10--19.
 
 This structure allows detector behaviour to be evaluated both before and after drift onset against the same reference window.
 

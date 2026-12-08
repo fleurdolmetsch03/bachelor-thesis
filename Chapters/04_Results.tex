@@ -9,7 +9,7 @@ Under the no-drift scenario, the observed window-level false alarm rates range f
 
 Across all twelve detectors, the independently validated stream-level false alarm rates range from 3.4\% to 5.7\%. The corresponding Wilson 95\% confidence intervals are reported in Appendix 8.2 (Table 6). The highest rates are observed for C2ST (5.7\%, 95\% CI: [4.4\%, 7.3\%]) and IBDD (5.6\%, 95\% CI: [4.3\%, 7.2\%]); in both cases, however, the confidence interval includes the nominal target of 5\%. Only SPLL, with a comparatively conservative false alarm rate of 3.4\% (95\% CI: [2.4\%, 4.7\%]), has a confidence interval that excludes the nominal target.
 
-In contrast, applying the window-level thresholds over ten consecutive windows results in at least one false alarm in 22-41\% of the no-drift validation streams and in 19-35\% of the no-drift evaluation streams (C00) (Appendix 8.2, Table 7). This is why a separate stream-level calibration is used when detection is evaluated over a fixed monitoring period.
+In contrast, applying the window-level thresholds over ten consecutive windows results in at least one false alarm in 22--41\% of the no-drift validation streams and in 19--35\% of the no-drift evaluation streams (C00) (Appendix 8.2, Table 7). This is why a separate stream-level calibration is used when detection is evaluated over a fixed monitoring period.
 
 The control scenarios check whether detector responses are consistent with the theoretical expectations and the construction of the simulation.
 
@@ -17,7 +17,7 @@ Under pure concept drift, all twelve detectors produce exactly the same scores a
 
 Furthermore, the paired virtual and mixed drift scenarios produce identical scores and alarm decisions across all detectors. The implications of this observation for concept drift detection and predictive model performance are examined in Section 4.3.
 
-Finally, the pre-drift alarm rates (windows 0-9) are identical across all 31 scenarios for each detector, consistent with the shared patient realisations before drift onset. The corresponding pre-drift alarm rates are reported in Appendix 8.2 (Table 8).
+Finally, the pre-drift alarm rates (windows 0--9) are identical across all 31 scenarios for each detector, consistent with the shared patient realisations before drift onset. The corresponding pre-drift alarm rates are reported in Appendix 8.2 (Table 8).
 
 These checks support the internal consistency of the simulation.
 
@@ -91,7 +91,7 @@ The virtual--mixed twin experiments (Section 4.3) show the same discrepancy, as 
 \subsubsection{Correlation between alarm rates and model harm}
 The Spearman correlations confirm that the relationship between detection sensitivity and model harm differs substantially across detectors and scenario groups (Table 5). Across all 30 drift scenarios, most feature-distribution-based detectors show weak or negative correlations between alarm rates and changes in excess log loss. In contrast, the model-output-based detectors show moderately positive correlations, although none exceeds 0.40. This suggests that, across the complete scenario set, frequent detection of distributional changes is not consistently associated with greater model deterioration.
 
-Restricting the analysis to the 24 covariate shift scenarios results in a different pattern. Correlations for most feature-distribution-based detectors remain close to zero, whereas model-output-based detectors show substantially stronger positive correlations ($\rho$ = 0.73-0.86), with SPLL as a notable exception among the feature-distribution-based detectors ($\rho$ = 0.61). These results suggest that monitoring model outputs may track the relative magnitude of model deterioration more closely within the investigated covariate shift scenarios.
+Restricting the analysis to the 24 covariate shift scenarios results in a different pattern. Correlations for most feature-distribution-based detectors remain close to zero, whereas model-output-based detectors show substantially stronger positive correlations ($\rho$ = 0.73--0.86), with SPLL as a notable exception among the feature-distribution-based detectors ($\rho$ = 0.61). These results suggest that monitoring model outputs may track the relative magnitude of model deterioration more closely within the investigated covariate shift scenarios.
 
 However, a stronger correlation does not necessarily imply better detection performance. As demonstrated in Q1, model-output-based detectors frequently show low alarm rates even for changes in prediction-relevant features. Spearman's correlation captures the consistency of the ranking between alarm rates and model harm, but not whether harmful changes are detected reliably or sufficiently early.
 
