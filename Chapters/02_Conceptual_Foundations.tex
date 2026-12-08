@@ -51,7 +51,8 @@ The most interesting case is presented by the phenomenon of concept drift, expre
   P_{t}(y \mid X) \neq P_{t+1}(y \mid X)
   \quad\text{which implies}\quad P_{t}(X, y) \neq P_{t+1}(X, y)
 \end{equation}
-\textbf{\textit{Pure Real Drift}}
+\begin{enumerate}
+\item \textbf{Pure Real Drift}
 
 Pure real drift presents a type of concept drift and occurs when only the relationship between input and output changes, while the distribution of the input itself remains completely unchanged \parencites[own terminology, cf.\ \enquote{real drift only} in][Def.~2, p.~168]{hinderHardnessNecessitySupervised2023}[Source II in][PDF p.~3]{luLearningConceptDrift2019}:
 \begin{equation}
@@ -63,13 +64,14 @@ Pure real drift presents a type of concept drift and occurs when only the relati
 \end{equation}
 Thus, the decision boundary shifts even when the input patterns are identical.
 
-\textbf{\textit{Mixed }}\textbf{\textit{Drift}}
+\item \textbf{Mixed Drift}
 
 If both the input \textit{P(X) }and the conditional probability \textit{P(y | X) }are affected by a distributional change \parencite[PDF p.~3]{luLearningConceptDrift2019}, a distinction is made based on whether the two phenomena are related \parencite[own terminology, building on Source III in][PDF p.~3]{luLearningConceptDrift2019}. In the case of a `\textit{coupled drift'}, the occurrence of virtual drift and real concept drift does not only happen simultaneously but also stands in a causal, temporal or spatial relation to each other. The change in the input \textit{P(X) }is directly linked to the change in the conditional probability \textit{P(y | X)} and hence in the optimal decision boundary derived from it. `\textit{Separated d}\textit{rift}' on the other hand is defined as an independent, temporally isolated or spatially distinct occurrence of virtual drift and real drift. In this thesis, the distinction is operationalised spatially: in a coupled drift, \textit{P(X)} changes in the same region of the feature space in which \textit{P(y | X)} changes, whereas in a separated drift, \textit{P(X)} changes in a different region (see Section 3.4). In both cases however we can denote the effects as:
 \begin{equation}
   P_{t}(y \mid X) \neq P_{t+1}(y \mid X)
   \quad\text{while}\quad P_{t}(X) \neq P_{t+1}(X)
 \end{equation}
+\end{enumerate}
 
 \subsubsection{No Drift}
 The last possible scenario that is essential to consider is the case of no drift where there is neither a change in the input distribution nor a change in the conditional probability between input and output. In this case the model's performance is not being affected. No drift often serves as control scenario to evaluate and detect changes in the distributions through a comparison to the no drift scenario. We express it as such:
@@ -89,17 +91,19 @@ In order to combat model divergence, it is imperative to ascertain the nature of
 
 In this thesis, monitoring approaches are structured into three layers \parencites[building on][PDF p.~2]{koreEmpiricalDataDrift2024}[cf.][p.~4]{gemaqueOverviewUnsupervisedDrift2020}, which are distinguished based on the information available at the time of measurement:
 
-\textbf{\textit{Data Layer}}
+\begin{enumerate}
+\item \textbf{Data Layer}
 
 The data layer monitors only the distribution of the input data \textit{X}. Since neither model predictions \textit{$\hat{y}$} nor true labels \textit{y} are required, this layer operates entirely unsupervised and enables the monitoring of distributional changes as new input data become available.
 
-\textbf{\textit{Model Layer}}
+\item \textbf{Model Layer}
 
 Instead of solely relying on the input data itself, the model layer examines the behaviour of the model and its predictions \textit{$\hat{y}$} based on the inputs \textit{X}, but likewise requires no true labels \textit{y}. Since the internal decision logic \textit{P($\hat{y}$}\textit{ | X) }of a frozen model is static, this layer primarily measures the resulting prediction distribution \textit{P($\hat{y}$}\textit{)} as well as the model's confidence values. In practice, the model layer uses various signals from the model structure and the predictions without needing actual labels \textit{y, }such as its output distribution\textit{ P($\hat{y}$}\textit{),} its model uncertainty (also known as confidence or entropy) or its latent space and embeddings, especially when it comes to neural networks.
 
-\textbf{\textit{Performance Layer}}
+\item \textbf{Performance Layer}
 
 The performance layer uses a loss function \textit{L(y, $\hat{y}$}\textit{)} to directly compare the model's predictions \textit{$\hat{y}$} with the ground truth \textit{y}. Unlike the preceding layers, it requires labelled data and therefore has access to the information necessary to investigate changes in the conditional distribution \textit{P(y | X) }\parencite[Thm. 1, p.~168]{hinderHardnessNecessitySupervised2023} and to assess predictive performance directly. However, access to labelled data does not guarantee the successful detection of concept drift, as changes in the conditional distribution do not necessarily result in observable changes in the monitored performance metric \parencites[Thm. 3, pp.~169--170]{hinderHardnessNecessitySupervised2023}[cf.][PDF pp.~2--3]{koreEmpiricalDataDrift2024}.
+\end{enumerate}
 
 In order to decide whether or not an intervention is necessary depends on which drift type is detected. There are two common approaches on detecting different types of drifts resorting to the different layer types:
 
