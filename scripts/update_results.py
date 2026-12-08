@@ -162,21 +162,25 @@ def twin_pairs_harm():
     write("twin_pairs_harm", tabular("llccc", head, rows))
 
 
-def alarm_harm_spearman(name):
-    df = read(name)
-    # two blocks side by side over the full text width (2026-12-08)
-    cells = [[r[0], num(r[1]), num(r[2])] for r in df.itertuples(index=False)]
+def side_by_side(cells, head1, head2):
+    """Two blocks of rows side by side over the full text width (2026-12-08).
+    cells: rows of [name, value, value]; head1/head2: the two header lines of one block."""
     half = (len(cells) + 1) // 2
     left, right = cells[:half], cells[half:] + [["", "", ""]] * (2 * half - len(cells))
-    col = ">{\\centering\\arraybackslash}X"
-    lines = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}l*{{2}}{{{col}}}@{{\\hspace{{2em}}}}l*{{2}}{{{col}}}@{{}}}}",
+    lines = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcclcc@{}}",
              "\\toprule",
-             r"Detector & All 30 & 24 $P(X)$ & Detector & All 30 & 24 $P(X)$ \\",
-             r" & scenarios & mechanisms &  & scenarios & mechanisms \\",
+             f"{head1} & {head1} \\\\",
+             f"{head2} & {head2} \\\\",
              r"\cmidrule(r){1-3}\cmidrule(l){4-6}",
              *[" & ".join(a + b) + r" \\" for a, b in zip(left, right)],
-             "\\bottomrule", "\\end{tabularx}"]
-    write(name, "\n".join(lines) + "\n")
+             "\\bottomrule", "\\end{tabular*}"]
+    return "\n".join(lines) + "\n"
+
+
+def alarm_harm_spearman(name):
+    df = read(name)
+    cells = [[r[0], num(r[1]), num(r[2])] for r in df.itertuples(index=False)]
+    write(name, side_by_side(cells, r"Detector & All 30 & 24 $P(X)$", r" & scenarios & mechanisms "))
 
 
 def stream_level_fpr():
@@ -198,9 +202,8 @@ def window_thresholds_on_streams():
 
 def pre_drift_rates():
     df = read("pre_drift_rates")
-    head = [r"Detector & Window alarm rate (\%) & Streams with $\geq 1$ alarm (\%) \\"]
-    rows = [" & ".join(r) + " \\\\" for r in df.itertuples(index=False)]
-    write("pre_drift_rates", tabular("lcc", head, rows))
+    cells = [list(r) for r in df.itertuples(index=False)]
+    write("pre_drift_rates", side_by_side(cells, r"Detector & Window & Streams with", r" & alarm rate (\%) & $\geq 1$ alarm (\%) "))
 
 
 def relevance_difference_matching():
@@ -217,7 +220,9 @@ def relevance_difference_matching():
             text = f"\\textbf{{{text}}}" if significant else text
             cells.append(heat(float(value), "heatGreen" if float(value) > 0 else "heatRed", 30, text))
         rows.append(f"{r[0]} & " + " & ".join(cells) + " \\\\")
-    write("relevance_difference_matching", "{" + COLOURS + tabular("lrrrrrr", head, rows) + "}\n")
+    # full text width: 6 equal centred X columns (2026-12-08)
+    write("relevance_difference_matching",
+          "{" + COLOURS + tabularx("@{}l*{6}{>{\\centering\\arraybackslash}X}@{}", head, rows) + "}\n")
 
 
 def twin_stream_level():
