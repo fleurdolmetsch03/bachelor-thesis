@@ -4,9 +4,7 @@
 % =====================================================================
 \subsection{Detector specifications}
 
-\subsubsection{Raw Inputs:}
-\begin{enumerate}
-\item \textbf{Univariate}
+\subsubsection{Raw Inputs, Univariate}
 
 \textbf{Kolmogorov-Smirnov}
 
@@ -56,7 +54,7 @@ The score is calculated based on the greatest distance across all features, such
 \end{equation}
 Since features typically vary in magnitude, the Wasserstein Distance is applied on the standardised dataset of the input features \textit{(raw\_numeric\_standardized}\textit{).}
 
-\item \textbf{Multivariate}
+\subsubsection{Raw Inputs, Multivariate}
 
 \textbf{Maximum Mean Discrepancy}
 
@@ -154,7 +152,6 @@ The detection score is defined as:
 where $\mu$\textsubscript{0} and $\sigma$\textsubscript{0} denote the mean and standard deviation of the distances obtained through permutation. The greater the score, the more the observed distance deviates from the estimated reference baseline.
 
 In this thesis, IBDD is applied to the standardised numerical input features, using 20 permutations of the reference window. Unlike the original adaptive monitoring procedure, the reference window and the calibrated decision threshold remain fixed throughout the evaluation.
-\end{enumerate}
 
 \subsubsection{Projection}
 \textbf{PCA + KS}
