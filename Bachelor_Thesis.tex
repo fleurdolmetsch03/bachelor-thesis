@@ -42,6 +42,9 @@
 \titleformat{\section}{\normalfont\Large\bfseries\raggedright}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\large\bfseries\raggedright}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsubsection}{1em}{}
+% Unnumbered bold heading on its own line (e.g. 6.1 Limitations)
+\titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries\raggedright}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.5ex plus .5ex}{0pt}
 
 % ---------- Tabellen, Abbildungen, Formeln ----------
 \usepackage{graphicx}
