@@ -55,8 +55,8 @@ To assess the influence of the drift-strength definition, additional control sce
 
 \input{Abbildungen/abb_scenarios_px_pyx}
 
-\subsection{Detectors and implementation}
-A total of twelve drift detectors are selected for the empirical evaluation. Eleven are drawn from, or closely related to, methods examined in the three core papers and are used to re-evaluate the corresponding claims. The Wasserstein distance is added as a complementary feature-wise measure. It is an established dissimilarity measure in drift detection \parencite[p.~6]{hinderOneTwoThings2024}, but it is not linked to a detector-specific claim in these papers.
+\subsection{Detectors and implementation}\label{sec:detectors}
+A total of twelve drift detectors are selected for the empirical evaluation. Eleven are drawn from, or closely related to, methods examined in the three core papers. Detectors are selected if they are evaluated in at least two of these papers or if they are associated with a specific literature claim that can be examined within the experimental framework. The Wasserstein distance is added as a complementary feature-wise measure. It is an established dissimilarity measure in drift detection \parencite[p.~6]{hinderOneTwoThings2024}, but it is not linked to a detector-specific claim in these papers.
 
 Following the conceptual framework introduced in Section 2.3, each detector can be described in terms of five building blocks. These building blocks are not independent of one another: the choice of one component may constrain the choice of another, so not every combination is feasible or meaningful. The selected detectors largely represent established combinations proposed in the literature and are grouped according to their underlying detection approach.
 
