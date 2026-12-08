@@ -77,6 +77,9 @@ The last possible scenario that is essential to consider is the case of no drift
   \text{which implies}\quad P_{t}(y) = P_{t+1}(y)
 \end{gathered}
 \end{equation}
+Figure~\ref{fig:drift_scenarios_venn} summarises the drift scenarios described in this section.
+
+\input{Abbildungen/abb_drift_scenarios_venn}
 
 \subsection{Monitoring without labels}
 In order to combat model divergence, it is imperative to ascertain the nature of the drift in question and its potential impact on the model's performance. According to \textcite[pp.~523--524]{moreno-torresUnifyingViewDataset2012} a drift can sit in \textit{P(X)}, \textit{P(y)} or \textit{P(y | X)} which, depending on the combination of these drifts, is characterised as one of the drift types described above. Important to keep in mind however is, that some of these scenarios can break a model which leads to a degradation in its performance whereas some do not \parencite[Thm. 3, pp.~169--170]{hinderHardnessNecessitySupervised2023}.
