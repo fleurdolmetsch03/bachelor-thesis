@@ -8,27 +8,24 @@
 
 \textbf{Kolmogorov-Smirnov}
 
-The Kolmogorov-Smirnov (KS) test compares the cumulative distribution functions of the reference window and the test window, one feature at a time \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. For each feature \textit{j, }the test statistic \textit{D\textsubscript{j}} represents the greatest absolute vertical distance at the point where the two cumulative distribution curves are furthest apart. The following holds for the empirical distribution functions \textit{$\hat{F}$}\textit{\textsubscript{R}}\textsubscript{,}\textit{\textsubscript{j}} and \textit{$\hat{F}$}\textit{\textsubscript{T}}\textsubscript{,}\textit{\textsubscript{j}} and their maximum distance:
+The Kolmogorov-Smirnov (KS) test compares the cumulative distribution functions of the reference window and the test window, one feature at a time \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. For each feature $j$, the test statistic $D_j$ represents the greatest absolute vertical distance at the point where the two cumulative distribution curves are furthest apart. The following holds for the empirical distribution functions $\hat F_{R,j}$ and $\hat F_{T,j}$ and their maximum distance:
 % Word version of the formula below: Dj = supx |F̂R,j(x) − F̂T,j(x)|
 \begin{equation}
   D_j=\sup_x|\hat F_{R,j}(x)-\hat F_{T,j}(x)|
 \end{equation}
-The larger \textit{D\textsubscript{j}}, the greater the difference between the distributions. Based on this statistic, the KS test computes a p-value \textit{(p\textsubscript{j}}\textit{) }for each feature, representing the probability of observing a distance at least as large as the observed value \textit{D\textsubscript{j}} under the assumption of no drift.
-
-\textit{p\textsubscript{j}}\textit{ = P\textsubscript{H0}}\textit{ (D\textsubscript{j}}\textit{ >= d\textsubscript{j}}\textit{)}
-
-\$\$p\_j=P\_\{H\_0\}\textbackslash{}left(D\_j\textbackslash{}ge d\_j\textbackslash{}right) \textbackslash{}tag\{2\}\$\$
-
-The detector summarises the d feature-wise tests by the smallest p-value, namely by the most notable feature:
-
-\textit{p}\textsubscript{min} = \textit{min\textsubscript{j}} \textit{p\textsubscript{j}}
-
-\$\$p\_\{\textbackslash{}min\}=\textbackslash{}min\_j p\_j \textbackslash{}tag\{3\}\$\$
-
-Since the probability that a particular feature appears significant purely by chance increases with the number of features, the Bonferroni correction is typically applied \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. It adjusts the significance level to keep the error rate low when conducting multiple statistical tests simultaneously and hence prevents random hits from being mistakenly interpreted as real, significant effects.
-
-\textit{d $\cdot$ p\textsubscript{min}}\textit{ <= $\alpha$  } \textit{ p\textsubscript{min }}\textit{<= $\alpha$/d}
-
+The larger $D_j$, the greater the difference between the distributions. Based on this statistic, the KS test computes a p-value $p_j$ for each feature, representing the probability of observing a distance at least as large as the observed value $d_j$ under the assumption of no drift:
+\begin{equation}
+  p_j = P_{H_0}\left(D_j \ge d_j\right)
+\end{equation}
+The detector summarises the $d$ feature-wise tests by the smallest p-value, namely by the most notable feature:
+\begin{equation}
+  p_{\min} = \min_j p_j
+\end{equation}
+Since the probability that a particular feature appears significant purely by chance increases with the number of features, the Bonferroni correction is typically applied \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. It adjusts the significance level to keep the error rate low when conducting multiple statistical tests simultaneously and hence prevents random hits from being mistakenly interpreted as real, significant effects:
+\begin{equation}
+  d \cdot p_{\min} \le \alpha
+  \quad\Leftrightarrow\quad p_{\min} \le \alpha / d
+\end{equation}
 Because the correction assumes the worst case, it is conservative when the features are correlated \parencite[cf.][p.~6]{rabanserFailingLoudlyEmpirical2019}, so the actual false alarm rate lies below $\alpha$.
 
 Like all feature-wise detectors, KS only considers marginal distributions, thus it does not recognise a pure change in the relationship between two features, while their individual distributions remain the same.
