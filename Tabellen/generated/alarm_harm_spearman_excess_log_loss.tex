@@ -1,19 +1,14 @@
 % Written by scripts/update_results.py from results/tables/alarm_harm_spearman_excess_log_loss.csv of the code repository; do not edit by hand.
-\begin{tabular}{lrr}
+\begin{tabularx}{\textwidth}{@{}l*{2}{>{\centering\arraybackslash}X}@{\hspace{2em}}l*{2}{>{\centering\arraybackslash}X}@{}}
 \toprule
-Detector & All 30 drift scenarios & 24 pure $P(X)$ mechanisms \\
-\midrule
-KS & $-$0.22 & $-$0.02 \\
-Wasserstein & $-$0.15 & $+$0.05 \\
-PCA + KS & $-$0.44 & $-$0.29 \\
-SRP + KS & $-$0.25 & $-$0.00 \\
-MMD & $-$0.23 & $+$0.02 \\
-IBDD & $+$0.09 & $+$0.33 \\
-C2ST & $-$0.25 & $+$0.01 \\
-D3 & $-$0.05 & $+$0.10 \\
-SPLL & $+$0.33 & $+$0.61 \\
-BBSDs & $+$0.35 & $+$0.73 \\
-BBSDh & $+$0.40 & $+$0.81 \\
-Margin Density & $+$0.37 & $+$0.86 \\
+Detector & All 30 & 24 $P(X)$ & Detector & All 30 & 24 $P(X)$ \\
+ & scenarios & mechanisms &  & scenarios & mechanisms \\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+KS & $-$0.22 & $-$0.02 & C2ST & $-$0.25 & $+$0.01 \\
+Wasserstein & $-$0.15 & $+$0.05 & D3 & $-$0.05 & $+$0.10 \\
+PCA + KS & $-$0.44 & $-$0.29 & SPLL & $+$0.33 & $+$0.61 \\
+SRP + KS & $-$0.25 & $-$0.00 & BBSDs & $+$0.35 & $+$0.73 \\
+MMD & $-$0.23 & $+$0.02 & BBSDh & $+$0.40 & $+$0.81 \\
+IBDD & $+$0.09 & $+$0.33 & Margin Density & $+$0.37 & $+$0.86 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}

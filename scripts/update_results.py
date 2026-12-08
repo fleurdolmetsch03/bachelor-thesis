@@ -164,9 +164,19 @@ def twin_pairs_harm():
 
 def alarm_harm_spearman(name):
     df = read(name)
-    head = [r"Detector & All 30 drift scenarios & 24 pure $P(X)$ mechanisms \\"]
-    rows = [f"{r[0]} & {num(r[1])} & {num(r[2])} \\\\" for r in df.itertuples(index=False)]
-    write(name, tabular("lrr", head, rows))
+    # two blocks side by side over the full text width (2026-12-08)
+    cells = [[r[0], num(r[1]), num(r[2])] for r in df.itertuples(index=False)]
+    half = (len(cells) + 1) // 2
+    left, right = cells[:half], cells[half:] + [["", "", ""]] * (2 * half - len(cells))
+    col = ">{\\centering\\arraybackslash}X"
+    lines = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}l*{{2}}{{{col}}}@{{\\hspace{{2em}}}}l*{{2}}{{{col}}}@{{}}}}",
+             "\\toprule",
+             r"Detector & All 30 & 24 $P(X)$ & Detector & All 30 & 24 $P(X)$ \\",
+             r" & scenarios & mechanisms &  & scenarios & mechanisms \\",
+             r"\cmidrule(r){1-3}\cmidrule(l){4-6}",
+             *[" & ".join(a + b) + r" \\" for a, b in zip(left, right)],
+             "\\bottomrule", "\\end{tabularx}"]
+    write(name, "\n".join(lines) + "\n")
 
 
 def stream_level_fpr():
