@@ -134,16 +134,13 @@ The evaluation is based on three metrics \parencite[adapted from][Sec.~3.2, p.~4
 
 \begin{enumerate}
 \item \textbf{Episode Recall} refers to the proportion of data streams in which at least one alarm is triggered within the ten post-drift windows:
-\end{enumerate}
 % Word version of the formula below: ER = 1 / N ∑{i=1}^{N} maxt=10,…,19 Ai,t ,
 \begin{equation}
   \mathrm{ER}= \frac{1}{N}\sum_{i=1}^{N} \max_{t=10,\ldots,19}A_{i,t},
 \end{equation}
 where \textit{N=100} denotes the number of evaluation streams.
 
-\begin{enumerate}[resume]
 \item \textbf{Detection Delay} measures the number of observations between the start of drift and the first alarm. For streams with at least one alarm, the first alarm window is defined as
-\end{enumerate}
 % Word version of the formula below: ti* = min{t ∈ {10,…,19} : Ai,t = 1}
 \begin{equation}
   t_i^*=\min\{t\in\{10,\ldots,19\}:A_{i,t}=1\}.
@@ -155,14 +152,13 @@ The corresponding detection delay is calculated as
 \end{equation}
 An alarm in the first post-drift window therefore corresponds to a delay of 500 observations. Detection delay is reported as the median across streams in which at least one alarm occurs.
 
-\begin{enumerate}[resume]
 \item \textbf{Stream-Level False Positive Rate} refers to the proportion of drift-free data streams in which at least one false alarm occurs during the monitoring period:
-\end{enumerate}
 % Word version of the formula below: FPR̂stream = (1 / N0) ∑{i=1}^{N0} 𝟏{Mi > τstream} ,
 \begin{equation}
   \widehat{\mathrm{FPR}}_{\text{stream}} =\frac{1}{N_0}\sum_{i=1}^{N_0} \mathbf{1}\{M_i>\tau_{\text{stream}}\},
 \end{equation}
 where \textit{N} denotes the number of drift-free validation streams. This metric is used to assess whether the nominal false alarm budget of 5\% is achieved.
+\end{enumerate}
 
 These three metrics are interpreted jointly, as detection delay is defined only for streams in which an alarm occurs. A short detection delay alone is therefore not sufficient evidence of reliable detection, particularly when episode recall is low or close to the observed stream-level false positive rate.
 

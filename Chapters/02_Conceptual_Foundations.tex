@@ -154,45 +154,39 @@ In their study `\textit{Failing Loudly: An Empirical Study of Methods for Detect
 
 \begin{enumerate}
 \item \textbf{RAB-C1}\textbf{: Effectiveness of model-output-based representations}
-\end{enumerate}
 
 Rabanser et al. identify Black Box Shift Detection using soft predictions (BBSDs) as a particularly effective approach to detecting dataset shift \parencite[p.~6]{rabanserFailingLoudlyEmpirical2019}. By monitoring predicted class probabilities rather than the original input features, BBSDs provides a lower-dimensional, model-dependent representation of the data. In their empirical evaluation, this representation performs favourably compared with alternative dimensionality reduction techniques \parencite[Tab. 1a, p.~7]{rabanserFailingLoudlyEmpirical2019}.
 
-\begin{enumerate}[resume]
 \item \textbf{RAB-C2}\textbf{: Comparability of univariate and multivariate tests}
-\end{enumerate}
 
 The authors report that univariate statistical tests combined with Bonferroni correction achieve detection performance comparable to that of multivariate testing approaches across the investigated distributional shifts \parencite[p.~6]{rabanserFailingLoudlyEmpirical2019}. Their findings suggest that computationally simpler univariate methods can provide competitive detection performance within their experimental setting.
+\end{enumerate}
 
 \subsubsection{Lukats et al. (2025)}
 \textcite{lukatsBenchmarkSurveyFully2025} evaluate label-free drift detection methods across different data streams and performance metrics \parencite[p.~1]{lukatsBenchmarkSurveyFully2025}. Their study addresses both the limitations of detecting concept drift from unlabelled data and the relative suitability of individual detection methods under different evaluation criteria.
 
 \begin{enumerate}
 \item \textbf{LUK-C1: Detectability of concept drift through accompanying covariate shift}
-\end{enumerate}
 
 Lukats et al. state that detectors monitoring the feature distribution can only respond to concept drift when it is accompanied by an observable change in \textit{P(X)} \parencite[p.~2]{lukatsBenchmarkSurveyFully2025}. This is because changes in the conditional relationship \textit{P(y | X)} are not directly observable from unlabelled feature data.
 
-\begin{enumerate}[resume]
 \item \textbf{LUK-C2}\textbf{: Detector recommendations depending on the evaluation objective}
-\end{enumerate}
 
 Based on their empirical evaluation, the authors recommend D3, IBDD, and SPLL, depending on the performance metric considered \parencite[p.~1; Tab. 15, p.~18]{lukatsBenchmarkSurveyFully2025}. The recommended methods rely on different statistical principles. D3 assesses the distinguishability of reference and current observations through a domain classifier, IBDD measures discrepancies between observations, and SPLL evaluates distances relative to the reference data structure \parencite[pp.~6--8]{lukatsBenchmarkSurveyFully2025}. The authors also point out the influence of implementation choices on detection performance, particularly the contribution of the reset mechanism to the reported performance of IBDD \parencite[p.~14]{lukatsBenchmarkSurveyFully2025}.
+\end{enumerate}
 
 \subsubsection{Sethi \& Kantardzic (2017)}
 \textcite{sethiReliableDetectionConcept2017} propose Margin Density Drift Detection (MD3) as an approach to detecting drift in the absence of immediate access to labels \parencite[p.~1]{sethiReliableDetectionConcept2017}. Instead of monitoring the entire feature distribution, the method focuses on the proportion of observations located within the uncertainty region of a trained classifier \parencite[p.~10]{sethiReliableDetectionConcept2017}. They assume that changes affecting this region are more informative for model monitoring than arbitrary changes in the input distribution.
 
 \begin{enumerate}
 \item \textbf{SK-C1: Indirect detection of concept drift through margin density}
-\end{enumerate}
 
 Sethi and Kantardzic suggest that monitoring changes in margin density allows changes in \textit{P(y}\textit{ | X)} to be tracked indirectly without requiring labels during the monitoring process \parencite[pp.~2, 9]{sethiReliableDetectionConcept2017}. Changes in the proportion of observations within the classifier's uncertainty region are used as indicators of potential concept drift.
 
-\begin{enumerate}[resume]
 \item \textbf{SK-C2}\textbf{: Selectivity towards prediction-relevant distributional changes}
-\end{enumerate}
 
 The authors argue that monitoring margin density allows the detector to focus on distributional changes affecting the classifier's uncertainty region while remaining less sensitive to irrelevant changes \parencite[pp.~1--2; Tab. 2, p.~12]{sethiReliableDetectionConcept2017}. By restricting the monitored representation to information derived from the prediction model, Margin Density aims to provide greater selectivity towards changes that may affect predictive performance.
+\end{enumerate}
 
 \subsection{Research Gap}
 The reviewed studies point to several factors that may influence the performance of label-free drift detectors, including the monitored representation, the statistical testing procedure, data dimensionality, sample size, and the evaluation objective. However, the reported findings are obtained under different experimental conditions, making it difficult to determine the extent to which they generalise across drift mechanisms and application settings \parencite[cf.][p.~15]{gemaqueOverviewUnsupervisedDrift2020}.

@@ -51,6 +51,9 @@
 \usepackage{makecell}
 \usepackage{multirow}    % cells spanning several rows (Table 1)
 \usepackage{enumitem}    % [resume] continues a numbered list
+% Lists: number/bullet at the text margin, item text (incl. formulas and follow-up paragraphs) indented behind it
+\setlist[enumerate]{label=\arabic*., leftmargin=*, labelindent=0pt}
+\setlist[itemize]{leftmargin=*, labelindent=0pt}
 \usepackage{adjustbox}   % max width=\textwidth for wide tables
 \usepackage{etoolbox}
 % Einheitlicher Tabellenstil: kleinere Schrift, einfacher Zeilenabstand, etwas Luft zwischen Zeilen
