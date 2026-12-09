@@ -115,6 +115,10 @@
 % ---------- Arbeitshilfen (vor der Abgabe muessen alle weg sein) ----------
 % \todo{...} markiert offene Stellen rot im PDF, z. B. \todo{SOURCE NEEDED: Behauptung}
 \newcommand{\todo}[1]{{\color{red}\textbf{[#1]}}}
+% ---------- Audit markers (final scientific audit 2026-12-09; details in the audit report) ----------
+% RED = correction required, ORANGE = review required. Remove all markers before submission.
+\newcommand{\auditred}[1]{{\footnotesize\color{red}\textbf{[R: #1]}}}
+\newcommand{\auditorange}[1]{{\footnotesize\color{orange}\textbf{[O: #1]}}}
 
 % ---------- Literaturverzeichnis ----------
 \usepackage[backend=biber, style=apa, sorting=nyt]{biblatex}

@@ -16,7 +16,7 @@ Paradigm & Detector & Monitored representation & Detection score \\
  & C2ST & & $-\log_{10} p$ ($k$-NN) \\
  & D3 & & AUC (log.\ regression) \\
  & SPLL & & mean Mahalanobis$^2$ \\
- & IBDD & & mean squared deviation \\
+ & IBDD & & mean squared deviation\auditorange{M3.11: score is $|$MSD$-\mu_0|/\sigma_0$ (Appendix, registry.py:24)} \\
 \midrule
 \multirow{2}{*}{Projection} & PCA + KS & principal components & \multirow{2}{*}{$-\log_{10}\min_k p_k$ (KS)} \\
  & SRP + KS & sparse random projection & \\

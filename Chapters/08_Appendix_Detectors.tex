@@ -26,7 +26,7 @@ Since the probability that a particular feature appears significant purely by ch
   d \cdot p_{\min} \le \alpha
   \quad\Leftrightarrow\quad p_{\min} \le \alpha / d
 \end{equation}
-Because the correction assumes the worst case, it is conservative when the features are correlated \parencite[cf.][p.~6]{rabanserFailingLoudlyEmpirical2019}, so the actual false alarm rate lies below $\alpha$.
+Because the correction assumes the worst case, it is conservative when the features are correlated \parencite[cf.][p.~6]{rabanserFailingLoudlyEmpirical2019}, so the actual false alarm rate lies below $\alpha$.\auditorange{AP.1: `conservative' is on Rabanser p.~4; Bonferroni not used in this study (empirical threshold)}
 
 Like all feature-wise detectors, KS only considers marginal distributions, thus it does not recognise a pure change in the relationship between two features, while their individual distributions remain the same.
 
@@ -82,7 +82,7 @@ The Classifier Two-Sample Test (C2ST) assesses whether two samples originate fro
 \begin{equation}
   d_i= \begin{cases} 0, & x_i\in R,\\ 1, & x_i\in T. \end{cases}
 \end{equation}
-The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perfrom better than random guessing, reflected in an accuracy of 50\%. In case they differ, the classifier should be able to correctly classify the observations more frequently. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change.
+The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perfrom better\auditorange{AP.3: typo} than random guessing, reflected in an accuracy of 50\%. In case they differ, the classifier should be able to correctly classify the observations more frequently. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change.
 
 In this thesis, a k-nearest-neighbour classifier with \textit{k=22} is applied to the standardised numerical input features. The detection score is defined as:
 \begin{equation}
@@ -92,7 +92,7 @@ Since C2ST considers the joint distribution of the input features, it can also c
 
 \textbf{D3}
 
-Like C2ST, the Discriminative Drift Detector (D3) assesses whether two samples originate from the same distribution by training a classifier to distinguish between observations from the reference and test windows. In line with the implementation of \textcite[Tab. 4, p.~8]{lukatsBenchmarkSurveyFully2025}, a logistic regression classifier is used to estimate the probability of an observation belonging to the test window:
+Like C2ST, the Discriminative Drift Detector (D3) assesses whether two samples originate from the same distribution by training a classifier to distinguish between observations from the reference and test windows. In line with the implementation of \textcite[Tab. 4, p.~8]{lukatsBenchmarkSurveyFully2025}, a logistic regression\auditred{AP.4: Tab.~4 is on p.~4} classifier is used to estimate the probability of an observation belonging to the test window:
 \begin{equation}
   \hat p(x)=\frac{1}{1+\exp(-(\beta_0+\boldsymbol{\beta}^{\top}x))}
 \end{equation}
@@ -112,7 +112,7 @@ Since logistic regression produces a linear decision boundary, this implementati
 
 \textbf{SPLL}
 
-The Semi-Parametric Log-Likelihood (SPLL) assesses whether observations from the test window are consistent with the statistical structure of the reference window. For this, the reference observations are grouped into clusters using k-means, and a common covariance matrix is estimated across the clusters.
+The Semi-Parametric Log-Likelihood (SPLL) assesses whether observations from the test window are consistent with the statistical structure of the reference window. For this, the reference observations are grouped into clusters using k-means, and a common covariance matrix is estimated across the clusters.\auditorange{AP.5: code: covariance of the whole reference window}
 
 The squared Mahalanobis distance between an observation \textit{x} and a cluster centre \textit{$\mu$\textsubscript{k}} is defined as:
 \begin{equation}
@@ -126,7 +126,7 @@ For each observation in the test window, the distance to the closest cluster cen
 \end{equation}
 where \textit{n} denotes the number of observations in the test window and \textit{K} the number of clusters. The greater the score, the more the test observations deviate from the statistical structure estimated from the reference window.
 
-In line with the implementation of \textcite[Tab. 4, p.~8]{lukatsBenchmarkSurveyFully2025}, three clusters \textit{K=3} are used in this thesis. Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
+In line with the implementation of \textcite[Tab. 4, p.~8]{lukatsBenchmarkSurveyFully2025}, three clusters \textit{K=3} are used in this thesis.\auditred{AP.4: K = 3 follows Kuncheva; Lukats tune K per stream (spll.py:36); Tab.~4 on p.~4} Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
 
 \textbf{IBDD}
 
@@ -179,7 +179,7 @@ For an observation \textit{x $\in$}\textit{ R\textsuperscript{d}}, the projectio
 \end{equation}
 where \textit{W $\in$}\textit{ R\textsuperscript{kxd}}\textsuperscript{ }denotes the sparse random projection matrix and \textit{k} the number of projected components. Since a large proportion of the matrix entries are zero, each component is typically composed of only a subset of the original features.
 
-In this thesis, SRP is applied to the standardised numerical input features, using the same number of components as PCA. A random projection matrix is generated for each simulation stream and applied to both the reference and test windows. A KS test is then performed separately for each retained principal component as explained above.
+In this thesis, SRP is applied to the standardised numerical input features, using the same number of components as PCA. A random projection matrix is generated for each simulation stream and applied to both the reference and test windows. A KS test is then performed separately for each retained principal component\auditorange{AP.7: SRP components are not principal components} as explained above.
 
 \subsubsection{Model Based}
 \textbf{BBSDs}
