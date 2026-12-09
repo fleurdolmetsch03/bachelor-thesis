@@ -171,7 +171,13 @@
 \include{Chapters/06_Limitations}
 \include{Chapters/07_Conclusion}
 
-% ---------- Appendix (chapter 8, references as its last section) ----------
+% ---------- References (own section before the appendix) ----------
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\printbibliography[heading=none]
+
+% ---------- Appendix ----------
 \clearpage
 \section{Appendix}
 \label{app:appendix}
@@ -179,10 +185,6 @@
 \input{Chapters/09_Appendix_Tables_Figures}
 \input{Chapters/10_Appendix_Contribution}
 \input{Chapters/11_Appendix_AI}
-
-\clearpage
-\subsection{References}
-\printbibliography[heading=none]
 
 % ---------- Declaration of Authorship ----------
 \clearpage
