@@ -203,7 +203,7 @@ Spearman's rank correlation is selected because it captures monotonic associatio
 
 The analysis is performed across all 30 drift scenarios and separately across the 24 covariate shift scenarios in Block 2 to examine the influence of scenario composition on the observed associations.
 
-The uncertainty of the correlation coefficients is quantified using a cluster bootstrap with 95\% confidence intervals.\auditred{M3.23: not implemented (make\_tables.py:157--171 computes point estimates only); implement or delete} Entire evaluation streams are resampled with replacement, preserving the pairing between alarm rates and model performance measures across scenarios. The calibrated decision thresholds and the selection of scenarios remain fixed throughout bootstrap resampling.
+The uncertainty of the correlation coefficients is quantified using a cluster bootstrap with 95\% confidence intervals. Entire evaluation streams are resampled with replacement, preserving the pairing between alarm rates and model performance measures across scenarios. The calibrated decision thresholds and the selection of scenarios remain fixed throughout bootstrap resampling.
 
 The resulting correlations are interpreted as descriptive associations at the scenario level rather than as measures of absolute detection sensitivity or general detector suitability.
 

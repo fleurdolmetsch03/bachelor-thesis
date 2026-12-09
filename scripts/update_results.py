@@ -189,8 +189,11 @@ def side_by_side(cells, head1, head2):
 
 def alarm_harm_spearman(name):
     df = read(name)
-    cells = [[r[0], num(r[1]), num(r[2])] for r in df.itertuples(index=False)]
-    write(name, side_by_side(cells, r"Detector & All 30 & 24 $P(X)$", r" & scenarios & mechanisms "))
+    # 2026-12-09: 95 % cluster-bootstrap CIs added, so one block instead of two side by side
+    head = [r"& All 30 drift scenarios & 24 $P(X)$ mechanisms \\",
+            r"Detector & $\rho$ [95\,\% CI] & $\rho$ [95\,\% CI] \\"]
+    rows = [" & ".join([r[0], ci(r[1]), ci(r[2])]) + " \\\\" for r in df.itertuples(index=False)]
+    write(name, tabular_full("lcc", head, rows, sep="3pt"))
 
 
 def stream_level_fpr():
