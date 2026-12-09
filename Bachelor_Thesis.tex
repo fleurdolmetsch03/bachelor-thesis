@@ -60,7 +60,7 @@
 \usepackage{adjustbox}   % max width=\textwidth for wide tables
 \usepackage{etoolbox}
 % Einheitlicher Tabellenstil: kleinere Schrift, einfacher Zeilenabstand, etwas Luft zwischen Zeilen
-\AtBeginEnvironment{table}{\footnotesize\setstretch{1.0}\renewcommand{\arraystretch}{1.35}}
+\AtBeginEnvironment{table}{\fontsize{9}{11}\selectfont\setstretch{1.0}\renewcommand{\arraystretch}{1.2}}% 2026-12-09: 9 pt, compacter rows (was \footnotesize = 10 pt, 1.35)
 % Spaltentyp L = flexible Breite (wie X), aber linksbuendig ohne Blocksatz
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \usepackage{float}        % [H]-Platzierung
@@ -96,7 +96,7 @@
 
 % Quellenzeile unter Abbildungen und Tabellen, z. B. \figsource{Own illustration.}
 % Note below a table, e.g. \tablenote{Mean over 100 streams.}
-\newcommand{\tablenote}[1]{\par\vspace{3pt}{\raggedright\footnotesize\textit{Note.} #1\par}}
+\newcommand{\tablenote}[1]{\par\vspace{3pt}{\raggedright\fontsize{8.5}{10.5}\selectfont\textit{Note.} #1\par}}
 \newcommand{\figsource}[1]{\par\vspace{3pt}{\raggedright\footnotesize\textit{Source:} #1\par}}
 
 % ---------- Code im Anhang ----------
