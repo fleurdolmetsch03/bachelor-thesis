@@ -126,7 +126,7 @@ For each observation in the test window, the distance to the closest cluster cen
 \end{equation}
 where \textit{n} denotes the number of observations in the test window and \textit{K} the number of clusters. The greater the score, the more the test observations deviate from the statistical structure estimated from the reference window.
 
-Following the implementation of \textcite[p.~8]{lukatsBenchmarkSurveyFully2025}, the Gaussian mixture is approximated by k-means clustering of the reference data with a shared covariance matrix. The number of clusters is fixed at \textit{K = 3}, following the empirical observations of \textcite[p.~1141]{kunchevaPCAFeatureExtraction}.\auditorange{B.5: p.~1141 verified (`K = 3 works well'); .bib: make @inproceedings, ICPR 2012, Tsukuba, pp.~1140--1143} Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
+Following the implementation of \textcite[p.~8]{lukatsBenchmarkSurveyFully2025}, the Gaussian mixture is approximated by k-means clustering of the reference data with a shared covariance matrix. The number of clusters is fixed at \textit{K = 3}, following the empirical observations of \textcite[p.~1141]{kunchevaPCAFeatureExtraction}. Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
 
 \textbf{IBDD}
 
