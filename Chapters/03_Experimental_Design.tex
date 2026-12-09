@@ -86,7 +86,7 @@ Specifically, the threshold is selected as the 201st largest score. Since an ala
 \end{equation}
 where \textit{$\mathbf{1}$}\textit{\{$\bullet$\}} denotes the indicator function.
 
-The uncertainty of the estimated thresholds is quantified using a cluster bootstrap [source needed?]\auditorange{M3.14: source for the cluster bootstrap outstanding}, in which entire calibration streams are resampled with replacement rather than individual windows. This preserves the dependence between windows within each stream arising from their shared reference window. A total of 1,000 bootstrap replications are used for window-level calibration and 2,000 for stream-level calibration.
+The uncertainty of the estimated thresholds is quantified using a cluster bootstrap \parencite[pp.~370, 383]{fieldBootstrappingClusteredData2007}, in which entire calibration streams are resampled with replacement rather than individual windows. This preserves the dependence between windows within each stream arising from their shared reference window. A total of 1,000 bootstrap replications are used for window-level calibration and 2,000 for stream-level calibration.
 
 \subsubsection{Temporal Analysis: Detection within a fixed monitoring horizon}
 For temporal analysis, a separate, stricter threshold is estimated to account for the accumulation of false alarm risk across consecutive test windows. The objective is to limit the probability of at least one false alarm within a monitoring period of ten windows, corresponding to 5,000 observations, to a nominal level of 5\%.
