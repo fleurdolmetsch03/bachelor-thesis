@@ -1,10 +1,8 @@
+% Body only: the table environment is in 09_Appendix_Tables_Figures.tex (two tables per page, 2026-12-11).
 % Temporal analysis, stream-level protocol (added 2026-12-11, shortened on Fleur's request; referenced in Section 4.2.4).
 % Numbers come from Tabellen/generated/ (scripts/update_results.py); full per-strength tables: results/tables/stream_*.csv of the code repository.
-\begin{table}[htbp]
 \centering
-\renewcommand{\arraystretch}{1.1}
 \caption[Temporal analysis: episode recall and detection delay]{Temporal analysis, stream-level protocol: episode recall (\%) and median detection delay (observations after drift onset) under pure virtual drift (100 evaluation streams)}
 \label{tab:stream_key}
 \input{Tabellen/generated/stream_key_results}
 \tablenote{Heart rate: strongest shift (s3) per mechanism. Height: highest episode recall over all twelve height scenarios. Recall: share of streams with at least one alarm in windows 10-19 (stream-level thresholds; under no drift 2-7\,\%, Table~\ref{tab:stream_level_fpr}). Delay: median over detected streams only; 500 = alarm in the first post-drift window. -: recall not distinguishable from false alarms (Wilson 95\,\% lower bound not above the detector's stream-level false alarm rate). Results for all strengths are provided in the code repository.}
-\end{table}

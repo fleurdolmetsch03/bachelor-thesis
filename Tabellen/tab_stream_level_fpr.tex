@@ -1,8 +1,7 @@
+% Body only: the table environment is in 09_Appendix_Tables_Figures.tex (two tables per page, 2026-12-11).
 % Caption and note: wording from Sixth_Draft_Thesis_FD.docx. Numbers come from Tabellen/generated/ (scripts/update_results.py).
-\begin{table}[htbp]
 \centering
 \caption[Stream-level false alarm rates on validation streams]{Stream-level false alarm rates on independent no-drift validation streams}
 \label{tab:stream_level_fpr}
 \input{Tabellen/generated/stream_level_fpr}
 \tablenote{Target: 5\,\% of no-drift streams with at least one alarm in windows 10-19. Threshold: 95\,\% quantile of the maximum score over windows 10-19 on 1,000 calibration streams, with a bootstrap 95\,\% CI over calibration streams. Stream FPR: share of 1,000 independent validation streams with at least one false alarm, with a Wilson 95\,\% score interval (one Bernoulli outcome per stream).}
-\end{table}

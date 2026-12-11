@@ -1,8 +1,7 @@
+% Body only: the table environment is in 09_Appendix_Tables_Figures.tex (two tables per page, 2026-12-11).
 % Caption and note: wording from Sixth_Draft_Thesis_FD.docx. Numbers come from Tabellen/generated/ (scripts/update_results.py).
-\begin{table}[htbp]
 \centering
 \caption[Correlation between alarm rate and change in AUC]{Spearman rank correlation between window alarm rate and the change in AUC across scenarios}
 \label{tab:spearman_auc}
 \input{Tabellen/generated/alarm_harm_spearman_auc}
 \tablenote{Alarm rate and 95\,\% CI as in Table~\ref{tab:spearman_excess_log_loss}. Harm: change in AUC relative to the no-drift stream with the sign flipped ($-\Delta$ AUC), so that larger values mean more harm; evaluated under each scenario's own $P(X)$.}
-\end{table}

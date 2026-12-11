@@ -5,32 +5,41 @@
 \clearpage
 \subsection{Figures \& Tables}\label{app:figures-tables}
 
-% Figures 5 and 6 on one page (2026-12-11)
-\begin{figure}[p]
+% Fixed page layout requested by Fleur (2026-12-11): Figures 5-6, then Tables 6-7, 8-9, 10-11, 12-13, one pair per page.
+\begin{figure}[H]
 \centering\setstretch{1.0}
 \input{Abbildungen/abb_mechanism_dependency}
 \vspace{1.2em}
 \input{Abbildungen/abb_twin_pairs}
 \end{figure}
+\clearpage
 
-\input{Tabellen/tab_stream_level_fpr}
-
-\input{Tabellen/tab_window_thresholds_on_streams}
-
-\input{Tabellen/tab_pre_drift_rates}
-
-% Tables 9 and 10 on one page (2026-12-11)
 \begin{table}[p]
 \centering
-\input{Tabellen/tab_relevance_difference_matching}
+\input{Tabellen/tab_stream_level_fpr}
 \vspace{2em}
-\input{Tabellen/tab_twin_stream_level}
+\input{Tabellen/tab_window_thresholds_on_streams}
 \end{table}
 
+\begin{table}[p]
+\centering
+\input{Tabellen/tab_pre_drift_rates}
+\vspace{0.5em}
+\input{Tabellen/tab_relevance_difference_matching}
+\end{table}
+
+\begin{table}[p]
+\centering\renewcommand{\arraystretch}{1.05}% compact rows so Tables 10 and 11 fit on one page
+\input{Tabellen/tab_twin_stream_level}
+\vspace{1em}
 \input{Tabellen/tab_stream_mechanisms}
+\end{table}
 
+\begin{table}[p]
+\centering
 \input{Tabellen/tab_spearman_auc}
-
+\vspace{2em}
 \input{Tabellen/tab_drift_parameters_matching}
+\end{table}
 
 \FloatBarrier  % all figures and tables of 8.2 before 8.3
