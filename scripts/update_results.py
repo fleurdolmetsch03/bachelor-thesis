@@ -265,7 +265,7 @@ def stream_key_results():
         cells = [("--" if v == "-" else f"{int(v):,}".replace(",", "{,}")) if i % 2 and i < 8 else v
                  for i, v in enumerate(values)]
         rows.append(f"{name} & " + " & ".join(cells) + " \\\\")
-    write("stream_key_results", tabular_full("l" + "rr" * 4 + "r", head, rows))
+    write("stream_key_results", tabular_full("l" + "rr" * 4 + "r", head, rows, sep="3pt"))
 
 def drift_parameters_matching():
     df = read("drift_parameters_matching")
