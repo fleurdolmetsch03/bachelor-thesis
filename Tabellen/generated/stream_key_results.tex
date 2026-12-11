@@ -1,0 +1,24 @@
+% Written by scripts/update_results.py from results/tables/stream_key_results.csv of the code repository; do not edit by hand.
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{8}{c}{Heart rate (relevant), strength s3} & Height \\
+\cmidrule(lr){2-9}\cmidrule(lr){10-10}
+ & \multicolumn{2}{c}{Location} & \multicolumn{2}{c}{Scale} & \multicolumn{2}{c}{Dependency} & \multicolumn{2}{c}{Mixture} & (irrelevant) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-10}
+Detector & Recall & Delay & Recall & Delay & Recall & Delay & Recall & Delay & max.\ recall \\
+\midrule
+KS & 100 & 500 & 41 & 1{,}500 & 4 & -- & 99 & 500 & 100 \\
+Wasserstein & 100 & 500 & 100 & 500 & 3 & -- & 99 & 500 & 100 \\
+PCA + KS & 43 & 2{,}000 & 8 & 3{,}000 & 4 & -- & 23 & 2{,}000 & 100 \\
+SRP + KS & 89 & 500 & 14 & 2{,}250 & 5 & -- & 73 & 1{,}000 & 91 \\
+MMD & 100 & 500 & 67 & 2{,}000 & 20 & 3{,}250 & 98 & 500 & 100 \\
+IBDD & 6 & -- & 70 & 2{,}000 & 1 & -- & 26 & 2{,}750 & 80 \\
+C2ST & 82 & 1{,}500 & 53 & 2{,}000 & 47 & 3{,}000 & 55 & 2{,}000 & 95 \\
+D3 & 100 & 500 & 3 & -- & 2 & -- & 99 & 500 & 100 \\
+SPLL & 21 & 2{,}000 & 95 & 500 & 94 & 500 & 92 & 1{,}000 & 89 \\
+\addlinespace
+BBSDs & 78 & 1{,}000 & 9 & -- & 16 & 3{,}000 & 62 & 1{,}500 & 8 \\
+BBSDh & 22 & 1{,}250 & 17 & 1{,}500 & 20 & 1{,}750 & 25 & 1{,}500 & 7 \\
+Margin Density & 46 & 2{,}000 & 19 & 2{,}500 & 7 & -- & 47 & 2{,}000 & 7 \\
+\bottomrule
+\end{tabular*}

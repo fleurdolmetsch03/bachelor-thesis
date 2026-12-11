@@ -3,45 +3,47 @@
 % =====================================================================
 \section{Limitations \& Further Research}
 
-\subsection{Limitations}
+\subsection{Limitations}\label{sec:limitations}
 
-The experimental design limits the findings in four ways.
+The empirical findings of this thesis are subject to several limitations arising from the experimental design.
 
 \paragraph{1.~Data and Model}
 
-The evaluation is based on a single synthetic data-generating process with eight input features. Although the simulation is motivated by a clinical sepsis prediction setting, the underlying parameters are specified rather than estimated from real patient data. Both the absolute detection rates and the relative performance of the detectors may therefore differ in real-world, higher-dimensional or differently structured datasets. Furthermore, the evaluation considers only one prediction model, which remains fixed throughout. Findings on model-output-based detectors depend heavily on the choice of prediction model. Furthermore, raw-input and projection-based detectors are limited to six numerical features, limiting comparability of the monitored information across detector types.
+The evaluation is based on a single synthetic data-generating process with eight input features. Although the simulation is motivated by a clinical sepsis prediction setting, the underlying parameters are specified rather than estimated from real patient data. Both the absolute detection rates and the relative performance of the detectors may therefore differ in real-world, higher-dimensional or differently structured datasets. Furthermore, the evaluation considers only one prediction model, which remains fixed throughout. Since model-output-based detectors monitor representations derived from this model, their observed selectivity may differ for other prediction models. Raw-input and projection-based detectors are restricted to six numerical features, meaning that differences between detector groups may partly reflect differences in the information available to them.
 
 \paragraph{2.~Drift Scenarios}
 
-The investigated drift scenarios are restricted to abrupt and persistent distributional changes. Drift strength is defined by the KL divergence of the latent feature distribution, which does not necessarily imply equal detectability across mechanisms. This limitation is partly addressed through additional marginal-matching experiments. The investigation of feature relevance is restricted to two features, heart rate and height.
+The investigated drift scenarios are restricted to abrupt and persistent distributional changes. The findings concerning detection sensitivity and detection delay may therefore differ when distributional changes develop gradually or occur temporarily. Furthermore, drift strength is defined by the KL divergence of the latent feature distribution, meaning that comparisons across drift mechanisms depend on the chosen measure of drift strength. This limitation is partly addressed through additional marginal-matching experiments.
 
-Concept drift is introduced through a specific modification of the underlying risk function. Furthermore, the comparison between virtual and mixed drift is restricted to two scenario pairs at a single concept drift strength. Although the detectors cannot distinguish between these scenarios because their input data are identical, the observed magnitude of model deterioration and its relationship to detection sensitivity may differ under other forms and strengths of concept drift. The study does not explicitly consider label shift or changes in the data distribution caused by decisions based on the model's predictions.
+The investigation of feature relevance is restricted to two features, heart rate and height, which also differ in their correlation with other features. The influence of predictive relevance on detection sensitivity can therefore not be fully separated from that of the underlying feature structure. Moreover, the observed selectivity may be less pronounced for features of intermediate predictive relevance.
+
+Concept drift is introduced through a specific modification of the underlying risk function, and the comparison between virtual and mixed drift is restricted to two scenario pairs at a single concept drift strength. Although the inability of the detectors to distinguish between these scenarios follows from their identical input data, the observed magnitude of model deterioration and its relationship with alarm rates depend on the chosen form and strength of concept drift. Label shift and changes in the data distribution caused by decisions based on the model's predictions are not explicitly considered, leaving further sources of distributional change in clinical applications unexplored.
 
 \paragraph{3.~Detectors and Calibration}
 
-Each detector is evaluated using a fixed configuration: a window size of 500 observations, a fixed reference window, and a nominal false alarm budget of 5\%. Different parameter settings, sample sizes or false alarm budgets may affect the relative detection performance.
+Each detector is evaluated using a fixed configuration, a window size of 500 observations, a fixed reference window and a nominal false alarm budget of 5\%. The observed differences in detection sensitivity and selectivity may therefore vary under alternative configurations, sample sizes or false alarm budgets.
 
-Re-evaluating the literature claims does not exactly replicate the original studies. To establish a common experimental framework, the original sequential monitoring procedure of MD3 and the adaptive thresholds and reset mechanisms of IBDD are not incorporated. The investigation of margin-based selectivity focuses on comparing model-output-based and feature-distribution-based detectors rather than reproducing the specific comparison between MD3 and HDDDM reported by \textcite{sethiReliableDetectionConcept2017}.
+The re-evaluation of the literature claims does not constitute an exact replication of the original studies. To establish a common experimental framework, the original sequential monitoring procedure of MD3 and the adaptive thresholds and reset mechanisms of IBDD are not incorporated. The findings therefore concern their scoring mechanisms rather than the performance of their complete original monitoring procedures. Similarly, the investigation of margin-based selectivity focuses on comparing model-output-based and feature-distribution-based detectors rather than reproducing the specific comparison between MD3 and HDDDM reported by \textcite{sethiReliableDetectionConcept2017}.
 
-Stream-level calibration is limited to a ten-window monitoring period and does not control the cumulative false alarm probability beyond that period. Since each window is evaluated separately without accumulating evidence over time, the temporal results cannot be directly transferred to sequential detection procedures. Furthermore, calibration is performed on data generated under known no-drift conditions, whereas in practice, stable reference conditions must be established from available historical data.
+Stream-level calibration is restricted to a ten-window monitoring period and does not control the cumulative false alarm probability beyond that period. Since each window is evaluated separately without accumulating evidence over time, the temporal results cannot be directly transferred to sequential detection procedures. Furthermore, calibration is performed on data generated under known no-drift conditions. In practice, historical data may be less stable or representative, which can affect the reliability of the estimated thresholds.
 
 \paragraph{4.~Model Deterioration}
 
 Assessing model deterioration through excess log loss requires knowledge of the true conditional event probabilities, which are generally unknown in real-world applications. Furthermore, when \textit{P(X)} and \textit{P(y | X)} change simultaneously, their individual contributions to model deterioration cannot generally be isolated without appropriate control scenarios.
 
-The correlation between alarm rates and model deterioration is calculated across predefined sets of 24 and 30 drift scenarios. While bootstrap sampling accounts for variation across simulation streams, it does not account for uncertainty arising from selecting or weighting drift scenarios. Therefore, the reported correlations should not be interpreted as general measures of detector suitability.
+The correlation between alarm rates and model deterioration is calculated across predefined sets of 24 and 30 drift scenarios. While bootstrap sampling accounts for variation across simulation streams, it does not account for uncertainty arising from the selection or relative weighting of drift scenarios. The strength of the observed associations may therefore differ under alternative scenario compositions, and the reported correlations should not be interpreted as general measures of detector suitability.
 
-While these limitations restrict the generalisability of the empirical findings, the theoretical limitation of identifying changes in \textit{P(y | X)} from unlabelled input data alone, without additional assumptions, remains independent of the experimental design. Although observed differences in detection performance may vary under other experimental conditions, the results show why detector suitability must be assessed in relation to expected distributional changes and the monitoring objective.
+While these limitations restrict the generalisability of the empirical findings, the theoretical limitation of identifying changes in \textit{P(y | X)} from unlabelled input data alone, without additional assumptions, remains independent of the experimental design. Although observed differences in detection performance may vary under other experimental conditions, the results illustrate why detector suitability must be assessed in relation to the expected distributional changes and the monitoring objective.
 
 \subsection{Further Research}
 
 \paragraph{1.~Labels and Assumptions}
 
-Because changes in \textit{P(y | X)} cannot be reliably identified from unlabelled input data alone without additional assumptions, further research could investigate how unsupervised drift monitoring can be combined with limited access to labelled data. In particular, different label-acquisition strategies could be compared in terms of their ability to identify model deterioration and the resources required to obtain labels. Alternatively, further research could examine under what additional assumptions unlabelled data can inform changes in \textit{P(y | X)}.
+Because changes in \textit{P(y | X)} cannot be reliably identified from unlabelled input data alone without additional assumptions, further research could investigate how unsupervised drift monitoring can be combined with limited access to labelled data. In particular, different label-acquisition strategies could be compared in terms of their ability to identify model deterioration and the resources required to obtain labels. Alternatively, it could examine under what additional assumptions unlabelled data can inform changes in \textit{P(y | X)}.
 
 \paragraph{2.~Extension of Drift Scenarios}
 
-The experimental framework could be extended to include different forms and strengths of concept drift, as well as additional virtual--mixed twin scenarios with varying $\theta$. Other forms and sources of drift, such as label shift and changes in the data distribution caused by decisions based on model predictions, could also be considered.
+The experimental framework could be extended to include different forms and strengths of concept drift, as well as additional virtual-mixed twin scenarios with varying $\theta$ and incremental, gradual and recurring drift. Other sources of drift, such as label shift and changes in the data distribution caused by model-based decisions, could also be considered.
 
 \paragraph{3.~Assessment of Model Deterioration}
 
@@ -49,8 +51,8 @@ To better distinguish the effects of changes in \textit{P(X)} and \textit{P(y | 
 
 \paragraph{4.~Temporal Monitoring}
 
-Further research could consider incremental, gradual and recurring drift to examine how the temporal progression of drift influences detection performance. In addition, sequential decision rules that incorporate previous detector scores could be investigated to assess whether accumulating statistical evidence improves detection sensitivity and reduces detection delay under comparable false alarm conditions.
+Sequential decision rules that incorporate previous detector scores could be investigated to assess whether accumulating statistical evidence improves detection sensitivity and reduces detection delay under comparable false alarm conditions.
 
 \paragraph{5.~Generalisability of Findings}
 
-The generalisability of the empirical findings could be investigated using real-world clinical data, alternative prediction models and a wider range of features with varying predictive relevance. Different detector configurations, window sizes, false alarm budgets, and measures of model deterioration could also be considered to assess the robustness of the observed findings.
+The generalisability of the empirical findings could be investigated using real-world clinical data, alternative prediction models and a wider range of features with varying predictive relevance.

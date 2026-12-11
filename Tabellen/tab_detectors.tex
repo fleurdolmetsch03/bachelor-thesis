@@ -10,9 +10,9 @@
 Paradigm & Detector & Monitored representation & Detection score \\
 \midrule
 \multirow{2}{*}{\shortstack[l]{Raw input,\\univariate}} & KS & \multirow{2}{*}{individual features} & $-\log_{10}\min_j p_j$ \\
- & Wasserstein & & $\max_j W_1^{(j)}$ \\
+ & Wasserstein & & $\max_j W_j$ \\
 \midrule
-\multirow{5}{*}{\shortstack[l]{Raw input,\\multivariate}} & MMD & \multirow{5}{*}{joint feature vector} & $m\cdot\widehat{\mathrm{MMD}}^2$ (RBF) \\
+\multirow{5}{*}{\shortstack[l]{Raw input,\\multivariate}} & MMD & \multirow{5}{*}{joint feature vector} & $m\cdot\widehat{\mathrm{MMD}}_b^2$ (RBF) \\
  & C2ST & & $-\log_{10} p$ ($k$-NN) \\
  & D3 & & AUC (log.\ regression) \\
  & SPLL & & mean Mahalanobis$^2$ \\

@@ -167,7 +167,7 @@ def twin_pairs_harm():
     for i, r in enumerate(df.itertuples(index=False)):
         if i == 2:
             rows.append("\\addlinespace")
-        rows.append(" & ".join([r[0], r[1], ci(r[2]), ci(r[3]), r[4].replace("-", "--")]) + " \\\\")
+        rows.append(" & ".join([r[0], r[1], ci(r[2]), ci(r[3]), r[4]]) + " \\\\")
     write("twin_pairs_harm", tabular_full("llccc", head, rows, sep="2pt"))
 
 
@@ -247,6 +247,26 @@ def twin_stream_level():
     write("twin_stream_level", tabular_full("lccrcr", head, rows))
 
 
+def stream_key_results():
+    """Temporal analysis (Appendix): episode recall (%) and median detection delay at s3 for
+    the relevant feature, plus the highest recall over the 12 irrelevant-feature scenarios."""
+    df = read("stream_key_results")
+    head = [r" & \multicolumn{8}{c}{Heart rate (relevant), strength s3} & Height \\",
+            r"\cmidrule(lr){2-9}\cmidrule(lr){10-10}",
+            r" & \multicolumn{2}{c}{Location} & \multicolumn{2}{c}{Scale} & \multicolumn{2}{c}{Dependency}"
+            r" & \multicolumn{2}{c}{Mixture} & (irrelevant) \\",
+            "".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)) + r"\cmidrule(lr){10-10}",
+            r"Detector & Recall & Delay & Recall & Delay & Recall & Delay & Recall & Delay & max.\ recall \\"]
+    rows = []
+    for r in df.itertuples(index=False):
+        name, values = r[0], list(r[1:])
+        if name == "BBSDs":
+            rows.append("\\addlinespace")
+        cells = [("--" if v == "-" else f"{int(v):,}".replace(",", "{,}")) if i % 2 and i < 8 else v
+                 for i, v in enumerate(values)]
+        rows.append(f"{name} & " + " & ".join(cells) + " \\\\")
+    write("stream_key_results", tabular_full("l" + "rr" * 4 + "r", head, rows))
+
 def drift_parameters_matching():
     df = read("drift_parameters_matching")
     head = [r"Mechanism & Matching & Heart rate & Height & Latent KL (HR) & Latent KL (H) \\"]
@@ -282,4 +302,5 @@ if __name__ == "__main__":
     pre_drift_rates()
     relevance_difference_matching()
     twin_stream_level()
+    stream_key_results()
     drift_parameters_matching()

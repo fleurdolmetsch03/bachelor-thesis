@@ -13,9 +13,9 @@ The Kolmogorov-Smirnov (KS) test compares the cumulative distribution functions 
 \begin{equation}
   D_j=\sup_x|\hat F_{R,j}(x)-\hat F_{T,j}(x)|
 \end{equation}
-The larger $D_j$, the greater the difference between the distributions. Based on this statistic, the KS test computes a p-value $p_j$ for each feature, representing the probability of observing a distance at least as large as the observed value $d_j$ under the assumption of no drift:
+The larger $D_j$, the greater the difference between the distributions. Based on this statistic, the KS test computes a p-value $p_j$ for each feature, representing the probability of observing a distance at least as large as the observed value $D_j^{\text{obs}}$ under the assumption of no drift:
 \begin{equation}
-  p_j = P_{H_0}\left(D_j \ge d_j\right)
+  p_j = P_{H_0}\left(D_j \ge D_j^{\text{obs}}\right)
 \end{equation}
 The detector summarises the $d$ feature-wise tests by the smallest p-value, namely by the most notable feature:
 \begin{equation}
@@ -26,7 +26,12 @@ Because the probability that a particular feature appears significant purely by 
   d \cdot p_{\min} \le \alpha
   \quad\Leftrightarrow\quad p_{\min} \le \alpha / d
 \end{equation}
-The Bonferroni correction can be conservative when the monitored features are correlated, resulting in an actual false alarm rate below the nominal level $\alpha$ \parencite[cf.][p.~4]{rabanserFailingLoudlyEmpirical2019}. In this study, however, no Bonferroni correction is applied. Instead, the detection score is defined as $-\log_{10}(\min_j p_j)$, and the decision threshold is determined through empirical calibration.
+The Bonferroni correction can be conservative when the monitored features are correlated, resulting in an actual false alarm rate below the nominal level $\alpha$ \parencite[cf.][p.~4]{rabanserFailingLoudlyEmpirical2019}. In this study, however, no Bonferroni correction is applied. Instead, the detection score is defined as the negative decimal logarithm of the smallest p-value:
+% Word version of the formula below: S = −log10(pmin)
+\begin{equation}
+  S=-\log_{10}\left(p_{\min}\right)
+\end{equation}
+Smaller p-values thus result in higher scores. The decision threshold is determined through empirical calibration (Section~\ref{sec:calibration}).
 
 Like all feature-wise detectors, KS only considers marginal distributions; thus, it does not recognise a pure change in the relationship between two features, while their individual distributions remain the same.
 
@@ -39,7 +44,7 @@ The Wasserstein Distance, also known as \textit{`Earth Mover's }Distance' \paren
 \end{equation}
 This representation matches the documentation for scipy.stats.wasserstein\_distance, which computes the distance in this way (\cite{virtanenSciPy10Fundamental2020}; SciPy version 1.17.0).
 
-If the windows are of equal size, this corresponds to the mean absolute difference of the sorted values \parencite[cf.][Prop.~1, pp.~8--9]{ramdasWassersteinTwoSampleTesting2017}:
+If the windows are of equal size, this corresponds to the mean absolute difference of the sorted values \parencite[cf.][Prop.~1, pp.~8-9]{ramdasWassersteinTwoSampleTesting2017}:
 % Word version of the formula below: Wj = 1/n ∑i=1, n ∣r(i),j −t(i),j∣
 \begin{equation}
   W_j=\frac{1}{n}\sum_{i=1}^{n}|r_{(i),j}-t_{(i),j}|
@@ -82,7 +87,12 @@ The Classifier Two-Sample Test (C2ST) assesses whether two samples originate fro
 \begin{equation}
   d_i= \begin{cases} 0, & x_i\in R,\\ 1, & x_i\in T. \end{cases}
 \end{equation}
-The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perform better than random guessing, reflected in an accuracy of 50\%. If they differ, the classifier should classify the observations correctly more often. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change.
+The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perform better than random guessing, reflected in an accuracy of 50\%. If they differ, the classifier should classify the observations correctly more often. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change. Under the null hypothesis of identical distributions, the accuracy on the $n_{\text{te}}$ evaluation observations is approximately normally distributed around 0.5 with variance $0.25/n_{\text{te}}$ \parencite[Sec.~3.1, p.~3]{lopez-pazRevisitingClassifierTwoSample2017}. The p-value is therefore computed as
+% Word version of the formula below: p = 1 − Φ((acc − 0.5) / sqrt(0.25 / n_te))
+\begin{equation}
+  p=1-\Phi\left(\frac{\widehat{\mathrm{acc}}-0.5}{\sqrt{0.25/n_{\text{te}}}}\right),
+\end{equation}
+where $\Phi$ denotes the standard normal distribution function.
 
 In this thesis, a k-nearest-neighbour classifier with \textit{k=22} is applied to the standardised numerical input features. The detection score is defined as:
 \begin{equation}
@@ -167,7 +177,7 @@ By selecting the \textit{k} eigenvectors corresponding to the largest eigenvalue
 \end{equation}
 where \textit{W\textsubscript{k}} denotes the projection matrix and \textit{$\mu$} the mean vector used for centring the data.
 
-In this thesis, PCA is applied to the standardised numerical input features, retaining enough components to explain at least 80\% of the original variance. Both the reference and test windows are transformed using the same projection. PCA is fitted on the Phase A data and remains fixed throughout the evaluation. A KS test is then performed separately for each retained principal component as explained above.
+In this thesis, PCA is applied to the standardised numerical input features, retaining enough components to explain at least 80\% of the original variance. Both the reference and test windows are transformed using the same projection. PCA is fitted on the Phase A data and remains fixed throughout the evaluation. A KS test is then performed separately for each retained principal component as explained above. The detection score is defined analogously to KS as $S=-\log_{10}(\min_k p_k)$, where $p_k$ denotes the p-value of the KS test for the $k$-th principal component.
 
 \textbf{SRP + KS}
 
@@ -179,7 +189,7 @@ For an observation \textit{x $\in$}\textit{ R\textsuperscript{d}}, the projectio
 \end{equation}
 where \textit{W $\in$}\textit{ R\textsuperscript{kxd}}\textsuperscript{ }denotes the sparse random projection matrix and \textit{k} the number of projected components. Because many matrix entries are zero, each component typically comprises only a subset of the original features.
 
-In this thesis, SRP is applied to the standardised numerical input features, using the same number of components as PCA. A random projection matrix is generated for each simulation stream and applied to both the reference and test windows. The random projection matrix is generated during Phase A and remains fixed throughout the evaluation. A KS test is then performed separately for each projected dimension, as described above.
+In this thesis, SRP is applied to the standardised numerical input features, using the same number of components as PCA. A random projection matrix is generated for each simulation stream and applied to both the reference and test windows. The random projection matrix is generated during Phase A and remains fixed throughout the evaluation. A KS test is then performed separately for each projected dimension, as described above. The detection score is defined analogously to KS as $S=-\log_{10}(\min_k p_k)$, where $p_k$ denotes the p-value of the KS test for the $k$-th projected dimension.
 
 \subsubsection{Model Based}
 \textbf{BBSDs}
