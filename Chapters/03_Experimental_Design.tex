@@ -5,7 +5,7 @@
 \section{Experimental Design}
 This chapter describes the simulation used to test the label-free drift detectors against the theory and the literature claims of Chapter~\ref{sec:foundations}.
 
-The simulation characterises how the detectors behave under controlled distributional changes and how far their sensitivity reflects deterioration in predictive performance. It does not rank them. Any overall ranking would depend on which drift scenarios are included and how they are weighted, and on the costs of missed detections and non-actionable alarms. These differ between applications, so the results cannot show which detector is preferable in clinical practice in general.
+The simulation characterises how the detectors behave under controlled distributional changes and how far their sensitivity reflects deterioration in predictive performance. It does not rank them. Any overall ranking would depend on which drift scenarios are included, how they are weighted, and the costs of missed detections and non-actionable alarms. These differ across applications, so the results cannot show which detector is preferable overall in clinical practice.
 
 \subsection{Research Question}
 \textbf{RQ: }To what extent do reported performance differences among unsupervised concept drift detectors reflect genuine sensitivity to changes in \textit{P(y} \textit{|} \textit{X)}, rather than sensitivity to accompanying changes in \textit{P(X)}?
@@ -17,18 +17,18 @@ The simulation characterises how the detectors behave under controlled distribut
 \end{enumerate}
 
 \subsection{Research Design}
-The experiment is designed so that we know and control exactly whether we encounter a change in \textit{P(X), P(y | X) }or both. For this, a synthetically generated and clinically inspired dataset on predefined parameter configurations in a controlled simulation is introduced. To evaluate the different drift detection methods on the possible scenarios we disentangle \textit{P(X) }and \textit{P(y}\textit{ | X) }through injecting different drift scenarios:
+The experiment is designed so that it is known and controlled exactly whether a change occurs in \textit{P(X), P(y | X) }or both. To this end, a synthetically generated, clinically inspired dataset with predefined parameter configurations is introduced in a controlled simulation. To evaluate the drift detection methods on the possible scenarios, \textit{P(X)} and \textit{P(y | X)} are disentangled by injecting different drift scenarios:
 
 \begin{enumerate}
 \item Pure Concept drift, in which \textit{P(y | X) }changes while \textit{P(X) }stays constant.
-\item Virtual-only drift, in which \textit{P(X)} changes while \textit{P(y | X)} stays constant. We look at four mechanisms, each injecting a virtual drift in a different way.
+\item Virtual-only drift, in which \textit{P(X)} changes while \textit{P(y | X)} stays constant. Four mechanisms are examined, each injecting virtual drift differently.
 \item Mixed drift paired with a virtual twin of identical \textit{P(X).}
 \end{enumerate}
 
-We then apply twelve detectors, eleven of which are based on the three core papers presented in Section~\ref{sec:literature-claims}, calibrated to a common false alarm rate, in order to compare them to one another.
+Twelve detectors, eleven of which are based on the three core papers presented in Section~\ref{sec:literature-claims}, are then calibrated to a common false alarm rate and compared with one another.
 
 \subsection{Data-generating process and model}
-The simulation uses a synthetic sepsis prediction setting with eight patient features, loosely modelled on clinical data. Five features are prediction-relevant and correlated through a shared latent severity factor; the other three are prediction-irrelevant. Sepsis outcomes are drawn from a logistic risk function, which defines the true conditional probability \textit{P(y}\textit{ | X)}. The baseline prevalence is about 15\%.
+The simulation uses a synthetic sepsis prediction setting with eight patient features, loosely modelled on clinical data. Five features are prediction-relevant and correlated through a shared latent severity factor; the other three are prediction-irrelevant. Sepsis outcomes follow a logistic risk function that defines the true conditional probability \textit{P(y}\textit{ | X)}. The baseline prevalence is about 15\%.
 
 A gradient-boosting model is trained once and then frozen. Any change in predictive performance therefore comes from a change in the data, not from retraining or adaptation.
 
@@ -37,30 +37,30 @@ Each simulated data stream has three phases. Phase A (6,000 observations) is use
 Every test window is compared with the same reference window, so detector behaviour before and after drift onset can be compared directly.
 
 \subsection{Scenarios}\label{sec:scenarios}
-The simulation comprises 31 main scenarios organised into three blocks and three additional marginal-matching scenarios used for sensitivity analysis, resulting in a total of 34 scenarios. They vary the drift mechanism and the relevance of the shifted feature, and they test whether virtual and concept drift can be told apart.
+The simulation comprises 31 main scenarios organised into three blocks, plus three additional marginal-matching scenarios for sensitivity analysis, for a total of 34 scenarios. They vary the drift mechanism and the relevance of the shifted feature, and test whether virtual and concept drift can be distinguished.
 
 \subsubsection{Block 1: Control Scenarios}
-The first block includes a no-drift baseline and two pure concept drift scenarios with effect strengths $\theta$ = 0.3 and $\theta$ = 0.6. In these scenarios, the feature distribution \textit{P(X) }remains unchanged, while the conditional relationship \textit{P(y}\textit{ | X)} is modified through a protective treatment effect. They test whether any detector responds to a change that leaves the feature distribution untouched. Figure~\ref{fig:scenarios_px_pyx} illustrates this distinction by comparing the feature distribution and the underlying risk function under no drift, pure concept drift, and virtual drift.
+The first block includes a no-drift baseline and two pure concept drift scenarios with effect strengths $\theta$ = 0.3 and $\theta$ = 0.6. In these scenarios, the feature distribution \textit{P(X) }remains unchanged, while a protective treatment effect modifies the conditional relationship \textit{P(y | X)}. They test whether any detector responds to a change that leaves the feature distribution untouched. Figure~\ref{fig:scenarios_px_pyx} illustrates this distinction by comparing the feature distribution and the underlying risk function under no drift, pure concept drift, and virtual drift.
 
 \subsubsection{Block 2: Covariate Shift Mechanisms}
-The second block examines four mechanisms of change in \textit{P(X)}, namely location, scale, dependency, and mixture shifts. Each mechanism is applied either to heart rate, a prediction-relevant feature, or to height, a prediction-irrelevant feature. Three drift strengths (s1, s2, and s3) are defined using the KL divergence \parencites[p.~80, Eq. 2.4]{kullbackInformationSufficiency1951}[cf.][p.~6]{hinderOneTwoThings2024} of the full multivariate latent distribution, with target values of 0.025, 0.05, and 0.1, respectively. This results in 24 scenarios. Figure~\ref{fig:mechanism_distributions} illustrates the effects of location, scale, and mixture shifts on the marginal distributions of heart rate and height. While location shifts change the mean of the affected feature, scale shifts modify its dispersion, and mixture shifts introduce a shifted subgroup. Dependency shifts, in contrast, alter relationships between features while preserving their marginal distributions. The corresponding changes in correlation structure are illustrated in Appendix~\ref{app:figures-tables}, Figure~\ref{fig:mechanism_dependency}.
+The second block examines four mechanisms of change in \textit{P(X)}, namely location, scale, dependency, and mixture shifts. Each mechanism is applied to either heart rate, a prediction-relevant feature, or height, a prediction-irrelevant feature. Three drift strengths (s1, s2, and s3) are defined using the KL divergence \parencites[p.~80, Eq. 2.4]{kullbackInformationSufficiency1951}[cf.][p.~6]{hinderOneTwoThings2024} of the full multivariate latent distribution, with target values of 0.025, 0.05, and 0.1, respectively. This results in 24 scenarios. Figure~\ref{fig:mechanism_distributions} illustrates how location, scale, and mixture shifts affect the marginal distributions of heart rate and height. While location shifts change the mean of the affected feature, scale shifts modify its dispersion, and mixture shifts introduce a shifted subgroup. Dependency shifts, in contrast, alter relationships between features while preserving their marginal distributions. The corresponding changes in correlation structure are illustrated in Appendix~\ref{app:figures-tables}, Figure~\ref{fig:mechanism_dependency}.
 
 \subsubsection{Block 3: Virtual--Mixed Drift Twins}
-The third block contains two twin pairs, each made up of a virtual and a mixed drift scenario: one pair with coupled and one with separated drift. In the coupled pair, the treatment that alters \textit{P(y | X)} also lowers the heart rate of the treated patients, so \textit{P(X)} and \textit{P(y | X)} change in the same patients and the same region of the feature space. In the separated pair, the treatment leaves all features unchanged, while an independent, less severely ill patient group (20\% of patients) shifts \textit{P(X)} in a different region of the feature space. Both \textit{P(X)} changes are matched in their KL divergence. Within each pair, the virtual and mixed scenarios share an identical feature distribution \textit{P(X)}, while the mixed scenario additionally introduces concept drift through a protective treatment effect ($\theta$ = 0.3). Any difference between the two scenarios of a pair can therefore only come from the change in \textit{P(y}\textit{ | X)}. A detailed illustration of the twin pairs is provided in Appendix~\ref{app:figures-tables}, Figure~\ref{fig:twin_pairs}.
+The third block contains two twin pairs, each with one virtual and one mixed-drift scenario: one pair with coupled drift and one with separated drift. In the coupled pair, the treatment that alters \textit{P(y | X)} also lowers the heart rate of treated patients, so \textit{P(X)} and \textit{P(y | X)} change for the same patients in the same region of the feature space. In the separated pair, the treatment leaves all features unchanged. At the same time, an independent, less severely ill patient group (20\% of patients) shifts \textit{P(X)} in a different region of the feature space. Both \textit{P(X)} changes match in KL divergence. Within each pair, the virtual and mixed scenarios share an identical feature distribution \textit{P(X)}, while the mixed scenario additionally introduces concept drift through a protective treatment effect ($\theta$ = 0.3). Any difference between the two scenarios in a pair can therefore come only from a change in \textit{P(y}\textit{ | X)}. A detailed illustration of the twin pairs is provided in Appendix~\ref{app:figures-tables}, Figure~\ref{fig:twin_pairs}.
 
 \subsubsection{Block 4: Sensitivity Analysis}
-Three additional scenarios check whether the results depend on how drift strength is defined. For location, scale and mixture shifts at the intermediate strength s2, they match the standardised marginal shift of heart rate and height instead of the multivariate latent KL divergence. Thresholds and evaluation streams stay the same, so the results can be compared pairwise with the KL-matched scenarios. They are reported in Appendix~\ref{app:figures-tables}, Table~\ref{tab:relevance_difference_matching}.
+Three additional scenarios check whether the results depend on how drift strength is defined. For location, scale, and mixture shifts at the intermediate strength s2, they match the standardised marginal shift of heart rate and height instead of the multivariate latent KL divergence. Thresholds and evaluation streams remain the same, so the results can be compared pairwise with the KL-matched scenarios. They are reported in Appendix~\ref{app:figures-tables}, Table~\ref{tab:relevance_difference_matching}.
 
 \input{Abbildungen/abb_mechanism_distributions}
 
 \input{Abbildungen/abb_scenarios_px_pyx}
 
 \subsection{Detectors and implementation}\label{sec:detectors}
-The experiment compares twelve drift detectors. Eleven are taken from, or closely related to, the methods examined in the three core papers: both the detectors about which these papers make claims and the methods they are compared with. The Wasserstein distance is added as a further feature-wise measure. Together, the detectors cover different statistical tests and monitored representations.
+The experiment compares twelve drift detectors. Eleven are taken from, or closely related to, the methods examined in the three core papers: both the detectors about which these papers make claims and the methods they are compared with. The Wasserstein distance is added as an additional feature-wise measure. Together, the detectors cover different statistical tests and monitored representations.
 
-Each detector can be described by the five building blocks from Section~\ref{sec:unsupervised-detectors}. The blocks are not independent, because the choice of one can rule out options for another. The selected detectors are mostly established combinations from the literature and are grouped by their detection approach.
+Each detector can be described by the five building blocks from Section~\ref{sec:unsupervised-detectors}. The blocks are not independent because choosing one can rule out options for another. The selected detectors are mostly established combinations from the literature and are grouped by their detection approach.
 
-Where available, published reference implementations are used. Otherwise, the detectors are reimplemented based on the methodological descriptions in the corresponding publications. To ensure comparability across methods, all detectors are evaluated using the same reference and test windows, while their original scoring mechanisms are retained. The original decision thresholds are replaced by empirically calibrated thresholds, as described in Section~\ref{sec:calibration}, to establish a common nominal false alarm budget. The implementations of D3, SPLL and IBDD are based on the source code published by \textcite[commit bc66d2c]{lukatsBenchmarkSurveyFully2025}. Their configurations are adapted to the common experimental framework of this study, particularly with respect to window sizes and decision thresholds. The individual detector configurations and deviations from the original implementations are documented in Appendix~\ref{app:detectors}.
+Where available, published reference implementations are used. Otherwise, the detectors are reimplemented based on the methodological descriptions in the corresponding publications. To ensure comparability across methods, all detectors are evaluated on the same reference and test windows while retaining their original scoring mechanisms. The original decision thresholds are replaced by empirically calibrated thresholds, as described in Section~\ref{sec:calibration}, to establish a common nominal false alarm budget. The implementations of D3, SPLL and IBDD are based on the source code published by \textcite[commit bc66d2c]{lukatsBenchmarkSurveyFully2025}. Their configurations are adapted to this study's common experimental framework, particularly regarding window sizes and decision thresholds. The individual detector configurations and deviations from the original implementations are documented in Appendix~\ref{app:detectors}.
 
 Table~\ref{tab:detectors} provides an overview of the twelve detectors, grouped by the representation they monitor. Detailed specifications, including the formal definitions of the test statistics, are given in Appendix~\ref{app:detectors}.
 
@@ -69,27 +69,27 @@ Table~\ref{tab:detectors} provides an overview of the twelve detectors, grouped 
 \subsection{Calibration}\label{sec:calibration}
 The detectors use different test statistics on different scales, so their decision thresholds are calibrated empirically on drift-free data. Each detector produces a numerical score for every test window, with higher values indicating greater discrepancies between the monitored distributions. A drift alarm is triggered when the score strictly exceeds the detector-specific threshold. Calibration is performed independently of the subsequent evaluation data, and the estimated thresholds remain fixed across all drift scenarios.
 
-Since the detection of individual drift windows and the monitoring of an entire data stream place different demands on false alarm control (in the statistical sense defined in Section~\ref{sec:decision-rule}), two separate calibration procedures are used.
+Because detecting individual drift windows and monitoring an entire data stream place different demands on false alarm control (in the statistical sense defined in Section~\ref{sec:decision-rule}), two separate calibration procedures are used.
 
 \subsubsection{Main Benchmark: Sensitivity of the detectors}
-For the main benchmark, a nominal false alarm rate of 5\% per test window is specified. For this, 200 independent drift-free data streams are generated, each comprising 20 test windows with 500 observations. Each test window is compared with a fixed reference window from the same stream, resulting in 4,000 drift-free scores per detector.
+For the main benchmark, a nominal false alarm rate of 5\% per test window is specified. To this end, 200 independent, drift-free data streams are generated, each with 20 test windows of 500 observations. Each test window is compared with a fixed reference window from the same stream, resulting in 4,000 drift-free scores per detector.
 
 Let \textit{S\textsubscript{i,t}} denote the detector score in window \textit{t} of stream \textit{i}. The window-level threshold is determined as the empirical 95th percentile of the pooled calibration scores:
 % Word version of the formula below: τwindow = Q̂0.95({Si,t}i=1,…,200; t=0,…,19).
 \begin{equation}
   \tau_{\text{window}}=\hat{Q}_{0.95}\left(\{S_{i,t}\}_{i=1,\ldots,200;\,t=0,\ldots,19}\right).
 \end{equation}
-Specifically, the threshold is selected as the 201st largest score. Since an alarm is triggered only when the threshold is strictly exceeded, the empirical false alarm rate on the calibration data satisfies
+Specifically, the threshold is set to the 201st-largest score. Since an alarm is triggered only when the threshold is strictly exceeded, the empirical false alarm rate on the calibration data satisfies
 % Word version of the formula below: FPR̂window = (1 / 4000) ∑{i=1}^{200} ∑{t=0}^{19} 𝟏{Si,t > τwindow} ≤ 0.05,
 \begin{equation}
   \widehat{\mathrm{FPR}}_{\text{window}}=\frac{1}{4000}\sum_{i=1}^{200}\sum_{t=0}^{19}\mathbf{1}\left\{S_{i,t}>\tau_{\text{window}}\right\}\leq 0.05,
 \end{equation}
 where \textit{$\mathbf{1}$}\textit{\{$\bullet$\}} denotes the indicator function.
 
-The uncertainty of the estimated thresholds is quantified using a cluster bootstrap \parencite[pp.~370, 383]{fieldBootstrappingClusteredData2007}, in which entire calibration streams are resampled with replacement rather than individual windows. This preserves the dependence between windows within each stream arising from their shared reference window. A total of 1,000 bootstrap replications are used for window-level calibration and 2,000 for stream-level calibration.
+Uncertainty in the estimated thresholds is quantified using a cluster bootstrap \parencite[pp.~370, 383]{fieldBootstrappingClusteredData2007}, in which entire calibration streams are resampled with replacement rather than individual windows. This preserves dependence between windows within each stream that arises from their shared reference window. A total of 1,000 bootstrap replications are used for window-level calibration and 2,000 for stream-level calibration.
 
 \subsubsection{Temporal Analysis: Detection within a fixed monitoring horizon}
-For temporal analysis, a separate, stricter threshold is estimated to account for the accumulation of false alarm risk across consecutive test windows. The objective is to limit the probability of at least one false alarm within a monitoring period of ten windows, corresponding to 5,000 observations, to a nominal level of 5\%.
+For temporal analysis, a separate, stricter threshold is estimated to account for the accumulation of false alarm risk across consecutive test windows. The objective is to limit the probability of at least one false alarm over a monitoring period of ten windows (5,000 observations) to a nominal level of 5\%.
 
 For this, 1,000 new drift-free data streams are generated. For each detector and stream \textit{i}, the maximum score across the ten relevant test windows is calculated as
 % Word version of the formula below: Mi = maxt=10,…,19 Si,t ,
@@ -110,20 +110,20 @@ Accordingly, the stream-level threshold is determined as the empirical 95th perc
 \end{equation}
 This approach does not require the test windows to be independent. The estimated thresholds are subsequently validated on an additional set of 1,000 independent drift-free streams. The achieved stream-level false alarm rates are reported with Wilson 95\% confidence intervals \parencite[p.~209]{wilsonProbableInferenceLaw1927}.
 
-The two calibrations use the same score definition but differ in terms of the controlled false alarm probability. Both thresholds are set prior to evaluation and are not adjusted thereafter.
+The two calibrations use the same score definition but differ in terms of the controlled false alarm probability. Both thresholds are set before evaluation and are not adjusted afterwards.
 
 \subsection{Metrics}\label{sec:metrics}
-The detectors are evaluated on three aspects: how often they alarm after drift onset, how quickly they do so, and how closely their alarms follow model deterioration.
+The detectors are evaluated on three aspects: how often they alarm after drift onset, how quickly they do so, and how closely their alarms track model deterioration.
 
-The evaluation comprises 100 independent data streams. Within each stream, the different drift scenarios are based on the same underlying random realisations, allowing for paired comparisons. The drift begins after the tenth test window in each case. For the evaluation, the ten subsequent windows, each containing 500 observations, are considered.
+The evaluation comprises 100 independent data streams. Within each stream, the drift scenarios share the same underlying random realisations, allowing paired comparisons. In each case, drift begins after the tenth test window. For the evaluation, the ten subsequent windows, each containing 500 observations, are considered.
 
 \subsubsection{Detection Sensitivity at the Window Level}
-The primary detection metric is the alarm rate per test window after the onset of drift. It describes the proportion of the ten post-drift windows in which the respective detector triggers an alarm, averaged across all 100 data streams. The previously calibrated window-level thresholds remain fixed throughout the evaluation. An alarm rate close to the observed no-drift false alarm rate indicates little additional sensitivity to the introduced change, whereas an alarm rate close to 100\% indicates nearly continuous detection. Alarm rates in the ten pre-drift windows are additionally calculated as a control.
+The primary detection metric is the alarm rate per test window after drift onset, which is the proportion of the ten post-drift windows in which the detector triggers an alarm, averaged across all 100 data streams. The previously calibrated window-level thresholds remain fixed throughout the evaluation. An alarm rate close to the observed no-drift false alarm rate indicates little additional sensitivity to the introduced change, whereas an alarm rate close to 100\% indicates nearly continuous detection. Alarm rates in the ten pre-drift windows are additionally calculated as a control.
 
-Differences between detectors and drift scenarios are quantified using paired differences in alarm rates expressed in percentage points. The corresponding 95\% confidence intervals are estimated using a cluster bootstrap with 10,000 repetitions, resampling entire evaluation streams with replacement. This preserves both the dependence between windows within each stream and the pairing across detectors and scenarios. The calibrated decision thresholds remain fixed during bootstrap resampling.
+Differences between detectors and drift scenarios are quantified using paired differences in alarm rates, expressed in percentage points. The corresponding 95\% confidence intervals are estimated using a cluster bootstrap with 10,000 repetitions, resampling entire evaluation streams with replacement. This preserves dependence within each stream and the pairing across detectors and scenarios. The calibrated decision thresholds remain fixed during bootstrap resampling.
 
 \subsubsection{Temporal Detection Behaviour at the Stream Level}
-For the analysis of temporal detection behaviour, the separately calibrated stream-level thresholds are used. Each test window is evaluated separately against the fixed reference window, without accumulating evidence from previous detector scores. Detection delay therefore measures the number of observations required until the first threshold exceedance under repeated window-based testing, rather than the performance of a sequential detection procedure. This design allows the temporal consequences of detector sensitivity to be examined under a common decision rule.
+For the analysis of temporal detection behaviour, the separately calibrated stream-level thresholds are used. Each test window is evaluated separately against the fixed reference window, without accumulating evidence from previous detector scores. Detection delay therefore measures the number of observations required until the first threshold exceedance under repeated window-based testing, rather than the performance of a sequential detection procedure. This design makes it possible to examine the temporal consequences of detector sensitivity under a common decision rule.
 
 Let A\textsubscript{i,t} denote the binary alarm decision in window \textit{t} of stream \textit{i}:
 % Word version of the formula below: Ai,t = 𝟏{Si,t > τstream}.
@@ -157,15 +157,15 @@ An alarm in the first post-drift window therefore corresponds to a delay of 500 
 \begin{equation}
   \widehat{\mathrm{FPR}}_{\text{stream}} =\frac{1}{N_0}\sum_{i=1}^{N_0} \mathbf{1}\{M_i>\tau_{\text{stream}}\},
 \end{equation}
-where $N_0 = 1{,}000$ denotes the number of drift-free validation streams. This metric is used to assess whether the nominal false alarm budget of 5\% is achieved.
+where $N_0 = 1{,}000$ denotes the number of drift-free validation streams. This metric assesses whether the nominal false alarm budget of 5\% is achieved.
 \end{enumerate}
 
-These three metrics are interpreted jointly, as detection delay is defined only for streams in which an alarm occurs. A short detection delay alone is therefore not sufficient evidence of reliable detection, particularly when episode recall is low or close to the observed stream-level false positive rate.
+These three metrics are interpreted jointly, as detection delay is defined only for streams with an alarm. A short detection delay alone is therefore not sufficient evidence of reliable detection, particularly when episode recall is low or close to the observed stream-level false positive rate.
 
 \subsubsection{Impact on model performance}
 To judge whether a distributional change matters in practice, predictive performance is measured separately from the detectors. The primary measure is the change in excess log loss relative to the no-drift scenario.
 
-Let \textit{p(X) = P(y = 1 | X)} denote the true conditional event probability and \textit{$\hat{p}$(X)} the probability predicted by the frozen model. The expected log loss of the model is given by
+Let \textit{p(X) = P(y = 1 | X)} denote the true conditional event probability, and \textit{$\hat{p}$(X)} the probability predicted by the frozen model. The expected log loss of the model is given by
 % Word version of the formula below: Lmodel (X) = -p(X) log p̂(X) – (1 – p(X)) log(1 - p̂(X)).
 \begin{equation}
   L_{\mathrm{model}}(X)= -p(X)\log\hat p(X) -(1-p(X))\log(1-\hat p(X)).
@@ -185,31 +185,31 @@ For each scenario, excess log loss is averaged across the 5,000 post-drift obser
 \end{equation}
 The resulting differences are averaged across the 100 evaluation streams. Positive values indicate an increase in excess prediction loss, whereas negative values indicate a reduction.
 
-Since excess log loss is evaluated under the feature distribution of each scenario, changes in this metric may result from changes in the conditional risk function, changes in the patient population, or both.
+Because excess log loss is evaluated under each scenario's feature distribution, changes in this metric may reflect changes in the conditional risk function, changes in the patient population, or both.
 
-The change in the Area Under the Receiver Operating Characteristic Curve ($\Delta$AUC) is considered as a secondary measure of discrimination performance. AUC evaluates the ability of a model to rank positive observations above negative observations \parencite[pp.~29--31]{hanleyMeaningUseArea1982}. It therefore complements excess log loss by assessing discrimination independently of the calibration of the predicted probabilities. Furthermore, since AUC is the probability that a randomly chosen patient with the outcome receives a higher predicted risk than one without it \parencite[p.~29]{hanleyMeaningUseArea1982}, it may change with the composition of the patient population even if the model and \textit{P(y | X)} remain unchanged.
+The change in the Area Under the Receiver Operating Characteristic Curve ($\Delta$AUC) is considered a secondary measure of discrimination performance. AUC evaluates the ability of a model to rank positive observations above negative observations \parencite[pp.~29--31]{hanleyMeaningUseArea1982}. It therefore complements excess log loss by assessing discrimination independently of the calibration of the predicted probabilities. Furthermore, because AUC is the probability that a randomly chosen patient with the outcome has a higher predicted risk than one without it \parencite[p.~29]{hanleyMeaningUseArea1982}, it may change with patient population composition even if the model and \textit{P(y | X)} remain unchanged.
 
 Both performance measures are calculated independently of the drift detectors, which have no access to the true conditional risk function or the realised outcome labels.
 
 \subsubsection{Relationship Between Drift Detection and Model Performance}
-To test whether detectors alarm more often in scenarios where the model deteriorates more, Spearman's rank correlation \parencite[pp.~79--80]{spearmanProofMeasurementAssociation1904} between window-level alarm rates and changes in excess log loss is calculated for each detector \parencite[cf.][PDF p.~12]{grecoUnsupervisedConceptDrift2025}.
+To test whether detectors alarm more often when the model deteriorates more, Spearman's rank correlation \parencite[pp.~79--80]{spearmanProofMeasurementAssociation1904} between window-level alarm rates and changes in excess log loss is calculated for each detector \parencite[cf.][PDF p.~12]{grecoUnsupervisedConceptDrift2025}.
 
 Let AR\textsubscript{d,s} denote the mean window-level alarm rate of detector \textit{d} in scenario \textit{s}, and $\Delta$ELL\textsubscript{s} the corresponding mean change in excess log loss, both aggregated across the 100 evaluation streams. The Spearman correlation coefficient is defined as
 % Word version of the formula below: ρd = Corr (ranks (ARd,s), ranks(ΔELLs)).
 \begin{equation}
   \rho_d= \operatorname{Corr}\left( \operatorname{rank}_s(\overline{AR}_{d,s}), \operatorname{rank}_s(\overline{\Delta ELL}_s) \right).
 \end{equation}
-Spearman's rank correlation is selected because it captures monotonic associations without assuming a linear relationship between detection sensitivity and model deterioration. Positive coefficients indicate that scenarios associated with greater model deterioration tend to exhibit higher alarm rates.
+Spearman's rank correlation is used because it captures monotonic associations without assuming a linear relationship between detection sensitivity and model deterioration. Positive coefficients indicate that scenarios associated with greater model deterioration tend to exhibit higher alarm rates.
 
-The analysis is performed across all 30 drift scenarios and separately across the 24 covariate shift scenarios in Block 2 to examine the influence of scenario composition on the observed associations.
+The analysis is performed across all 30 drift scenarios and, separately, across the 24 covariate shift scenarios in Block 2 to examine how scenario composition influences the observed associations.
 
-The uncertainty of the correlation coefficients is quantified using a cluster bootstrap with 95\% confidence intervals. Entire evaluation streams are resampled with replacement, preserving the pairing between alarm rates and model performance measures across scenarios. The calibrated decision thresholds and the selection of scenarios remain fixed throughout bootstrap resampling.
+Uncertainty in the correlation coefficients is quantified using a cluster bootstrap with 95\% confidence intervals. Entire evaluation streams are resampled with replacement, preserving the pairing between alarm rates and model performance measures across scenarios. The calibrated decision thresholds and the scenario selection remain fixed throughout bootstrap resampling.
 
 The correlations describe associations across scenarios; they do not measure absolute detection sensitivity or general detector suitability.
 
 \subsection{Simulation size and reproducibility}
-The main evaluation is based on 100 independent simulation streams, each evaluated across 31 scenarios, comprising one no-drift baseline and 30 drift scenarios. To enable paired comparisons, the same random realisations are used across the scenarios within each stream so that any differences can be attributed to the simulated drift mechanisms rather than to random variation between patient populations.
+The main evaluation uses 100 independent simulation streams, each evaluated across 31 scenarios: one no-drift baseline and 30 drift scenarios. To enable paired comparisons, the same random realisations are used across the scenarios within each stream so that any differences can be attributed to the simulated drift mechanisms rather than to random variation between patient populations.
 
-Separate simulation streams are generated for threshold calibration and validation. Specifically, 200 no-drift streams are used for window-level calibration and 1,000 streams are used for both stream-level calibration and independent validation. All random seeds are generated deterministically using a predefined seed scheme, enabling each simulation stream to be reproduced independently. Non-overlapping seed sets are used for calibration, validation and evaluation to prevent data leakage.
+Separate simulation streams are generated for threshold calibration and validation. Specifically, 200 no-drift streams are used for window-level calibration and 1,000 streams are used for both stream-level calibration and independent validation. All random seeds are generated deterministically using a predefined seed scheme, enabling independent reproduction of each simulation stream. Non-overlapping seed sets are used for calibration, validation and evaluation to prevent data leakage.
 
-All simulation and evaluation code, detector implementations and configuration files, together with the result tables and figures reported in this thesis, are provided in the accompanying repository (\url{https://github.com/fleurdolmetsch03/when-does-data-drift-signal-model-deterioration}). The simulated data, calibrated thresholds and raw detector scores are not stored in the repository; they are regenerated by the provided scripts, which yield identical results with the package versions pinned in \texttt{requirements.txt}, because all random seeds are fixed.
+All simulation and evaluation code, detector implementations, and configuration files, along with the result tables and figures reported in this thesis, are provided in the accompanying repository (\url{https://github.com/fleurdolmetsch03/when-does-data-drift-signal-model-deterioration}). The simulated data, calibrated thresholds and raw detector scores are not stored in the repository; they are regenerated by the provided scripts, which yield identical results with the package versions pinned in \texttt{requirements.txt}, because all random seeds are fixed.

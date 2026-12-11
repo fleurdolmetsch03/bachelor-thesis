@@ -21,23 +21,23 @@ The detector summarises the $d$ feature-wise tests by the smallest p-value, name
 \begin{equation}
   p_{\min} = \min_j p_j
 \end{equation}
-Since the probability that a particular feature appears significant purely by chance increases with the number of features, the Bonferroni correction is typically applied \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. It adjusts the significance level to keep the error rate low when conducting multiple statistical tests simultaneously and hence prevents random hits from being mistakenly interpreted as real, significant effects:
+Because the probability that a particular feature appears significant purely by chance increases with the number of features, the Bonferroni correction is typically applied \parencite[p.~4]{rabanserFailingLoudlyEmpirical2019}. It adjusts the significance level to keep the error rate low when conducting multiple statistical tests simultaneously and hence prevents random hits from being mistakenly interpreted as real, significant effects:
 \begin{equation}
   d \cdot p_{\min} \le \alpha
   \quad\Leftrightarrow\quad p_{\min} \le \alpha / d
 \end{equation}
-The Bonferroni correction can be conservative when the monitored features are correlated, resulting in an actual false alarm rate below the nominal level $\alpha$ \parencite[cf.][p.~4]{rabanserFailingLoudlyEmpirical2019}. In the present study, however, no Bonferroni correction is applied. Instead, the detection score is defined as $-\log_{10}(\min_j p_j)$, and the decision threshold is determined through empirical calibration.
+The Bonferroni correction can be conservative when the monitored features are correlated, resulting in an actual false alarm rate below the nominal level $\alpha$ \parencite[cf.][p.~4]{rabanserFailingLoudlyEmpirical2019}. In this study, however, no Bonferroni correction is applied. Instead, the detection score is defined as $-\log_{10}(\min_j p_j)$, and the decision threshold is determined through empirical calibration.
 
-Like all feature-wise detectors, KS only considers marginal distributions, thus it does not recognise a pure change in the relationship between two features, while their individual distributions remain the same.
+Like all feature-wise detectors, KS only considers marginal distributions; thus, it does not recognise a pure change in the relationship between two features, while their individual distributions remain the same.
 
 \textbf{Wasserstein}
 
-The Wasserstein Distance, also known as \textit{`Earth Mover's }Distance' \parencite[p.~6]{hinderOneTwoThings2024}, measures how much probability mass would need to be shifted to transform one distribution into the other for each single feature. It indicates how dissimilar two distributions are by taking into account both the amount of mass shifted and the distance travelled. The greater the required shift, the greater the measured distance. For each feature \textit{j} the Wasserstein-1 distance is defined as the minimal transport cost over all couplings of the two distributions \parencite[Def.~1, p.~4]{ramdasWassersteinTwoSampleTesting2017}. In one dimension, it equals the area between the two empirical cumulative distribution functions:
+The Wasserstein Distance, also known as \textit{`Earth Mover's }Distance' \parencite[p.~6]{hinderOneTwoThings2024}, measures how much probability mass must be shifted to transform one distribution into the other for each feature. It indicates how dissimilar two distributions are by accounting for both the amount of mass shifted and the distance travelled. The greater the required shift, the greater the measured distance. For each feature \textit{j}, the Wasserstein-1 distance is defined as the minimum transport cost over all couplings of the two distributions \parencite[Def.~1, p.~4]{ramdasWassersteinTwoSampleTesting2017}. In one dimension, it equals the area between the two empirical cumulative distribution functions:
 % Word version of the formula below: Wj = ∫−∞, ∞ | F̂R,j(z) − F̂T,j(z) | dz
 \begin{equation}
   W_j=\int_{-\infty}^{\infty}|\hat F_{R,j}(z)-\hat F_{T,j}(z)|\,dz
 \end{equation}
-This representation is the one stated in the documentation of scipy.stats.wasserstein\_distance, which computes the distance through it (\cite{virtanenSciPy10Fundamental2020}; SciPy version 1.17.0).
+This representation matches the documentation for scipy.stats.wasserstein\_distance, which computes the distance in this way (\cite{virtanenSciPy10Fundamental2020}; SciPy version 1.17.0).
 
 If the windows are of equal size, this corresponds to the mean absolute difference of the sorted values \parencite[cf.][Prop.~1, pp.~8--9]{ramdasWassersteinTwoSampleTesting2017}:
 % Word version of the formula below: Wj = 1/n ∑i=1, n ∣r(i),j −t(i),j∣
@@ -49,13 +49,13 @@ The score is calculated based on the greatest distance across all features, such
 \begin{equation}
   S=\max_j W_j
 \end{equation}
-Since features typically vary in magnitude, the Wasserstein Distance is applied on the standardised dataset of the input features \textit{(raw\_numeric\_standardized}\textit{).}
+Because features typically vary in magnitude, the Wasserstein distance is applied to the standardised input features (\textit{raw\_numeric\_standardized}).
 
 \subsubsection{Raw Inputs, Multivariate}
 
 \textbf{Maximum Mean Discrepancy}
 
-The Maximum Mean Discrepancy (MMD) measures the distance between two probability distributions by comparing their means in a high-dimensional feature space \parencites{Gretton2012}[p.~4]{rabanserFailingLoudlyEmpirical2019}. Like the KS test and Wasserstein distance, it evaluates whether two datasets come from the same distribution. However, the key difference is that it considers the entire multivariate feature vector, hence it can detect common changes across features, even in the context of dependencies.
+The Maximum Mean Discrepancy (MMD) measures the distance between two probability distributions by comparing their means in a high-dimensional feature space \parencites{Gretton2012}[p.~4]{rabanserFailingLoudlyEmpirical2019}. Like the KS test and Wasserstein distance, it evaluates whether two datasets come from the same distribution. However, the key difference is that it considers the entire multivariate feature vector; hence, it can detect common changes across features, even in the context of dependencies.
 
 For two probability distributions \textit{P} and \textit{Q}, the squared MMD is defined as:
 % Word version of the formula below: MMD2 (P, Q) = || EX ~ P [ϕ (X)] – EY ⁠~ Q [ϕ (Y)] ||2H
@@ -74,7 +74,7 @@ The detection score is defined as:
 \begin{equation}
   S=m\cdot\widehat{\mathrm{MMD}}_b^2(R,T)
 \end{equation}
-where \textit{m=500} denotes the number of observations in the reference window. The greater the score, the greater the estimated discrepancy between the two distributions.
+where \textit{m=500} denotes the number of observations in the reference window. A higher score indicates a greater estimated discrepancy between the two distributions.
 
 \textbf{C2ST}
 
@@ -82,13 +82,13 @@ The Classifier Two-Sample Test (C2ST) assesses whether two samples originate fro
 \begin{equation}
   d_i= \begin{cases} 0, & x_i\in R,\\ 1, & x_i\in T. \end{cases}
 \end{equation}
-The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perform better than random guessing, reflected in an accuracy of 50\%. In case they differ, the classifier should be able to correctly classify the observations more frequently. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change.
+The combined dataset is then divided into a training and an evaluation set. A classifier is trained to predict the origin of each observation. If both windows come from the same distribution, the classifier should not perform better than random guessing, reflected in an accuracy of 50\%. If they differ, the classifier should classify the observations correctly more often. The better the classifier can distinguish between the two windows, the stronger the evidence for a distributional change.
 
 In this thesis, a k-nearest-neighbour classifier with \textit{k=22} is applied to the standardised numerical input features. The detection score is defined as:
 \begin{equation}
   S=-\log_{10}(p).
 \end{equation}
-Since C2ST considers the joint distribution of the input features, it can also capture changes in their dependency structure. However, its detection sensitivity depends on the ability of the chosen classifier to distinguish between the two distributions.
+Since C2ST considers the joint distribution of the input features, it can also capture changes in their dependency structure. However, its detection sensitivity depends on the chosen classifier's ability to distinguish between the two distributions.
 
 \textbf{D3}
 
@@ -118,15 +118,15 @@ The squared Mahalanobis distance between an observation \textit{x} and a cluster
 \begin{equation}
   d_M^2(x,\mu_k)= (x-\mu_k)^\top\Sigma^{-1}(x-\mu_k),
 \end{equation}
-where \textit{$\sum$} denotes the common covariance matrix. Unlike the Euclidean distance, the Mahalanobis distance accounts for both the variance of individual features and the correlations between them.
+where \textit{$\sum$} denotes the common covariance matrix. Unlike the Euclidean distance, the Mahalanobis distance accounts for both the variance of individual features and their correlations.
 
-For each observation in the test window, the distance to the closest cluster centre is determined. The detection score is calculated as the mean of these squared distances:
+For each observation in the test window, determine the distance to the closest cluster centre. The detection score is calculated as the mean of these squared distances:
 \begin{equation}
   S=\frac{1}{n}\sum_{i=1}^{n} \min_{k=1,\ldots,K} \left[ (t_i-\mu_k)^\top \Sigma^{-1} (t_i-\mu_k) \right],
 \end{equation}
-where \textit{n} denotes the number of observations in the test window and \textit{K} the number of clusters. The greater the score, the more the test observations deviate from the statistical structure estimated from the reference window.
+where \textit{n} denotes the number of observations in the test window and \textit{K} the number of clusters. A higher score indicates that the test observations deviate more from the statistical structure estimated from the reference window.
 
-Following the implementation of \textcite[p.~8]{lukatsBenchmarkSurveyFully2025}, the Gaussian mixture is approximated by k-means clustering of the reference data with a shared covariance matrix. The number of clusters is fixed at \textit{K = 3}, following the empirical observations of \textcite[p.~1141]{kunchevaPCAFeatureExtraction}. Since SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
+Following the implementation of \textcite[p.~8]{lukatsBenchmarkSurveyFully2025}, the Gaussian mixture is approximated by k-means clustering of the reference data with a shared covariance matrix. The number of clusters is fixed at \textit{K = 3}, following the empirical observations of \textcite[p.~1141]{kunchevaPCAFeatureExtraction}. Because SPLL accounts for the covariance structure of the reference data, it can also respond to certain scale and dependency shifts that leave the feature means unchanged.
 
 \textbf{IBDD}
 
@@ -136,7 +136,7 @@ The Image-Based Drift Detector (IBDD) represents the reference and test windows 
 \end{equation}
 where \textit{n} denotes the number of observations per window and \textit{d} the number of features.
 
-Since differences between individual observations occur even when both samples originate from the same distribution, a baseline for the expected distance is estimated. For this, the reference window is compared with randomly permuted versions of itself:
+Because individual observations differ even when both samples come from the same distribution, a baseline for the expected distance is estimated. For this, the reference window is compared with randomly permuted versions of itself:
 \begin{equation}
   D_b=\mathrm{MSD}(R,\pi_b(R)),
 \end{equation}
@@ -146,20 +146,20 @@ The detection score is defined as:
 \begin{equation}
   S=\frac{|\mathrm{MSD}(R,T)-\mu_0|} {\sigma_0},
 \end{equation}
-where $\mu$\textsubscript{0} and $\sigma$\textsubscript{0} denote the mean and standard deviation of the distances obtained through permutation. The greater the score, the more the observed distance deviates from the estimated reference baseline.
+where $\mu$\textsubscript{0} and $\sigma$\textsubscript{0} denote the mean and standard deviation of the distances obtained through permutation. A higher score indicates that the observed distance deviates more from the estimated reference baseline.
 
 In this thesis, IBDD is applied to the standardised numerical input features, using 20 permutations of the reference window. Unlike the original adaptive monitoring procedure, the reference window and the calibrated decision threshold remain fixed throughout the evaluation.
 
 \subsubsection{Projection}
 \textbf{PCA + KS}
 
-Principal Component Analysis (PCA) reduces the data's dimensionality by transforming the original input features into a set of orthogonal principal components. The components are determined by the directions of greatest variance in the data. By retaining only the first few components, the dimensionality of the data can be reduced while preserving a large proportion of its original variance \parencite{rabanserFailingLoudlyEmpirical2019}.
+Principal Component Analysis (PCA) reduces dimensionality by transforming the original input features into orthogonal principal components. The components are determined by the directions of greatest variance in the data. By retaining only the first few components, the dimensionality of the data can be reduced while preserving a large proportion of its original variance \parencite{rabanserFailingLoudlyEmpirical2019}.
 
 The principal components are obtained through the eigendecomposition of the covariance matrix \textit{$\sum$}:
 \begin{equation}
   \Sigma v_j=\lambda_j v_j,
 \end{equation}
-where \textit{v\textsubscript{j}} denotes the eigenvector and \textit{$\lambda$\textsubscript{j}} the corresponding eigenvalue. The eigenvalues represent the variance explained by the respective components.
+where \textit{v\textsubscript{j}} denotes the eigenvector and \textit{$\lambda$\textsubscript{j}} the corresponding eigenvalue. The eigenvalues represent the variance explained by each component.
 
 By selecting the \textit{k} eigenvectors corresponding to the largest eigenvalues, an observation \textit{x} can be projected into a lower-dimensional space:
 \begin{equation}
@@ -167,24 +167,24 @@ By selecting the \textit{k} eigenvectors corresponding to the largest eigenvalue
 \end{equation}
 where \textit{W\textsubscript{k}} denotes the projection matrix and \textit{$\mu$} the mean vector used for centring the data.
 
-In this thesis, PCA is applied to the standardised numerical input features, retaining the number of components required to explain at least 80\% of the original variance. Both the reference and test windows are transformed using the same projection. The PCA transformation is fitted on the data from Phase A and remains fixed throughout the evaluation. A KS test is then performed separately for each retained principal component as explained above.
+In this thesis, PCA is applied to the standardised numerical input features, retaining enough components to explain at least 80\% of the original variance. Both the reference and test windows are transformed using the same projection. PCA is fitted on the Phase A data and remains fixed throughout the evaluation. A KS test is then performed separately for each retained principal component as explained above.
 
 \textbf{SRP + KS}
 
-Sparse Random Projection (SRP) uses a randomly generated projection matrix in order to linearly reduce the dimensionality of the original input data. The underlying idea is to approximately preserve the pairwise distances between observations while reducing the dimensionality of the data \parencite{rabanserFailingLoudlyEmpirical2019}.
+Sparse Random Projection (SRP) uses a randomly generated projection matrix to reduce the dimensionality of the original input data linearly. The idea is to approximately preserve pairwise distances between observations while reducing dimensionality \parencite{rabanserFailingLoudlyEmpirical2019}.
 
 For an observation \textit{x $\in$}\textit{ R\textsuperscript{d}}, the projection into a lower-dimensional space is defined as:
 \begin{equation}
   z=Wx,
 \end{equation}
-where \textit{W $\in$}\textit{ R\textsuperscript{kxd}}\textsuperscript{ }denotes the sparse random projection matrix and \textit{k} the number of projected components. Since a large proportion of the matrix entries are zero, each component is typically composed of only a subset of the original features.
+where \textit{W $\in$}\textit{ R\textsuperscript{kxd}}\textsuperscript{ }denotes the sparse random projection matrix and \textit{k} the number of projected components. Because many matrix entries are zero, each component typically comprises only a subset of the original features.
 
 In this thesis, SRP is applied to the standardised numerical input features, using the same number of components as PCA. A random projection matrix is generated for each simulation stream and applied to both the reference and test windows. The random projection matrix is generated during Phase A and remains fixed throughout the evaluation. A KS test is then performed separately for each projected dimension, as described above.
 
 \subsubsection{Model Based}
 \textbf{BBSDs}
 
-Black Box Shift Detection using soft predictions (BBSDs) uses the predicted class probabilities of a trained classifier as a lower-dimensional representation of the original input data \parencite{rabanserFailingLoudlyEmpirical2019}. For a classification problem with \textit{C} classes, the model output for an observation \textit{x} is given by:
+Black Box Shift Detection using soft predictions (BBSDs) uses a trained classifier's predicted class probabilities as a lower-dimensional representation of the original input data \parencite{rabanserFailingLoudlyEmpirical2019}. For a classification problem with \textit{C} classes, the model output for an observation \textit{x} is given by:
 \begin{equation}
   f(x)=(\hat p_1(x),\ldots,\hat p_C(x))^\top,
 \end{equation}
@@ -206,7 +206,7 @@ Unlike BBSDs, Black Box Shift Detection using hard predictions (BBSDh) monitors 
 \end{equation}
 where \textit{$\hat{p}$}\textit{\textsubscript{c}}\textit{(x)} denotes the predicted probability of belonging to class \textit{c}.
 
-The frequencies of the predicted classes in the reference and test windows are summarised in a contingency table. A Chi-squared test is then performed to assess whether the relative class frequencies differ between the two windows. The Pearson Chi-squared statistic is generally defined as:
+The contingency table summarises the frequencies of the predicted classes in the reference and test windows. A Chi-squared test then assesses whether the relative class frequencies differ between the two windows. The Pearson Chi-squared statistic is generally defined as:
 \begin{equation}
   \chi^2= \sum_{w\in\{R,T\}}\sum_{c=1}^{C} \frac{(O_{wc}-E_{wc})^2}{E_{wc}},
 \end{equation}
@@ -220,7 +220,7 @@ BBSDh can therefore only detect distributional changes that are reflected in the
 
 \textbf{Margin}
 
-Margin Density, based on the Margin Density Drift Detection (MD3) approach proposed by \textcite{sethiReliableDetectionConcept2017}, monitors the proportion of observations located within a defined uncertainty region of a trained classifier. This region, referred to as the margin, is located around the classification boundary.
+Margin Density, based on the Margin Density Drift Detection (MD3) approach proposed by \textcite{sethiReliableDetectionConcept2017}, monitors the proportion of observations located within a defined uncertainty region of a trained classifier. This region, called the margin, lies around the classification boundary.
 
 For each observation \textit{x}, an indicator function determines whether the predicted probability falls within the margin. In this thesis, the margin is defined as the interval between 0.25 and 0.75:
 \begin{equation}
@@ -232,7 +232,7 @@ The margin density of a window is defined as:
 \end{equation}
 where \textit{n} denotes the number of observations in the respective window.
 
-Analogous to BBSDh, the frequencies of observations inside and outside the margin are summarised in a contingency table. A Chi-squared test with Yates' continuity correction is performed to compare these frequencies between the reference and test windows. The detection score is defined as:
+Analogous to BBSDh, the frequencies of observations inside and outside the margin are summarised in a contingency table. A Chi-squared test with Yates' continuity correction compares these frequencies between the reference and test windows. The detection score is defined as:
 \begin{equation}
   S=-\log_{10}(p_{\chi^2}).
 \end{equation}
