@@ -27,12 +27,12 @@ The experiment is designed so that it is known and controlled exactly whether a 
 
 Twelve detectors, eleven of which are based on the three core papers presented in Section~\ref{sec:literature-claims}, are then calibrated to a common false alarm rate and compared with one another.
 
-\subsection{Data-generating process and model}
-The simulation uses a synthetic, clinically inspired sepsis prediction setting with eight patient features. Five features are prediction-relevant and correlated through a shared latent severity factor; the other three are prediction-irrelevant. Sepsis outcomes follow a logistic risk function that defines the true conditional probability \textit{P(y}\textit{ | X)}. The baseline prevalence is approximately 15\%.
+\subsection{Data-generating process and model}\label{sec:dgp}
+The simulation uses a synthetic, clinically inspired sepsis prediction setting with eight patient features. Five features are prediction-relevant and correlated through a shared latent severity factor; the other three are prediction-irrelevant. Sepsis outcomes follow a logistic risk function that defines the true conditional probability \textit{P(y}\textit{ | X)}. The baseline prevalence is approximately 15\%. The full specification is given in Appendix~\ref{app:dgp}.
 
-A gradient-boosting model is trained once and then frozen. Any change in predictive performance therefore comes from a change in the data, not from retraining or adaptation.
+A single gradient-boosting model is trained once on a separate drift-free dataset of 6,000 observations from the same process, then frozen and applied unchanged to all streams. Any change in predictive performance therefore comes from a change in the data, not from retraining or adaptation. Without drift, the model achieves a mean AUC of 0.83 and a mean excess log loss of $10.5 \times 10^{-3}$ across the evaluation streams (Section~\ref{sec:metrics}).
 
-Each simulated data stream has three phases. Phase A (6,000 observations) is used for model fitting and preprocessing. The first 500 observations of Phase B (4,000 observations) form the fixed reference window. Phase C (10,000 observations) is split into 20 consecutive test windows of 500 observations each. Windows 0-9 are drift-free; drift starts at the beginning of window 10 and stays active until window 19.
+Each simulated data stream has three phases. Phase A (6,000 observations) is used to fit the detectors' preprocessing, namely standardisation, PCA and SRP. The first 500 observations of Phase B (4,000 observations) form the fixed reference window; the remainder is not used. Phase C (10,000 observations) is split into 20 consecutive test windows of 500 observations each. Windows 0-9 are drift-free; drift starts at the beginning of window 10 and stays active until window 19.
 
 Every test window is compared with the same reference window, so detector behaviour before and after drift onset can be compared directly.
 

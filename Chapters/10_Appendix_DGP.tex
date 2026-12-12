@@ -1,0 +1,71 @@
+% =====================================================================
+% Data-generating process
+% All values from data_generation/config.py and dgp.py of the code repository.
+% =====================================================================
+\clearpage
+\subsection{Data-generating process}\label{app:dgp}
+
+This section specifies the data-generating process and the model introduced in Section~\ref{sec:dgp}. All parameters are set by design and not estimated from patient data.
+
+\textbf{Features}\par\nopagebreak
+
+Each patient is represented by a latent vector $Z \sim \mathcal{N}(0, R)$ with one standard normal component per feature. The correlation of two prediction-relevant features is the product of their loadings on the shared severity factor, $R_{jk} = \ell_j \ell_k$ for $j \neq k$; the prediction-irrelevant features are independent of all others. Numerical features are obtained as mean plus standard deviation times $Z_j$ and limited to plausible ranges. Categorical features are obtained by dividing $Z_j$ into intervals that match the category probabilities (Table~\ref{tab:dgp_features}).
+
+\textbf{Risk function and treatment effect}\par\nopagebreak
+
+With $\tilde{x}_j$ denoting the feature standardised by the mean and standard deviation in Table~\ref{tab:dgp_features}, the true event probability $p$ of a patient is given by
+\begin{equation}
+  \operatorname{logit} p = \beta_0 + \sum_{j} \beta_j\, g_j(\tilde{x}_j) - \theta \cdot T \cdot \max(\tilde{x}_{\mathrm{HR}}, 0),
+\end{equation}
+where $g_j$ is the square for temperature and the identity otherwise, and $\beta_0 = -2.768$ yields a baseline prevalence of 15\%. $T$ indicates whether a patient is treated. Before drift onset and in all scenarios of Block 2, the treatment term is zero. In the other drift scenarios, patients are treated from drift onset with probability $1/(1+\exp(-(\mathrm{HR}-90)/10))$. Both this probability and the treatment term use the heart rate before treatment. In the coupled pair, the treatment also lowers the heart rate of each treated patient by an amount drawn from a normal distribution with mean 12 and standard deviation 3 bpm, truncated to $[0, 24]$. In the separated pair, 20\% of patients come from a group with a lower severity factor, whose latent mean lies at a Mahalanobis distance of 1.645; this matches the KL divergence of the coupled pair (0.097). The virtual twins use the same features with $\theta = 0$.
+
+The treatment status and the heart rate before treatment are not observed features. \textit{P(y | X)} is therefore the average of $p$ over both, given the observed features. Excess log loss is based on this conditional probability.
+
+\textbf{Prediction model}\par\nopagebreak
+
+The model is the gradient-boosting classifier of scikit-learn with default hyperparameters (100 trees, maximum depth 3, learning rate 0.1). It receives all eight features, with categorical features one-hot encoded.
+
+\textbf{Covariate shift mechanisms}\par\nopagebreak
+
+Each mechanism changes the latent component $Z_j$ of the affected feature: location adds a constant, $Z_j + a$; scale multiplies it, $s Z_j$; and mixture adds $d$ for a random 20\% of patients. Dependency replaces it with $r Z_j + \sqrt{1-r^2}\, W$, which leaves its marginal distribution unchanged. For heart rate, $W$ is independent noise, which weakens the existing correlations with the other relevant features. For height, $W$ is the latent component of age, which creates a correlation of $\sqrt{1-r^2}$ between the two features. The parameters are determined numerically so that the KL divergence reaches the target value (Table~\ref{tab:dgp_parameters}).
+
+\begin{table}[H]
+\centering
+\caption[Features of the data-generating process]{Features of the data-generating process}
+\label{tab:dgp_features}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Feature & Unit & Mean & SD & Loading $\ell_j$ & Coefficient $\beta_j$ \\
+\midrule
+Age & years & 60 & 15 & 0.30 & 0.30 \\
+Heart rate & bpm & 85 & 15 & 0.70 & 0.60 \\
+Respiratory rate & breaths/min & 18 & 4 & 0.65 & 0.70 \\
+Systolic blood pressure & mmHg & 125 & 20 & $-$0.55 & $-$0.50 \\
+Temperature & \textdegree C & 37.0 & 0.6 & 0.45 & 0.35 (squared) \\
+\addlinespace
+Height & cm & 170 & 10 & -- & -- \\
+Eye colour & 5 categories & -- & -- & -- & -- \\
+Administrative code & 6 categories & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular*}
+\tablenote{The first five features are prediction-relevant, the last three are prediction-irrelevant. Category probabilities: eye colour 0.45, 0.27, 0.13, 0.10 and 0.05; administrative code uniform.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption[Parameters of the covariate shift mechanisms]{Parameters of the covariate shift mechanisms by drift strength}
+\label{tab:dgp_parameters}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Heart rate} & \multicolumn{3}{c}{Height} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Mechanism & Parameter & s1 & s2 & s3 & s1 & s2 & s3 \\
+\midrule
+Location & $a$ & 0.188 & 0.265 & 0.375 & 0.224 & 0.316 & 0.447 \\
+Scale & $s$ & 1.146 & 1.209 & 1.298 & 1.162 & 1.231 & 1.331 \\
+Mixture & $d$ & 0.822 & 1.081 & 1.397 & 0.980 & 1.287 & 1.664 \\
+Dependency & $r$ & 0.723 & 0.595 & 0.402 & 0.975 & 0.951 & 0.905 \\
+\bottomrule
+\end{tabular*}
+\tablenote{Location and mixture parameters in latent standard deviation units. Strength levels s1-s3 correspond to a latent KL divergence of 0.025, 0.05 and 0.10.}
+\end{table}
