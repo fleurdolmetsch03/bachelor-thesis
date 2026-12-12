@@ -17,7 +17,7 @@ The investigated drift scenarios are restricted to abrupt and persistent distrib
 
 The investigation of feature relevance is restricted to two features, heart rate and height, which also differ in their correlation with other features. The influence of predictive relevance on detection sensitivity can therefore not be fully separated from that of the underlying feature structure. This applies in particular to the dependency scenarios, which weaken existing correlations for heart rate but introduce a new one for height. Moreover, the observed selectivity may be less pronounced for features of intermediate predictive relevance.
 
-Concept drift is introduced through a specific modification of the underlying risk function, and the comparison between virtual and mixed drift is restricted to two scenario pairs at a single concept drift strength. Although the inability of the detectors to distinguish between these scenarios follows from their identical input data, the observed magnitude of model deterioration and its relationship with alarm rates depend on the chosen form and strength of concept drift. Label shift and changes in the data distribution caused by decisions based on the model's predictions are not explicitly considered, leaving further sources of distributional change in clinical applications unexplored.
+Concept drift is introduced through a specific modification of the underlying risk function, and the comparison between virtual and mixed drift is restricted to two scenario pairs at a single concept drift strength. Although the inability of the detectors to distinguish between these scenarios follows from their identical input data, the observed magnitude of model deterioration and its relationship with alarm rates depend on the chosen form and strength of concept drift.
 
 \paragraph{3.~Detectors and Calibration}
 
@@ -31,9 +31,9 @@ Stream-level calibration is restricted to a ten-window monitoring period and doe
 
 Assessing model deterioration through excess log loss requires knowledge of the true conditional event probabilities, which are generally unknown in real-world applications. Furthermore, when \textit{P(X)} and \textit{P(y | X)} change simultaneously, their individual contributions to model deterioration cannot generally be isolated without appropriate control scenarios.
 
-The correlation between alarm rates and model deterioration is calculated across predefined sets of 24 and 30 drift scenarios. While bootstrap sampling accounts for variation across simulation streams, it does not account for uncertainty arising from the selection or relative weighting of drift scenarios. The strength of the observed associations may therefore differ under alternative scenario compositions, and the reported correlations should not be interpreted as general measures of detector suitability.
+The correlation between alarm rates and model deterioration is calculated across predefined sets of 24 and 30 drift scenarios. While bootstrap sampling accounts for variation across simulation streams, it does not account for uncertainty arising from the selection or relative weighting of drift scenarios. The observed associations may therefore differ under alternative scenario compositions.
 
-While these limitations restrict the generalisability of the empirical findings, the theoretical limitation of identifying changes in \textit{P(y | X)} from unlabelled input data alone, without additional assumptions, remains independent of the experimental design. Although observed differences in detection performance may vary under other experimental conditions, the results illustrate why detector suitability must be assessed in relation to the expected distributional changes and the monitoring objective.
+While these limitations restrict the generalisability of the empirical findings, the theoretical limitation of identifying changes in \textit{P(y | X)} from unlabelled input data alone, without additional assumptions, remains independent of the experimental design.
 
 \subsection{Further Research}
 
