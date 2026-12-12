@@ -51,6 +51,7 @@ The most interesting case is presented by the phenomenon of concept drift, expre
   P_{t}(y \mid X) \neq P_{t+1}(y \mid X)
   \quad\text{which implies}\quad P_{t}(X, y) \neq P_{t+1}(X, y)
 \end{equation}
+\textcite[Def.~4, p.~524]{moreno-torresUnifyingViewDataset2012} also classify as concept shift the case in which \textit{y} causes \textit{X} and \textit{P(X | y)} changes while \textit{P(y)} remains constant, referred to here as class-conditional change. For example, the same disease could begin to trigger different symptoms. Since this thesis simulates the reverse causal direction, this case is not considered further. Instead, two types of concept drift are distinguished:
 \begin{enumerate}
 \item \textbf{Pure Real Drift}
 
