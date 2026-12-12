@@ -10,11 +10,11 @@ Dataset shift (or drift) is commonly defined as a change in a machine learning s
 \begin{equation}
   P_{t}(X, y) \neq P_{t+1}(X, y)
 \end{equation}
-It can result from either sample selection bias in a stationary environment or evolving real-world conditions in a non-stationary environment \parencite[Sec. 6, p.~525]{moreno-torresUnifyingViewDataset2012}. The terms `drift' and `shift' are oftentimes used interchangeably in much of the literature \parencites[e.g.,][p.~522]{moreno-torresUnifyingViewDataset2012}[PDF pp.~2-3]{luLearningConceptDrift2019}[PDF pp.~1-2]{grecoUnsupervisedConceptDrift2025}; however, this thesis distinguishes between the two concepts (own terminology). Even though both terms refer to the same phenomenon of their joint distribution changing, they differ in whether two data sets or two points in time are being compared or whether there is a development over time, also known as a stream, which is being considered. Consequently, in non-stationary environments, the term `drift' is used. Established terms such as covariate shift or location shift are retained. These drifts can affect the model's performance, which in turn can affect its predictions. Drift can be categorised into three key types \parencite[pp.~523-524]{moreno-torresUnifyingViewDataset2012}:
+It can result from either sample selection bias in a stationary environment or evolving real-world conditions in a non-stationary environment \parencite[Sec. 6, p.~525]{moreno-torresUnifyingViewDataset2012}. The terms `drift' and `shift' are oftentimes used interchangeably in much of the literature \parencites[e.g.,][p.~522]{moreno-torresUnifyingViewDataset2012}[PDF pp.~2-3]{luLearningConceptDrift2019}[PDF pp.~1-2]{grecoUnsupervisedConceptDrift2025}; however, this thesis distinguishes between the two terms (own terminology). `Shift' refers to the difference between two distributions, regardless of how or when it arises. `Drift' refers to a distributional change that occurs over time in a data stream. A drift thus results in a shift: for example, virtual drift can lead to a location shift, i.e.\ a change in the mean of a feature. Established terms such as covariate shift are retained. These drifts can affect the model's performance, which in turn can affect its predictions. Drift can be categorised into three key types \parencite[pp.~523-524]{moreno-torresUnifyingViewDataset2012}:
 
 \begin{enumerate}
-\item Virtual Drift (also known as covariate drift)
-\item Prior Probability Drift (also known as label or target drift)
+\item Virtual Drift (also known as covariate shift)
+\item Prior Probability Drift (also known as label shift)
 \item Concept Drift
 \end{enumerate}
 Figure~\ref{fig:terminology_tree} provides an overview of the terminology used in this thesis.
