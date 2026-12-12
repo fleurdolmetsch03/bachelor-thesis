@@ -37,7 +37,7 @@ Like all feature-wise detectors, KS only considers marginal distributions; thus,
 
 \textbf{Wasserstein}
 
-The Wasserstein Distance, also known as \textit{`Earth Mover's }Distance' \parencite[p.~6]{hinderOneTwoThings2024}, measures how much probability mass must be shifted to transform one distribution into the other for each feature. It indicates how dissimilar two distributions are by accounting for both the amount of mass shifted and the distance travelled. The greater the required shift, the greater the measured distance. For each feature \textit{j}, the Wasserstein-1 distance is defined as the minimum transport cost over all couplings of the two distributions \parencite[Def.~1, p.~4]{ramdasWassersteinTwoSampleTesting2017}. In one dimension, it equals the area between the two empirical cumulative distribution functions:
+The Wasserstein Distance, also known as `Earth Mover's Distance' \parencite[p.~6]{hinderOneTwoThings2024}, measures how much probability mass must be shifted to transform one distribution into the other for each feature. It indicates how dissimilar two distributions are by accounting for both the amount of mass shifted and the distance travelled. The greater the required shift, the greater the measured distance. For each feature \textit{j}, the Wasserstein-1 distance is defined as the minimum transport cost over all couplings of the two distributions \parencite[Def.~1, p.~4]{ramdasWassersteinTwoSampleTesting2017}. In one dimension, it equals the area between the two empirical cumulative distribution functions:
 % Word version of the formula below: Wj = ∫−∞, ∞ | F̂R,j(z) − F̂T,j(z) | dz
 \begin{equation}
   W_j=\int_{-\infty}^{\infty}|\hat F_{R,j}(z)-\hat F_{T,j}(z)|\,dz
