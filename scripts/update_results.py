@@ -155,7 +155,7 @@ def mechanism_rates(target):
         rows.append(f"{name} & " + " & ".join(cells) + " \\\\")
     # full text width: 12 equal centred X columns (2026-12-08)
     body = ("{\\setlength{\\tabcolsep}{3.5pt}" + COLOURS
-            + tabularx("@{}l" + "*{12}{>{\\centering\\arraybackslash}X}@{}", head, rows) + "}\n")
+            + tabularx("@{}l" + "*{12}{>{\\centering\\arraybackslash}X}", head, rows) + "}\n")
     write(f"mechanism_rates_{target}", body)
 
 
@@ -233,9 +233,10 @@ def relevance_difference_matching():
             text = f"\\textbf{{{text}}}" if significant else text
             cells.append(heat(float(value), "heatGreen" if float(value) > 0 else "heatRed", 30, text))
         rows.append(f"{r[0]} & " + " & ".join(cells) + " \\\\")
-    # full text width: 6 equal centred X columns (2026-12-08)
+    # full text width: 6 equal centred X columns (2026-12-08); no @{} on the right, so that the cell
+    # colours end with the rules (2026-12-12, same in mechanism_rates)
     write("relevance_difference_matching",
-          "{" + COLOURS + tabularx("@{}l*{6}{>{\\centering\\arraybackslash}X}@{}", head, rows) + "}\n")
+          "{" + COLOURS + tabularx("@{}l*{6}{>{\\centering\\arraybackslash}X}", head, rows) + "}\n")
 
 
 def twin_stream_level():

@@ -128,9 +128,9 @@ The squared Mahalanobis distance between an observation \textit{x} and a cluster
 \begin{equation}
   d_M^2(x,\mu_k)= (x-\mu_k)^\top\Sigma^{-1}(x-\mu_k),
 \end{equation}
-where \textit{$\sum$} denotes the common covariance matrix. Unlike the Euclidean distance, the Mahalanobis distance accounts for both the variance of individual features and their correlations.
+where $\Sigma$ denotes the common covariance matrix. Unlike the Euclidean distance, the Mahalanobis distance accounts for both the variance of individual features and their correlations.
 
-For each observation in the test window, determine the distance to the closest cluster centre. The detection score is calculated as the mean of these squared distances:
+For each observation in the test window, the distance to the closest cluster centre is determined. The detection score is calculated as the mean of these squared distances:
 \begin{equation}
   S=\frac{1}{n}\sum_{i=1}^{n} \min_{k=1,\ldots,K} \left[ (t_i-\mu_k)^\top \Sigma^{-1} (t_i-\mu_k) \right],
 \end{equation}
@@ -165,7 +165,7 @@ In this thesis, IBDD is applied to the standardised numerical input features, us
 
 Principal Component Analysis (PCA) reduces dimensionality by transforming the original input features into orthogonal principal components. The components are determined by the directions of greatest variance in the data. By retaining only the first few components, the dimensionality of the data can be reduced while preserving a large proportion of its original variance \parencite{rabanserFailingLoudlyEmpirical2019}.
 
-The principal components are obtained through the eigendecomposition of the covariance matrix \textit{$\sum$}:
+The principal components are obtained through the eigendecomposition of the covariance matrix $\Sigma$:
 \begin{equation}
   \Sigma v_j=\lambda_j v_j,
 \end{equation}
@@ -183,11 +183,11 @@ In this thesis, PCA is applied to the standardised numerical input features, ret
 
 Sparse Random Projection (SRP) uses a randomly generated projection matrix to reduce the dimensionality of the original input data linearly. The idea is to approximately preserve pairwise distances between observations while reducing dimensionality \parencite{rabanserFailingLoudlyEmpirical2019}.
 
-For an observation \textit{x $\in$}\textit{ R\textsuperscript{d}}, the projection into a lower-dimensional space is defined as:
+For an observation $x \in \mathbb{R}^{d}$, the projection into a lower-dimensional space is defined as:
 \begin{equation}
   z=Wx,
 \end{equation}
-where \textit{W $\in$}\textit{ R\textsuperscript{kxd}}\textsuperscript{ }denotes the sparse random projection matrix and \textit{k} the number of projected components. Because many matrix entries are zero, each component typically comprises only a subset of the original features.
+where $W \in \mathbb{R}^{k \times d}$ denotes the sparse random projection matrix and \textit{k} the number of projected components. Because many matrix entries are zero, each component typically comprises only a subset of the original features.
 
 In this thesis, SRP is applied to the standardised numerical input features, using the same number of components as PCA. A random projection matrix is generated for each simulation stream and applied to both the reference and test windows. The random projection matrix is generated during Phase A and remains fixed throughout the evaluation. A KS test is then performed separately for each projected dimension, as described above. The detection score is defined analogously to KS as $S=-\log_{10}(\min_k p_k)$, where $p_k$ denotes the p-value of the KS test for the $k$-th projected dimension.
 

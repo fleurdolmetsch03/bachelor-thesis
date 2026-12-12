@@ -12,7 +12,7 @@ The term `data drift' denotes a change in the input feature distribution \textit
 
 Despite the theoretical limitations of identifying changes in \textit{P(y | X)} from unlabelled data alone \parencite[p.~2]{lukatsBenchmarkSurveyFully2025}, the literature proposes and ranks unsupervised detectors based on their detection performance, particularly their ability to indicate potential concept drift, and refers to them as concept drift detectors \parencite[e.g.,][p.~1]{lukatsBenchmarkSurveyFully2025}.
 
-These \textit{`detectors'} are constrained in their ability to observe only the input data \textit{X} or fixed functions of \textit{X}, including, but not limited to, its raw inputs, model scores, or embeddings. Given this limitation, the term `concept drift detector' may be misleading, as these methods can only detect observable distributional changes and infer potential concept drift.
+These \textit{`detectors'} can observe only the input data \textit{X} or fixed functions of \textit{X}, including, but not limited to, its raw inputs, model scores, or embeddings. Given this limitation, the term `concept drift detector' may be misleading, as these methods can only detect observable distributional changes and infer potential concept drift.
 
 This thesis therefore asks what the reported performance differences among unsupervised concept drift detectors reflect and whether they provide information about changes in model performance.
 
