@@ -192,7 +192,7 @@ The change in the Area Under the Receiver Operating Characteristic Curve ($\Delt
 Both performance measures are calculated independently of the drift detectors, which have no access to the true conditional risk function or the realised outcome labels.
 
 \subsubsection{Relationship Between Drift Detection and Model Performance}
-To test whether detectors alarm more often when the model deteriorates more, Spearman's rank correlation \parencite[pp.~79-80]{spearmanProofMeasurementAssociation1904} between window-level alarm rates and changes in excess log loss is calculated for each detector \parencite[cf.][PDF p.~12]{grecoUnsupervisedConceptDrift2025}.
+To test whether detectors alarm more often when the model deteriorates more, Spearman's rank correlation \parencite[pp.~79-80]{spearmanProofMeasurementAssociation1904} between window-level alarm rates and changes in excess log loss is calculated for each detector \parencite[cf.][p.~11]{grecoUnsupervisedConceptDrift2025}.
 
 Let AR\textsubscript{d,s} denote the mean window-level alarm rate of detector \textit{d} in scenario \textit{s}, and $\Delta$ELL\textsubscript{s} the corresponding mean change in excess log loss, both aggregated across the 100 evaluation streams. The Spearman correlation coefficient is defined as
 % Word version of the formula below: ρd = Corr (ranks (ARd,s), ranks(ΔELLs)).
