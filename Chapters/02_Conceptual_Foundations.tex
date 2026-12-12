@@ -33,14 +33,14 @@ Virtual drift is defined as a change in the input data without affecting the act
 Since the factor \textit{P(X)} changes, the joint distribution of the input and output also shifts automatically. The product rule of probability theory captures this, resulting in an overall shift in the dataset.
 
 \subsubsection{Prior Probability Drift}
-Prior probability drift occurs when the distribution of the target or output variable \textit{P(y)} changes, which causes the input distribution \textit{P(X)} to change automatically, while the causal relationship \textit{P(X | y)} remains constant \parencite[Def. 3, p.~523]{moreno-torresUnifyingViewDataset2012}.
+Prior probability drift occurs when the distribution of the target or output variable \textit{P(y)} changes, which also changes the input distribution \textit{P(X)} if the features differ between the classes, while the causal relationship \textit{P(X | y)} remains constant \parencite[Def. 3, p.~523]{moreno-torresUnifyingViewDataset2012}.
 
 This phenomenon can occur only when the target variable \textit{y} causes the observed features \textit{X} \parencite[p.~522]{moreno-torresUnifyingViewDataset2012}\textit{. }An example of this could be a disease \textit{(y)} which triggers specific symptoms \textit{(X)}. The following conditions apply:
 \begin{equation}
 \begin{gathered}
   P_{t}(y) \neq P_{t+1}(y)
   \quad\text{while}\quad P_{t}(X \mid y) = P_{t+1}(X \mid y) \\
-  \text{which implies}\quad P_{t}(X) \neq P_{t+1}(X)
+  \text{which generally implies}\quad P_{t}(X) \neq P_{t+1}(X)
   \quad\text{and}\quad P_{t}(X, y) \neq P_{t+1}(X, y)
 \end{gathered}
 \end{equation}
