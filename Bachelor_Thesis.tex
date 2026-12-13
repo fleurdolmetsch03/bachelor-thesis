@@ -34,6 +34,16 @@
 \setlength{\parindent}{0pt}                  % keine Einrueckung ...
 \setlength{\parskip}{9pt plus 2pt minus 1pt} % ... dafuer 9 pt Abstand nach jedem Absatz (FS)
 
+% ---------- Kopfzeile (ab Seite II; das Deckblatt bleibt ohne) ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}                                % Fusszeile leer, Seitenzahl in der Kopfzeile
+\fancyhead[L]{\itshape Bachelor's Thesis}
+\fancyhead[C]{\itshape Fleur Dolmetsch}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+
 % ---------- Ueberschriften ----------
 \usepackage{titlesec}
 \setcounter{secnumdepth}{3}   % nummeriert bis 1.1.1
