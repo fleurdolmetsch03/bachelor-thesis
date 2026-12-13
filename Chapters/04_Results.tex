@@ -29,6 +29,8 @@ The first analysis examines how detection sensitivity varies across covariate sh
 \subsubsection{Sensitivity to different drift mechanisms}
 Detection performance varies substantially across drift mechanisms and detectors (Table~\ref{tab:mechanism_rates}). The following discussion contrasts detector profiles. KS, Wasserstein, MMD, and D3 are particularly sensitive to location and mixture shifts, whereas SPLL is more sensitive to scale and certain dependency changes.
 
+\input{Tabellen/tab_mechanism_rates}
+
 These differences align with each method's statistical properties. Feature-wise KS and Wasserstein tests compare marginal distributions and therefore cannot directly capture dependency changes that leave the marginal distributions unchanged \parencite[cf.][p.~15]{hinderOneTwoThings2024}. Nevertheless, Wasserstein is substantially more sensitive to scale shifts than KS, showing that even methods monitoring the same representation can differ in sensitivity because of the choice of test statistic.
 
 D3, based on a linear logistic classifier \parencite[p.~6]{lukatsBenchmarkSurveyFully2025}, is highly sensitive to location shifts but shows little sensitivity to scale and dependency changes. SPLL exhibits a largely complementary detection profile, responding more strongly to changes in dispersion and certain dependency structures while showing limited sensitivity to location shifts. SPLL also responds to dependency changes involving heart rate, while corresponding changes involving height remain largely undetected. Weakening existing correlations (heart rate) increases the expected Mahalanobis distance, whereas introducing a new one (height) leaves it virtually unchanged (Appendix~\ref{app:dgp}). IBDD exhibits a distinct detection profile, responding predominantly to scale shifts. Even at the highest drift strength, alarm rates for location shifts remain low, reaching only 6\% for heart rate and 9\% for height.
@@ -63,8 +65,6 @@ The selectivity of model-output-based detectors remains evident over the entire 
 Differences are also observed in detection delay. For the location shift in heart rate at s3, KS, Wasserstein, MMD and D3 detect the change within the first window in 99--100\% of streams. In comparison, BBSDs achieves an episode recall of 78\% with a median detection delay of 1,000 observations, while Margin Density achieves a recall of 46\% with a median delay of 2,000 observations. Since detection delay is calculated only for successfully detected episodes, it must be interpreted alongside episode recall.
 
 The stream-level results thus show that repeated monitoring does not necessarily compensate for reduced detection sensitivity. The greater selectivity of model-output-based detectors may come at the cost of both a lower probability of detecting prediction-relevant changes and a longer time until detection.
-
-\input{Tabellen/tab_mechanism_rates}
 
 \subsection{Q2: Concept drift versus virtual drift under identical P(X)}\label{sec:q2}
 The second analysis investigates whether drift detectors can distinguish changes in the relationship between features and outcomes from changes in the feature distribution alone. Two controls are considered: pure concept drift, where \textit{P(y}\textit{ | X)} changes while \textit{P(X)} remains unchanged, and paired virtual and mixed drift scenarios that share identical feature distributions.
